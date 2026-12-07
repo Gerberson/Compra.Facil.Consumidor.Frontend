@@ -5,9 +5,9 @@ Quero que voce aprenda o protocolo de execução de demandas do diretorio .ai.
 - Não invente, não pule etapas e não deixe nada pendente.
 
 Vamos focar nas demandas do app do consumidor.
-- O prototipo é o guia de como se espera o resultado final.
+- O prototipo dentro .docs\compra-facil-prototipo é o guia de como se espera o resultado final.
 - A implementação final deve ter uma interface polida.
-- Utilize o Tailwind para criar os estilos dos componetes. Não precisa inventar componentes que ja existem prontos no Tailwind.
+- Utilize o .docs\compra-facil-design para criar os estilos dos componetes. Não precisa inventar componentes que ja existem prontos.
 - Entenda como deve ficar o resultado final para telas mobiles e desketop/web. Garanta a responsividade.
 - Respeite tudo que ja existe implentado componente, layout, design system, cores, etc. Garanta que as evoluções vão garantir consistencia entre as telas. 
 
