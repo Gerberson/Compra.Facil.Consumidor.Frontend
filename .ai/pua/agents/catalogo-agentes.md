@@ -87,6 +87,10 @@ CATÁLOGO
 
 # 4. Skills especialistas
 
+> **Catálogo canônico:** [[pua/skills/INDEX|índice de Skills]] (PROTOCOL-DECISION-043).
+> Este capítulo é derivado (autoridade, pesos e papéis); a lista de Skills
+> existentes é governada pelo índice e validada por `check-skill-catalog.ps1`.
+
 As Skills abaixo representam as especialidades disponíveis.
 
 | ID        | Skill           | Prefixo        | Responsabilidade                      | Código |

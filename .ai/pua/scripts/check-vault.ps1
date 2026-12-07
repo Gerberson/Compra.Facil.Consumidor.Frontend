@@ -539,7 +539,7 @@ if ($knowledgeFailures.Count -gt 0) {
 }
 
 # --- O7: Canonicidade (PROTOCOL-DECISION-029) --------------------------------
-# Verifica que todo documento derivado declarado em .ai/protocol/canonicidade.md
+# Verifica que todo documento derivado declarado em .ai/pua/protocol/canonicidade.md
 # existe, e que todo documento canonico declarado tambem existe. Divergencia
 # entre derivado e canonico e um bug, nao uma ambiguidade.
 $canonicidadeFailures = @()

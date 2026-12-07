@@ -81,6 +81,12 @@ Total de decisoes: 52
 | `PROTOCOL-DECISION-023` | Backlinks bidirecionais + gate de KNW (O4/O6) | [[pua/framework/decisoes/PROTOCOL-decision-023|nota]] |
 | `PROTOCOL-DECISION-041` | Separacao entre ecossistema do PUA e artefatos do projeto | [[pua/framework/decisoes/PROTOCOL-decision-041|nota]] |
 | `PROTOCOL-DECISION-042` | Scripts, home e templates movidos para o ecossistema; gates tolerantes a projeto vazio | [[pua/framework/decisoes/PROTOCOL-decision-042|nota]] |
+| `PROTOCOL-DECISION-043` | Fontes unicas do vault: mapa de caminhos, catalogo unico de Skills e perfil tecnologico | [[pua/framework/decisoes/PROTOCOL-decision-043|nota]] |
+| `PROTOCOL-DECISION-044` | Grafos padrao do pipeline frontend no roteamento | [[pua/framework/decisoes/PROTOCOL-decision-044|nota]] |
+| `PROTOCOL-DECISION-045` | Conversao dos documentos derivados em delta concluida | [[pua/framework/decisoes/PROTOCOL-decision-045|nota]] |
+| `PROTOCOL-DECISION-046` | Onboarding "PUA em 1 pagina" e AGENTS.md na raiz | [[pua/framework/decisoes/PROTOCOL-decision-046|nota]] |
+| `PROTOCOL-DECISION-047` | Versao unica declarada e frontmatter em todas as SKILLs | [[pua/framework/decisoes/PROTOCOL-decision-047|nota]] |
+| `PROTOCOL-DECISION-048` | Referencias externas declaradas no plano de demanda | [[pua/framework/decisoes/PROTOCOL-decision-048|nota]] |
 
 ---
 

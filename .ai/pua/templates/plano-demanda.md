@@ -56,6 +56,20 @@ tags:
 
 ---
 
+# 2.1 Referências Externas
+
+> Todo artefato citado no requisito e que **não vive neste repositório** deve ser
+> listado aqui com origem declarada. Ausência de artefato citado é detectada na
+> Fase 1 (PROTOCOL-DECISION-048).
+
+| Referência | Origem (caminho/repo) | Existe? | Impacto se ausente |
+| --- | --- | --- | --- |
+| {{ARTEFATO}} | {{CAMINHO_OU_REPO}} | SIM/NÃO | {{IMPACTO}} |
+
+Se nenhuma: `REFERENCIAS_EXTERNAS: N/A`.
+
+---
+
 # 3. Objetivo
 
 {{OBJETIVO_DA_DEMANDA}}

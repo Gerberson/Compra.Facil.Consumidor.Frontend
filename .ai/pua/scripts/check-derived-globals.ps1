@@ -63,7 +63,7 @@ function Get-ValorFrontmatter([string]$arquivo, [string]$chave) {
 Write-Output 'Gate de norma global indevida em derivado (PROTOCOL-DECISION-040)'
 
 if (-not (Test-Path -LiteralPath $canonicidadePath)) {
-    Write-Output 'FAIL - .ai/protocol/canonicidade.md nao encontrado.'
+    Write-Output 'FAIL - .ai/pua/protocol/canonicidade.md nao encontrado.'
     exit 1
 }
 

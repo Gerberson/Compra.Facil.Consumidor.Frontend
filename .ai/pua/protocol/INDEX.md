@@ -16,6 +16,7 @@ tags:
 ## Núcleo
 
 - [[pua/protocol/protocolo|Protocolo Universal de Agentes]]
+- [[pua/protocol/caminhos|Mapa de Caminhos do Vault]]
 - [[pua/protocol/entrada|Entrada]]
 - [[pua/protocol/workflow|Workflow]]
 - [[pua/protocol/ciclos|Ciclos]]

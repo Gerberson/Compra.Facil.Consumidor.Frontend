@@ -352,6 +352,49 @@ Somente especialistas efetivamente impactados devem ser adicionados.
 
 ---
 
+# Grafo padrão para feature frontend (PROTOCOL-DECISION-044)
+
+> Para demandas de frontend (página, componente, formulário, integração de UI
+> com API, responsividade, acessibilidade). Skills: [[pua/skills/INDEX|índice de Skills]].
+
+```text
+REQUISITO
+    │
+    ▼
+especialista-arquiteto-frontend  (ARQFE — especificação)
+    │
+    ▼
+especialista-implementador-frontend  (IMPFE — plano de implementação)
+    │
+    ▼
+IMPLEMENTADOR  (único que modifica código — Fase 15)
+    │
+    ▼
+especialista-validador-frontend  (VALFE — validação adversarial)
+    │
+    ▼
+VALIDADOR  (único que aprova — Fase 17)
+```
+
+## Dependências e encaixe nas fases
+
+| Papel | Fase canônica | Depende de | Produz |
+| --- | --- | --- | --- |
+| ARQFE | Fase 9 (Skills) | Requisito, contratos da API, descoberta | Especificação (decisões `ARQFE-XXX`) |
+| IMPFE | Fase 9 (Skills) | Handoff ARQFE | Plano de implementação (`IMPFE-XXX`) |
+| IMPLEMENTADOR | Fase 15 | Pacote + Handoff IMPFE | Código + testes + evidências |
+| VALFE | Fase 17 (Validação) | Handoff do IMPLEMENTADOR | Relatório adversarial (`VALFE-XXX`) |
+| VALIDADOR | Fase 17–18 | Todos os anteriores | `APROVADO`/`REPROVADO` |
+
+Regras:
+
+- ARQFE **não** executa em paralelo com IMPFE (dependência direta).
+- VALFE **não** executa em paralelo com a implementação (precisa do código).
+- Demanda SIMPLES com fast-path dispensa ARQFE/IMPFE/VALFE (execucao-final.md secao 9.1).
+- Combinação completa documentada em cada SKILL.md ("Combinações comuns").
+
+---
+
 # Paralelismo
 
 Especialistas independentes devem ser executados em paralelo quando o ambiente permitir.

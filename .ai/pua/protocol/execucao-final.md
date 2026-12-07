@@ -611,6 +611,12 @@ Checklist mínimo:
 4. Quando houver banco de dados: migrations aplicadas (`dotnet ef database update`)
    e ausência de migrations pendentes (`dotnet ef migrations list`).
 
+> **Perfil tecnológico** (PROTOCOL-DECISION-043): os itens acima são a referência
+> .NET. O que vale é o equivalente declarado em
+> `.ai/docs/artifacts/projeto/perfil-tecnologico.md` (contrato:
+> `framework/perfil-tecnologico.md`). Item sem equivalente declarado ⇒
+> `NÃO APLICÁVEL` justificado no Handoff.
+
 As evidências (comandos executados e resultado) DEVEM constar no Handoff de
 Implementação e no evento `IMPLEMENTACAO_CONCLUIDA`. Sem as evidências, o
 `HANDOFF_CHECK` retorna `REQUEST_CORRECTION` e o estado **não** transita para
@@ -1007,7 +1013,9 @@ Gate obrigatório antes de transitar para `APROVADA`. A ausência de evidência
    validação. Meta bloqueante não atingida ⇒ `VAL-XXX` ALTO, salvo decisão
    registrada do Orquestrador.
 
-Para demandas sem API, esta fase é `NÃO APLICÁVEL`.
+Para demandas sem API, esta fase é `NÃO APLICÁVEL`. A existência de API é
+declarada pelo **perfil tecnológico** do projeto (`.ai/docs/artifacts/projeto/perfil-tecnologico.md`,
+contrato em `framework/perfil-tecnologico.md` — PROTOCOL-DECISION-043).
 
 ---
 

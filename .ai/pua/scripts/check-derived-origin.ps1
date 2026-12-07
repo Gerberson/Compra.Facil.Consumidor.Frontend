@@ -55,7 +55,7 @@ function Get-ValorFrontmatter([string]$arquivo, [string]$chave) {
 Write-Output 'Gate de declaracao de origem dos derivados (PROTOCOL-DECISION-033)'
 
 if (-not (Test-Path -LiteralPath $canonicidadePath)) {
-    Write-Output 'FAIL - .ai/protocol/canonicidade.md nao encontrado.'
+    Write-Output 'FAIL - .ai/pua/protocol/canonicidade.md nao encontrado.'
     exit 1
 }
 

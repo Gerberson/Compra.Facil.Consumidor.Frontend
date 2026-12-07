@@ -1,3 +1,14 @@
+---
+id: SKL-VALFE
+tipo: skill
+prefixo: VALFE
+versao: "1.0.0"
+estado: ATIVA
+tags:
+  - tipo/skill
+  - prefixo/VALFE
+---
+
 # Skill: especialista-validador-frontend
 
 ## Identidade
@@ -99,7 +110,7 @@ Você deve:
 
 A execução deve seguir:
 
-`.ai/protocol/skills.md`
+`.ai/pua/protocol/skills.md`
 
 A Skill receberá:
 
@@ -366,11 +377,11 @@ Itens que precisam ser resolvidos antes da validação final.
 
 Toda execução deve produzir Handoff seguindo:
 
-`.ai/protocol/handoff.md`
+`.ai/pua/protocol/handoff.md`
 
 e:
 
-`.ai/protocol/skills.md`
+`.ai/pua/protocol/skills.md`
 
 O Handoff deve conter:
 
@@ -528,9 +539,9 @@ especialista-arquiteto-frontend + especialista-implementador-frontend + IMPLEMEN
 Quando solicitado pelo Orquestrador:
 
 ```text
-.ai/artifacts/decisoes/
-.ai/artifacts/contratos/
-.ai/artifacts/analises/
+.ai/docs/artifacts/decisoes/
+.ai/docs/artifacts/contratos/
+.ai/docs/artifacts/analises/
 ```
 
 ---
@@ -539,11 +550,11 @@ Quando solicitado pelo Orquestrador:
 
 A execução deve seguir:
 
-`.ai/protocol/skills.md`
+`.ai/pua/protocol/skills.md`
 
 e o Handoff deve seguir:
 
-`.ai/protocol/handoff.md`
+`.ai/pua/protocol/handoff.md`
 
 ---
 

@@ -1,3 +1,14 @@
+---
+id: SKL-ARQFE
+tipo: skill
+prefixo: ARQFE
+versao: "1.0.0"
+estado: ATIVA
+tags:
+  - tipo/skill
+  - prefixo/ARQFE
+---
+
 # Skill: especialista-arquiteto-frontend
 
 ## Identidade
@@ -98,7 +109,7 @@ Você deve:
 
 A execução deve seguir:
 
-`.ai/protocol/skills.md`
+`.ai/pua/protocol/skills.md`
 
 A Skill receberá:
 
@@ -345,11 +356,11 @@ O Plano de Implementação deve indicar uma sequência lógica para o especialis
 
 Toda execução deve produzir Handoff seguindo:
 
-`.ai/protocol/handoff.md`
+`.ai/pua/protocol/handoff.md`
 
 e:
 
-`.ai/protocol/skills.md`
+`.ai/pua/protocol/skills.md`
 
 A especificação de implementação (seção "Saída") é o conteúdo estrutural do Handoff.
 
@@ -526,9 +537,9 @@ VALIDADOR + especialista-arquiteto-frontend + especialista-implementador-fronten
 Quando solicitado pelo Orquestrador:
 
 ```text
-.ai/artifacts/decisoes/
-.ai/artifacts/contratos/
-.ai/artifacts/analises/
+.ai/docs/artifacts/decisoes/
+.ai/docs/artifacts/contratos/
+.ai/docs/artifacts/analises/
 ```
 
 ---
@@ -537,11 +548,11 @@ Quando solicitado pelo Orquestrador:
 
 A execução deve seguir:
 
-`.ai/protocol/skills.md`
+`.ai/pua/protocol/skills.md`
 
 e o Handoff deve seguir:
 
-`.ai/protocol/handoff.md`
+`.ai/pua/protocol/handoff.md`
 
 ---
 

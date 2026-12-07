@@ -1,3 +1,14 @@
+---
+id: SKL-IMPFE
+tipo: skill
+prefixo: IMPFE
+versao: "1.0.0"
+estado: ATIVA
+tags:
+  - tipo/skill
+  - prefixo/IMPFE
+---
+
 # Skill: especialista-implementador-frontend
 
 ## Identidade
@@ -98,7 +109,7 @@ Você deve:
 
 A execução deve seguir:
 
-`.ai/protocol/skills.md`
+`.ai/pua/protocol/skills.md`
 
 A Skill receberá:
 
@@ -363,11 +374,11 @@ Para cada serviço:
 
 Toda execução deve produzir Handoff seguindo:
 
-`.ai/protocol/handoff.md`
+`.ai/pua/protocol/handoff.md`
 
 e:
 
-`.ai/protocol/skills.md`
+`.ai/pua/protocol/skills.md`
 
 O Handoff deve conter:
 
@@ -532,9 +543,9 @@ VALIDADOR + especialista-implementador-frontend + IMPLEMENTADOR + VALIDADOR
 Quando solicitado pelo Orquestrador:
 
 ```text
-.ai/artifacts/decisoes/
-.ai/artifacts/contratos/
-.ai/artifacts/analises/
+.ai/docs/artifacts/decisoes/
+.ai/docs/artifacts/contratos/
+.ai/docs/artifacts/analises/
 ```
 
 ---
@@ -543,11 +554,11 @@ Quando solicitado pelo Orquestrador:
 
 A execução deve seguir:
 
-`.ai/protocol/skills.md`
+`.ai/pua/protocol/skills.md`
 
 e o Handoff deve seguir:
 
-`.ai/protocol/handoff.md`
+`.ai/pua/protocol/handoff.md`
 
 ---
 

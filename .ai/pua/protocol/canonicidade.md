@@ -74,6 +74,8 @@ não para fundamentar decisão. Ver `protocol/entrada.md` secao 8 (contexto mín
 | **Roteamento de especialistas** (matriz de roteamento, grafos padrão, paralelismo e sequência) | `agents/roteamento-especialistas.md` | 786 |
 | **Responsabilidades por papel** (quem pode fazer o quê, limites, comunicação, rotas de correção) | `agents/matriz-responsabilidades.md` | 178 |
 | Canonicidade do framework (qual documento governa cada assunto) | `protocol/canonicidade.md` | 165 |
+| **Mapa de caminhos do vault** (raízes de conteúdo, autor de escrita, caminhos legados) | `protocol/caminhos.md` | 120 |
+| **Perfil tecnológico** (declaração de equivalente de gates por projeto) | `framework/perfil-tecnologico.md` | 110 |
 | Convenção do vault Obsidian (frontmatter, wikilinks, tags, MOCs) | `framework/vault-obsidian.md` | 390 |
 | Falhas (estados de falha, fluxos de recuperacao) | `protocol/falhas.md` | 250 |
 | Retry (politica de retry por etapa) | `protocol/retry.md` | 150 |
@@ -120,22 +122,24 @@ Derivados resumem, ilustram ou registram. Em divergência com o canônico,
 |---|---|
 | `framework/README-framework.md` | Visao geral do framework e indice de leitura. |
 | `framework/runbook.md` | Sumario operacional de 15 passos (derivado de varios canonicos). |
+| `framework/onboarding.md` | "PUA em 1 pagina": resumo operacional de entrada (PROTOCOL-DECISION-046). |
 | `framework/evolucao.md` | Protocolo de evolucao + indice das decisoes (historico, nao deriva de um canonico). |
 
-# 5. Documentos redundantes — plano de conversão
+# 5. Documentos redundantes — conversão concluída
 
-Quatro documentos definem o mesmo assunto do que o canônico. A conversão
-objetiva é: **cada um passa a ser um delta** (só o que o canônico não cobre).
+> **Estado: CONCLUÍDA** (PROTOCOL-DECISION-045, REQ-004 / ARQ-005). Os quatro
+> documentos abaixo são **deltas**: contêm apenas o que o canônico não cobre e
+> nenhum cria regra nova. Divergência entre delta e canônico é bug, não ambiguidade.
 
-| Documento | Linhas atuais | Linhas alvo | O que sobra |
+| Documento | Estado | Linhas | O que contém |
 |---|---|---|---|
-| `agents/pipeline-orquestrador.md` | 1.367 | ~150 | Notas de operação por fase; ponteiros para o canônico. |
-| `agents/orquestracao-skills.md` | 1.116 | ~250 | 9 exemplos worked de grafo de execução. |
-| `agents/mapa-especialidades.md` | 1.394 | ~200 | Tabela de responsabilidades por especialidade. |
-| `protocol/workflow.md` | 1.078 | ~250 | Índice por estado → fase canônica correspondente. |
+| `agents/pipeline-orquestrador.md` | delta | 193 | Correspondência etapa → fase canônica; ponteiros. |
+| `agents/orquestracao-skills.md` | delta | 251 | 6 exemplos worked de grafo de execução (inclui feature frontend). |
+| `agents/mapa-especialidades.md` | delta | 78 | Tabela de responsabilidades por especialidade (12 Skills). |
+| `protocol/workflow.md` | delta | 120 | Índice por estado → fase canônica; fluxos de desvio. |
 
-A regra da conversão: **nenhuma linha nova pode criar regra**. Se o delta
-precisar criar regra, ela vai para o canônico.
+A regra da conversão vale permanentemente: **nenhuma linha nova pode criar
+regra**. Se o delta precisar criar regra, ela vai para o canônico.
 
 ---
 

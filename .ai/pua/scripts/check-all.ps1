@@ -13,10 +13,11 @@
 
     Gates:
       1. check-vault.ps1            - integridade estrutural do vault (.ai/)
-      2. check-demand-complete.ps1  - completude de demanda (secao 7.1)
-      3. check-type-file-match.ps1  - um tipo publico por arquivo
-      4. check-contract.ps1        - contrato canonico de API (se houver)
-      5. check-coverage.ps1         - cobertura medida (se houver meta)
+      2. check-skill-catalog.ps1    - catalogo unico de Skills (INDEX.md canonico)
+      3. check-demand-complete.ps1  - completude de demanda (secao 7.1)
+      4. check-type-file-match.ps1  - um tipo publico por arquivo
+      5. check-contract.ps1         - contrato canonico de API (se houver)
+      6. check-coverage.ps1         - cobertura medida (se houver meta)
 
     Gates 4 e 5 sao condicionais: so executam quando existe o artefato
     correspondente. Se nao houver contrato de API em .ai/docs/artifacts/contratos/,
@@ -78,6 +79,8 @@ $resultados = @()
 
 # 1. Integridade do vault (sempre)
 $resultados += Executar-Gate -Nome 'Integridade do vault (.ai/)' -Script 'check-vault.ps1' -Tipo 'OBRIGATORIO'
+
+$resultados += Executar-Gate -Nome 'Catalogo unico de Skills' -Script 'check-skill-catalog.ps1' -Tipo 'OBRIGATORIO'
 
 # 2. Completude de demanda (sempre)
 $resultados += Executar-Gate -Nome 'Completude de demanda (secao 7.1)' -Script 'check-demand-complete.ps1' -Tipo 'OBRIGATORIO'

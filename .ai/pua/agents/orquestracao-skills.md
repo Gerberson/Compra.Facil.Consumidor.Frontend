@@ -200,6 +200,39 @@ Não chamar todas as Skills se a alteração não afetar suas responsabilidades.
 
 ---
 
+# 6. Exemplo - feature frontend
+
+Requisito:
+
+```text
+Nova tela de Gestão de Estoque para o app do consumidor (mobile e desktop).
+```
+
+Grafo padrão (PROTOCOL-DECISION-044):
+
+```text
+especialista-arquiteto-frontend (ARQFE)
+   ↓
+especialista-implementador-frontend (IMPFE)
+   ↓
+IMPLEMENTADOR
+   ↓
+especialista-validador-frontend (VALFE)
+   ↓
+VALIDADOR
+```
+
+Por que este grafo:
+
+- ARQFE define a especificação da feature (componentes, estados, UI/UX,
+  responsividade, integração com API) — não implementa.
+- IMPFE só faz sentido depois de ARQFE (dependência direta; nunca em paralelo).
+- VALFE só faz sentido depois do IMPLEMENTADOR (valida código, não intenção).
+- Se a demanda passar no fast-path SIMPLES (execucao-final.md secao 9.1), o grafo
+  reduz a IMPLEMENTADOR → VALIDADOR.
+- Se a feature consumir contrato de API novo, especialista-api pode ser
+  adicionada em paralelo com ARQFE.
+
 ---
 
 ## Navegacao

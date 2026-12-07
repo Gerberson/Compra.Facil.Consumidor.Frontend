@@ -2,7 +2,7 @@
 id: protocolo
 tipo: protocolo
 status: ATIVO
-versao: "1.0.0"
+versao: "1.0.1"
 tags:
   - tipo/protocolo
   - escopo/framework
@@ -12,7 +12,7 @@ tags:
 
 # Protocolo Universal de Agentes
 
-**Versão:** 1.0.0
+**Versão:** 1.0.1
 **Data:** 2026-09-03
 **Autoridade canônica:** este documento. Em divergência com qualquer outro
 arquivo do framework, prevalece `.ai/pua/protocol/protocolo.md`.

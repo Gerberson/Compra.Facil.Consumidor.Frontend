@@ -123,6 +123,10 @@ Skills independentes (ex.: DDD + API + Infraestrutura) podem executar **em paral
 
 ### Skills disponíveis
 
+> **Catálogo canônico:** [[pua/skills/INDEX|índice de Skills]] (gate
+> `check-skill-catalog.ps1`). A tabela abaixo é derivada — em divergência,
+> prevalece o índice.
+
 | Prefixo | Skill | Responsabilidade |
 |---------|-------|------------------|
 | DDD | especialista-ddd | Domínio, entidades, Value Objects, regras de negócio, invariantes, Domain Notifications |
@@ -134,6 +138,9 @@ Skills independentes (ex.: DDD + API + Infraestrutura) podem executar **em paral
 | CLEAN | especialista-clean-code | Clean Code adaptativo à tecnologia do projeto |
 | INFRA | especialista-infraestrutura | Persistência, banco de dados, boas práticas de BD, ORM, integrações |
 | TEST | especialista-testes | Testes unitários e de integração tecnologia-adaptativa (estratégia + cenários + cobertura + mecânica) |
+| ARQFE | especialista-arquiteto-frontend | Especificação técnica de frontend (arquitetura da feature, componentes, UI/UX, estados, responsividade, acessibilidade, testes) |
+| IMPFE | especialista-implementador-frontend | Plano de implementação frontend (arquivos, props, hooks, serviços, mapeamento API→UI, sequência) |
+| VALFE | especialista-validador-frontend | Validação adversarial de frontend (relatório estruturado; não aprova) |
 
 ### Regras de execução
 
@@ -219,7 +226,7 @@ PACOTE → ANALISAR CÓDIGO → IMPLEMENTAR → TESTES → BUILD → SMOKE TEST 
 - Respeitar decisões e contratos; conflito → reportar ao Orquestrador (nunca alterar silenciosamente)
 - Testes obrigatórios para comportamento novo/alterado
 - Build quebrado impede conclusão
-- **Smoke test de runtime obrigatório** (PROTOCOL-DECISION-001): subir a aplicação, `GET /openapi/v1.json` → 200 com exemplos (quando houver API), exercitar ≥1 leitura + ≥1 escrita por grupo, aplicar migrations. Evidências no Handoff
+- **Smoke test de runtime obrigatório** (PROTOCOL-DECISION-001): conforme o **perfil tecnológico** do projeto (`framework/perfil-tecnologico.md` + declaração em `.ai/docs/artifacts/projeto/perfil-tecnologico.md`) — tipicamente: subir a aplicação, `GET /openapi/v1.json` → 200 com exemplos (quando houver API), exercitar ≥1 leitura + ≥1 escrita por grupo, aplicar migrations. Sem equivalente declarado ⇒ `NÃO APLICÁVEL` justificado. Evidências no Handoff
 - **Não pode declarar aprovação** — só `IMPLEMENTADO`
 
 ### Saída
@@ -240,11 +247,11 @@ Permissão distinta de `VALIDATE`. Verifica completude estrutural do Handoff:
 - Artefatos referenciados
 - Bloqueios/conflitos identificados
 - Próxima ação definida
-- Resultado de `dotnet test` declarado (total, passaram, falharam)
-- **Evidências do smoke test de runtime** (startup, `/openapi/v1.json`, leitura+escrita, migrations) — ausência ⇒ `REQUEST_CORRECTION`
-- OpenAPI/Swagger UI verificado (quando aplicável): endpoints com `WithName()` + `WithSummary()` + `WithDescription()` + `Produces<T>` + parâmetros tipados
-- **Gate de contrato de API** (PROTOCOL-DECISION-013): `pwsh scripts/check-contract.ps1` sobre `.ai/docs/artifacts/contratos/REQ-XXX/contratos-api.md`; ausente ou inválido ⇒ `REQUEST_CORRECTION`
-- **Gate de estrutura de arquivos** (PROTOCOL-DECISION-014): `pwsh scripts/check-type-file-match.ps1` deve retornar `PASS` (um tipo público por arquivo, nome igual ao arquivo)
+- Resultado da suíte de testes do **perfil tecnológico** declarado (total, passaram, falharam — ex.: `dotnet test`)
+- **Evidências do smoke test de runtime** conforme o perfil tecnológico (startup, contrato de API quando aplicável, leitura+escrita, migrations) — ausência ⇒ `REQUEST_CORRECTION`
+- OpenAPI/Swagger UI verificado (quando o perfil tecnológico declarar API): endpoints com `WithName()` + `WithSummary()` + `WithDescription()` + `Produces<T>` + parâmetros tipados
+- **Gate de contrato de API** (PROTOCOL-DECISION-013) — CONDICIONAL quando houver API: `pwsh scripts/check-contract.ps1` sobre `.ai/docs/artifacts/contratos/REQ-XXX/contratos-api.md`; ausente ou inválido ⇒ `REQUEST_CORRECTION`
+- **Gate de estrutura de arquivos** (PROTOCOL-DECISION-014) — CONDICIONAL conforme o perfil tecnológico: `pwsh scripts/check-type-file-match.ps1` deve retornar `PASS` (um tipo público por arquivo, nome igual ao arquivo) quando a regra estiver declarada
 - **Gate do vault** (PROTOCOL-DECISION-021): `pwsh scripts/check-vault.ps1` deve retornar `PASS` (frontmatter, wikilinks e tags válidos em `.ai/`); falha ⇒ `REQUEST_CORRECTION`
 - **Gate plano de execução × handoffs** (PROTOCOL-DECISION-015): cada etapa do `PLANO-EXECUCAO.md` tem handoff correspondente e cada contrato da demanda tem implementação mapeada em `HANDOFF-NNN-IMP-map.md`; lacuna ⇒ `REQUEST_CORRECTION` (ou `BLOQUEADA` quando impedir a execução)
 
@@ -278,7 +285,10 @@ Deve **tentar encontrar problemas**, não confirmar o trabalho. Pergunta: "Qual 
 
 ### Execução de testes pelo Validador
 
-O Validador DEVE executar `dotnet test` independentemente. Não confiar apenas no relatório do Implementador.
+O Validador DEVE executar a suíte de testes do **perfil tecnológico**
+independentemente. Não confiar apenas no relatório do Implementador.
+
+Referência .NET (quando o perfil declarar):
 
 ```
 dotnet test --filter "Category=Unit"          → 100% passou
@@ -304,8 +314,8 @@ O Validador DEVE confirmar:
 O Validador DEVE reproduzir o smoke test do Implementador (não confiar apenas no relatório):
 
 1. Subir a aplicação; confirmar startup sem erro fatal
-2. Para banco: migrations aplicadas e `dotnet ef migrations list` sem pendências
-3. Exercitar ≥1 endpoint de leitura e ≥1 de escrita por grupo de recursos
+2. Para banco: migrations aplicadas e `dotnet ef migrations list` sem pendências (equivalente do perfil tecnológico)
+3. Exercitar ≥1 endpoint de leitura e ≥1 de escrita por grupo de recursos (ou o smoke test declarado no perfil)
 
 Critério operacional marcado `NÃO VALIDÁVEL` **impede** `APROVADO` sem escalada explícita do usuário registrada como decisão (PROTOCOL-DECISION-003).
 

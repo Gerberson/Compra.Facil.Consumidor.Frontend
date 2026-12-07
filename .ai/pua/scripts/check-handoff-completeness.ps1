@@ -53,7 +53,9 @@ $handoffsRoot = if ($Path) {
 $skillsComPadroes = @('especialista-ddd', 'especialista-cqrs', 'especialista-api',
                       'especialista-infraestrutura', 'especialista-testes')
 $skillsSemPadroes = @('especialista-arquitetura-modular', 'especialista-clean-code',
-                      'especialista-solid', 'especialista-design-patterns')
+                      'especialista-solid', 'especialista-design-patterns',
+                      'especialista-arquiteto-frontend', 'especialista-implementador-frontend',
+                      'especialista-validador-frontend')
 
 function Get-SkillDeOrigem {
     param([string]$Conteudo)
@@ -111,7 +113,10 @@ foreach ($arquivo in $arquivos) {
                                  'especialista-ddd', 'especialista-cqrs', 'especialista-api',
                                  'especialista-arquitetura-modular', 'especialista-clean-code',
                                  'especialista-solid', 'especialista-design-patterns',
-                                 'especialista-infraestrutura', 'especialista-testes')
+                                 'especialista-infraestrutura', 'especialista-testes',
+                                 'ARQFE', 'IMPFE', 'VALFE',
+                                 'especialista-arquiteto-frontend', 'especialista-implementador-frontend',
+                                 'especialista-validador-frontend')
     if (-not $ehSkill) { continue }
 
     $verificados++
@@ -127,6 +132,9 @@ foreach ($arquivo in $arquivos) {
         '^(DESIGN|especialista-design-patterns)$'               { 'especialista-design-patterns' }
         '^(INFRA|INFRAESTRUTURA|especialista-infraestrutura)$'  { 'especialista-infraestrutura' }
         '^(TEST|TESTES|especialista-testes)$'                   { 'especialista-testes' }
+        '^(ARQFE|especialista-arquiteto-frontend)$'             { 'especialista-arquiteto-frontend' }
+        '^(IMPFE|especialista-implementador-frontend)$'         { 'especialista-implementador-frontend' }
+        '^(VALFE|especialista-validador-frontend)$'             { 'especialista-validador-frontend' }
         default                                                 { $null }
     }
 

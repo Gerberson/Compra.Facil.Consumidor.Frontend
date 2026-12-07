@@ -51,7 +51,7 @@ if (-not (Test-Path -LiteralPath (Join-Path $repoRoot '.ai'))) { $repoRoot = $PS
 $runtimeRoot = if ($Path) {
     if ([System.IO.Path]::IsPathRooted($Path)) { $Path } else { Join-Path $repoRoot $Path }
 } else {
-    Join-Path $repoRoot '.ai/runtime'
+    Join-Path $repoRoot '.ai/docs/runtime'
 }
 
 # Mapa de acentuacao para base, construido por codepoint (independe do encoding).
@@ -83,7 +83,7 @@ function Remove-Acentos([string]$texto) {
 }
 
 function Get-EnumEventos {
-    $readme = Join-Path $repoRoot '.ai/runtime/events/README-events.md'
+    $readme = Join-Path $repoRoot '.ai/docs/runtime/events/README-events.md'
     if (-not (Test-Path -LiteralPath $readme)) { return @() }
     $linhas = Get-Content -LiteralPath $readme -Encoding utf8
     $tipos = @()
