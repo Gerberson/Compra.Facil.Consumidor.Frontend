@@ -1,0 +1,206 @@
+{
+  "main": {
+    "id": "3ccfe836d8347caa",
+    "type": "split",
+    "children": [
+      {
+        "id": "f7bd4607bea0d74e",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "8e0498b252f7c2d7",
+            "type": "leaf",
+            "state": {
+              "type": "localgraph",
+              "state": {
+                "options": {
+                  "collapse-filter": false,
+                  "search": "",
+                  "localJumps": 1,
+                  "localBacklinks": true,
+                  "localForelinks": true,
+                  "localInterlinks": false,
+                  "showTags": false,
+                  "showAttachments": false,
+                  "hideUnresolved": false,
+                  "collapse-color-groups": false,
+                  "colorGroups": [],
+                  "collapse-display": false,
+                  "showArrow": true,
+                  "textFadeMultiplier": 0,
+                  "nodeSizeMultiplier": 1,
+                  "lineSizeMultiplier": 1,
+                  "collapse-forces": true,
+                  "centerStrength": 0.518713248970312,
+                  "repelStrength": 10,
+                  "linkStrength": 1,
+                  "linkDistance": 250,
+                  "scale": 0.7514342322277573,
+                  "close": false
+                }
+              },
+              "icon": "lucide-git-fork",
+              "title": "Grafo local"
+            }
+          },
+          {
+            "id": "ea454e8b29fdab3c",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Visualização em gráfico"
+            }
+          }
+        ],
+        "currentTab": 1
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "0460f6896a2f4a44",
+    "type": "split",
+    "children": [
+      {
+        "id": "520b5bf53511b644",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "1c7d6893558e3c97",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Explorador de arquivos"
+            }
+          },
+          {
+            "id": "d316341fdab6bd80",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Procurar"
+            }
+          },
+          {
+            "id": "fb6fc1afe1042223",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Marcadores"
+            }
+          }
+        ],
+        "currentTab": 1
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "2c5740cb911dd3ef",
+    "type": "split",
+    "children": [
+      {
+        "id": "ce9ac3081db1d5bd",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "4d8c923069b2bbe9",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "987be6f31c78fea5",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Links de saída"
+            }
+          },
+          {
+            "id": "0e0fcfd9d52baba7",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Abrir a troca rápida": false,
+      "graph:Abrir visualização em gráfico": false,
+      "canvas:Criar novo canvas": false,
+      "templates:Inserir modelo": false,
+      "bases:Criar nova base": false
+    }
+  },
+  "active": "ea454e8b29fdab3c",
+  "lastOpenFiles": [
+    "artifacts/projeto/KNW-011.md",
+    "plans/REQ-001.md",
+    "handoffs/REQ-001/HANDOFF-001-ARQ-to-ORQ.md",
+    "DASHBOARD.md",
+    "framework/vault-obsidian.md",
+    "handoffs/INDEX.md",
+    "plans/_template.md",
+    "Sem título.base",
+    "handoffs/REQ-001/HANDOFF-004-CQRS-to-ORQ.md",
+    "handoffs/REQ-001/PLANO-EXECUCAO.md",
+    "handoffs/REQ-001/HANDOFF-014-VAL-to-ORQ.md",
+    "artifacts/projeto/KNW-001.md",
+    "templates/controle-qualidade.md",
+    "INDEX.md",
+    "runtime/events/REQ-001.md",
+    "Sem título.canvas"
+  ]
+}

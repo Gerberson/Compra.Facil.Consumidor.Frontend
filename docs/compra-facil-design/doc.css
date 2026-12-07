@@ -1,0 +1,185 @@
+/* ─────────────────────────────────────────────
+   Páginas de documentação renderizadas (HTML).
+   Usa os tokens de apresentacao.css / globals.css.
+   ───────────────────────────────────────────── */
+html { scroll-behavior: smooth; }
+::selection { background: var(--ds-brand-bg); color: var(--ds-brand); }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--ds-border-strong); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ds-text-tertiary); }
+
+.doc-topbar {
+  position: sticky; top: 0; z-index: 50; height: 3.5rem;
+  border-bottom: 1px solid var(--ds-border-default);
+  background: color-mix(in srgb, var(--ds-bg-base) 82%, transparent);
+  backdrop-filter: blur(10px);
+}
+.doc-topbar-inner {
+  width: 100%; max-width: 1100px; margin: 0 auto; height: 100%;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 0 1.5rem;
+}
+.doc-brand { display: flex; align-items: center; gap: 0.625rem; text-decoration: none; color: var(--ds-text-primary); min-width: 0; }
+.doc-logo {
+  width: 2rem; height: 2rem; border-radius: 10px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, var(--ds-brand), color-mix(in srgb, var(--ds-brand) 55%, #000));
+  color: #fff; font-weight: 800; font-size: 0.8rem; box-shadow: var(--ds-shadow-glow);
+}
+.doc-brand-text strong { display: block; font-size: 0.875rem; line-height: 1.2; white-space: nowrap; }
+.doc-brand-text span { display: block; font-size: 0.7rem; color: var(--ds-text-tertiary); white-space: nowrap; }
+.doc-actions { display: flex; align-items: center; gap: 0.25rem; }
+.doc-link {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  font-size: 0.75rem; font-weight: 600; text-decoration: none;
+  color: var(--ds-text-secondary); padding: 0.45rem 0.7rem; border-radius: 8px;
+  white-space: nowrap;
+}
+.doc-link:hover { background: var(--ds-bg-elevated); color: var(--ds-text-primary); }
+.doc-icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.25rem; height: 2.25rem; border-radius: 9999px;
+  border: 1px solid var(--ds-border-default); background: var(--ds-bg-card);
+  color: var(--ds-text-secondary); cursor: pointer; transition: background 150ms, color 150ms;
+}
+.doc-icon-btn:hover { background: var(--ds-bg-elevated); color: var(--ds-text-primary); }
+.doc-icon-btn svg { width: 1rem; height: 1rem; }
+
+.doc-wrap { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+.doc-article {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--ds-text-primary);
+}
+.doc-article > *:first-child { margin-top: 0; }
+
+.doc-article h1 {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin: 0 0 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--ds-border-subtle);
+}
+.doc-article h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  margin: 2.5rem 0 0.75rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--ds-border-subtle);
+  scroll-margin-top: 4.5rem;
+}
+.doc-article h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 1.75rem 0 0.5rem;
+  scroll-margin-top: 4.5rem;
+}
+.doc-article h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 1.25rem 0 0.4rem;
+  scroll-margin-top: 4.5rem;
+}
+.doc-article p { margin: 0.75rem 0; }
+.doc-article ul, .doc-article ol { margin: 0.75rem 0; padding-left: 1.5rem; }
+.doc-article ul { list-style: disc; }
+.doc-article ol { list-style: decimal; }
+.doc-article li { margin: 0.3rem 0; }
+.doc-article li > input[type="checkbox"] {
+  accent-color: var(--ds-brand);
+  margin-right: 0.35rem;
+  vertical-align: middle;
+}
+.doc-article a { color: var(--ds-brand); text-decoration: none; }
+.doc-article a:hover { text-decoration: underline; }
+.doc-article strong { font-weight: 700; }
+.doc-article em { font-style: italic; }
+.doc-article code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  background: var(--ds-bg-elevated);
+  padding: 0.1rem 0.35rem;
+  border-radius: 5px;
+}
+.doc-article pre {
+  margin: 1rem 0;
+  padding: 1rem;
+  overflow-x: auto;
+  background: var(--ds-bg-surface);
+  border: 1px solid var(--ds-border-subtle);
+  border-radius: 10px;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+.doc-article pre code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
+}
+.doc-article blockquote {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--ds-brand);
+  background: var(--ds-bg-surface);
+  border-radius: 0 8px 8px 0;
+  color: var(--ds-text-secondary);
+}
+.doc-article blockquote p { margin: 0.25rem 0; }
+.doc-article hr {
+  border: 0;
+  border-top: 1px solid var(--ds-border-subtle);
+  margin: 2rem 0;
+}
+.doc-article .md-table-wrap {
+  overflow-x: auto;
+  margin: 1rem 0;
+  border: 1px solid var(--ds-border-subtle);
+  border-radius: 10px;
+}
+.doc-article table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+.doc-article thead { background: var(--ds-bg-surface); color: var(--ds-text-secondary); }
+.doc-article th {
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--ds-border-default);
+}
+.doc-article td {
+  padding: 0.5rem 0.7rem;
+  border-bottom: 1px solid var(--ds-border-subtle);
+  vertical-align: top;
+}
+.doc-article tbody tr:last-child td { border-bottom: 0; }
+.doc-article tbody tr:hover { background: var(--ds-bg-elevated); }
+.doc-article img { max-width: 100%; height: auto; }
+
+.doc-footer {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem;
+  margin-top: 3rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--ds-border-subtle);
+  font-size: 0.75rem; color: var(--ds-text-tertiary);
+}
+.doc-footer a { color: var(--ds-text-secondary); text-decoration: none; }
+.doc-footer a:hover { color: var(--ds-brand); }
+.doc-footer code { font-size: 0.72rem; }
+
+@media (max-width: 720px) {
+  .doc-topbar-inner { padding: 0 1rem; }
+  .doc-wrap { padding: 1.5rem 1rem 3rem; }
+  .doc-brand-text span { display: none; }
+  .doc-link { padding: 0.4rem 0.5rem; }
+}
+@media (max-width: 520px) {
+  .doc-actions .doc-link:first-child { display: none; }
+}

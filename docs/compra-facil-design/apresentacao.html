@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Compra Fácil — Design System &amp; Tecnologias</title>
+<!-- Fonte Inter real (extraída do next/font) -->
+<link rel="stylesheet" href="./fonts.css" />
+<!-- CSS gerado pelo Tailwind do projeto escaneando este HTML -->
+<link rel="stylesheet" href="./apresentacao.css" />
+<style>
+  /* ─────────────────────────────────────────────
+     Chrome da apresentação (layout/documentação).
+     Os COMPONENTES usam as classes Tailwind reais
+     do app — nada de CSS paralelo para eles.
+     ───────────────────────────────────────────── */
+  html { scroll-behavior: smooth; }
+  ::selection { background: var(--ds-brand-bg); color: var(--ds-brand); }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--ds-border-strong); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--ds-text-tertiary); }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 50; height: 3.5rem;
+    border-bottom: 1px solid var(--ds-border-default);
+    background: color-mix(in srgb, var(--ds-bg-base) 82%, transparent);
+    backdrop-filter: blur(10px);
+  }
+  .topbar-inner {
+    width: 100%; max-width: 1440px; margin: 0 auto; height: 100%;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: 0 1.5rem;
+  }
+  .brand { display: flex; align-items: center; gap: 0.625rem; text-decoration: none; color: var(--ds-text-primary); min-width: 0; }
+  .brand-logo {
+    width: 2rem; height: 2rem; border-radius: 10px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--ds-brand), color-mix(in srgb, var(--ds-brand) 55%, #000));
+    color: #fff; font-weight: 800; font-size: 0.8rem; box-shadow: var(--ds-shadow-glow);
+  }
+  .brand-text strong { display: block; font-size: 0.875rem; line-height: 1.2; white-space: nowrap; }
+  .brand-text span { display: block; font-size: 0.7rem; color: var(--ds-text-tertiary); white-space: nowrap; }
+  .topbar-actions { display: flex; align-items: center; gap: 0.5rem; }
+  .topbar-link {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    font-size: 0.75rem; font-weight: 600; text-decoration: none;
+    color: var(--ds-text-secondary); padding: 0.45rem 0.7rem; border-radius: 8px;
+  }
+  .topbar-link:hover { background: var(--ds-bg-elevated); color: var(--ds-text-primary); }
+  .menu-toggle { display: none; }
+
+  .layout {
+    display: grid; grid-template-columns: 264px minmax(0, 1fr); gap: 2.5rem;
+    max-width: 1440px; margin: 0 auto; padding: 0 1.5rem;
+  }
+  .sidebar {
+    position: sticky; top: 4.5rem; align-self: start;
+    max-height: calc(100vh - 5.5rem); overflow-y: auto;
+    padding: 1.5rem 0; font-size: 0.8125rem;
+  }
+  .sidebar-group {
+    font-size: 0.625rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--ds-text-tertiary);
+    padding: 1rem 0.75rem 0.35rem;
+  }
+  .sidebar a {
+    display: block; padding: 0.35rem 0.75rem; border-radius: 8px;
+    color: var(--ds-text-secondary); text-decoration: none; line-height: 1.4;
+  }
+  .sidebar a:hover { background: var(--ds-bg-elevated); color: var(--ds-text-primary); }
+  .sidebar a.active { background: var(--ds-brand-bg); color: var(--ds-brand); font-weight: 600; }
+
+  main { min-width: 0; padding: 2rem 0 5rem; }
+  section { scroll-margin-top: 5rem; margin-bottom: 3.5rem; }
+  .section-title {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-size: 1.5rem; font-weight: 800; margin: 0 0 0.5rem; letter-spacing: -0.015em;
+  }
+  .section-title .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 1.75rem; height: 1.75rem; border-radius: 8px; flex-shrink: 0;
+    background: var(--ds-brand-bg); color: var(--ds-brand);
+    font-size: 0.8rem; font-weight: 800;
+  }
+  .section-lead { color: var(--ds-text-secondary); font-size: 0.9375rem; margin: 0 0 1.5rem; max-width: 75ch; }
+  .sub-title { font-size: 1.0625rem; font-weight: 700; margin: 1.75rem 0 0.75rem; }
+  .tiny { font-size: 0.75rem; color: var(--ds-text-tertiary); }
+  .muted { color: var(--ds-text-secondary); }
+
+  .hero {
+    position: relative; overflow: hidden;
+    border: 1px solid var(--ds-border-subtle); border-radius: 20px;
+    background:
+      radial-gradient(900px 320px at 15% 0%, var(--ds-brand-bg), transparent 70%),
+      var(--ds-bg-card);
+    padding: 2.5rem; margin-bottom: 2rem; box-shadow: var(--ds-shadow-card);
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: auto -60px -120px auto;
+    width: 320px; height: 320px; border-radius: 50%;
+    background: var(--ds-brand-glow); filter: blur(40px); pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    border: 1px solid var(--ds-brand-border); background: var(--ds-bg-card);
+    color: var(--ds-brand); font-size: 0.7rem; font-weight: 700;
+    padding: 0.3rem 0.7rem; border-radius: 9999px; margin-bottom: 1rem;
+  }
+  .hero h1 { margin: 0; font-size: clamp(1.75rem, 4vw, 2.75rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.025em; }
+  .hero h1 em { color: var(--ds-brand); font-style: normal; }
+  .hero p { margin: 0.9rem 0 0; max-width: 62ch; color: var(--ds-text-secondary); font-size: 1rem; }
+  .hero-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; margin-top: 1.75rem; position: relative; z-index: 1; }
+  .stat { border: 1px solid var(--ds-border-subtle); border-radius: 14px; background: var(--ds-bg-card); padding: 0.85rem 1rem; box-shadow: var(--ds-shadow-card); }
+  .stat strong { display: block; font-size: 1.4rem; font-weight: 800; line-height: 1.2; }
+  .stat span { font-size: 0.72rem; color: var(--ds-text-secondary); }
+
+  .demo-card {
+    border: 1px solid var(--ds-border-subtle); border-radius: 14px;
+    background: var(--ds-bg-card); box-shadow: var(--ds-shadow-card);
+    overflow: hidden; margin-bottom: 1.25rem;
+  }
+  .demo-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: 0.9rem 1.25rem; border-bottom: 1px solid var(--ds-border-subtle); flex-wrap: wrap;
+  }
+  .demo-title { font-size: 0.95rem; font-weight: 700; }
+  .demo-path { font-family: ui-monospace, monospace; font-size: 0.68rem; color: var(--ds-text-tertiary); }
+  .demo-body { padding: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-start; }
+  .demo-body.col { flex-direction: column; align-items: stretch; }
+  .demo-label {
+    width: 100%; font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.06em; color: var(--ds-text-tertiary); margin: 0.35rem 0 0;
+  }
+  .demo-label:first-child { margin-top: 0; }
+  .demo-row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; width: 100%; }
+
+  .code-wrap { border-top: 1px solid var(--ds-border-subtle); }
+  .code-wrap summary {
+    cursor: pointer; padding: 0.7rem 1.25rem; font-size: 0.72rem; font-weight: 600;
+    color: var(--ds-text-secondary); user-select: none; list-style: none;
+  }
+  .code-wrap summary::-webkit-details-marker { display: none; }
+  .code-wrap summary:hover { background: var(--ds-bg-surface); }
+  .code-wrap pre {
+    margin: 0; padding: 1rem 1.25rem 1.25rem; overflow-x: auto;
+    font-size: 0.72rem; line-height: 1.65; color: var(--ds-text-primary);
+    background: var(--ds-bg-surface); border-top: 1px solid var(--ds-border-subtle);
+  }
+
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 0.7rem; }
+  .swatch { border: 1px solid var(--ds-border-default); border-radius: 10px; overflow: hidden; background: var(--ds-bg-card); }
+  .swatch-color { height: 52px; }
+  .swatch-meta { padding: 0.5rem 0.6rem; }
+  .swatch-name { font-size: 0.75rem; font-weight: 600; }
+  .swatch-var { font-family: ui-monospace, monospace; font-size: 0.62rem; color: var(--ds-text-tertiary); word-break: break-all; }
+
+  .surface-stack { display: flex; flex-direction: column; gap: 0.4rem; }
+  .surface-row { display: flex; align-items: center; gap: 0.75rem; }
+  .surface-chip { width: 2.5rem; height: 2.5rem; border-radius: 8px; border: 1px solid var(--ds-border-default); flex-shrink: 0; }
+  .surface-row code { font-size: 0.72rem; color: var(--ds-text-secondary); }
+
+  .radius-row { display: flex; flex-wrap: wrap; gap: 1rem; }
+  .radius-sample {
+    width: 96px; height: 64px; background: var(--ds-brand-bg);
+    border: 1px solid var(--ds-brand-border); display: flex; align-items: flex-end;
+    justify-content: center; padding-bottom: 0.35rem; font-size: 0.65rem; color: var(--ds-brand); font-weight: 600;
+  }
+  .shadow-row { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+  .shadow-sample {
+    width: 150px; height: 78px; border-radius: 14px; background: var(--ds-bg-card);
+    border: 1px solid var(--ds-border-subtle); display: flex; align-items: center;
+    justify-content: center; font-size: 0.68rem; color: var(--ds-text-secondary); font-family: ui-monospace, monospace;
+  }
+
+  .anim-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.75rem; }
+  .anim-card { border: 1px solid var(--ds-border-subtle); border-radius: 10px; background: var(--ds-bg-card); padding: 0.75rem; font-size: 0.72rem; color: var(--ds-text-secondary); }
+  .anim-box { height: 40px; border-radius: 8px; background: var(--ds-brand-bg); border: 1px solid var(--ds-brand-border); margin-bottom: 0.5rem; }
+
+  .type-row { display: flex; align-items: baseline; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px dashed var(--ds-border-default); }
+  .type-row:last-child { border-bottom: 0; }
+  .type-row .sample { flex: 1; min-width: 0; }
+  .type-row .spec { font-family: ui-monospace, monospace; font-size: 0.68rem; color: var(--ds-text-tertiary); white-space: nowrap; }
+  .t-lg { font-size: 1.125rem; font-weight: 700; }
+  .t-base { font-size: 1rem; font-weight: 700; }
+  .t-sm { font-size: 0.875rem; }
+  .t-xs { font-size: 0.75rem; font-weight: 600; color: var(--ds-text-secondary); }
+  .t-micro { font-size: 0.625rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ds-text-tertiary); }
+
+  .arch { display: flex; flex-direction: column; gap: 0.4rem; align-items: center; }
+  .arch-layer {
+    width: 100%; max-width: 720px; border-radius: 12px;
+    border: 1px solid var(--ds-border-default); background: var(--ds-bg-card);
+    padding: 0.85rem 1rem; box-shadow: var(--ds-shadow-card);
+    display: flex; align-items: flex-start; gap: 0.85rem;
+  }
+  .arch-layer .layer-tag {
+    flex-shrink: 0; font-family: ui-monospace, monospace; font-size: 0.66rem; font-weight: 700;
+    color: var(--ds-brand); background: var(--ds-brand-bg); border: 1px solid var(--ds-brand-border);
+    padding: 0.2rem 0.45rem; border-radius: 6px;
+  }
+  .arch-layer strong { display: block; font-size: 0.85rem; }
+  .arch-layer span { font-size: 0.74rem; color: var(--ds-text-secondary); }
+  .arch-arrow { color: var(--ds-text-tertiary); font-size: 0.9rem; line-height: 1; }
+
+  .tech-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.7rem; }
+  .tech-card { border: 1px solid var(--ds-border-subtle); border-radius: 14px; background: var(--ds-bg-card); padding: 0.9rem 1rem; box-shadow: var(--ds-shadow-card); }
+  .tech-card .tech-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+  .tech-card strong { font-size: 0.9rem; }
+  .tech-card .ver {
+    font-family: ui-monospace, monospace; font-size: 0.64rem; font-weight: 700;
+    color: var(--ds-brand); background: var(--ds-brand-bg); border: 1px solid var(--ds-brand-border);
+    padding: 0.1rem 0.4rem; border-radius: 9999px; white-space: nowrap;
+  }
+  .tech-card p { margin: 0.35rem 0 0; font-size: 0.74rem; color: var(--ds-text-secondary); }
+
+  .callout {
+    display: flex; gap: 0.75rem; align-items: flex-start;
+    border: 1px solid var(--ds-border-default); border-radius: 12px;
+    background: var(--ds-bg-surface); padding: 0.9rem 1rem; margin: 1rem 0;
+    font-size: 0.85rem; color: var(--ds-text-secondary);
+  }
+  .callout svg { width: 1.1rem; height: 1.1rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .callout.warn { border-color: var(--ds-brand-border); background: var(--ds-brand-bg); color: var(--ds-brand); }
+  .callout.info { border-color: color-mix(in srgb, var(--ds-info) 30%, transparent); background: var(--ds-info-bg); color: var(--ds-info); }
+  .callout.danger { border-color: color-mix(in srgb, var(--ds-danger) 30%, transparent); background: var(--ds-danger-bg); color: var(--ds-danger); }
+  .callout strong { color: var(--ds-text-primary); }
+
+  .checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+  .checklist li { display: flex; gap: 0.55rem; align-items: flex-start; font-size: 0.875rem; color: var(--ds-text-secondary); }
+  .checklist li::before {
+    content: "✓"; flex-shrink: 0; width: 1.1rem; height: 1.1rem; border-radius: 9999px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--ds-brand-bg); color: var(--ds-brand); font-size: 0.7rem; font-weight: 800; margin-top: 0.1rem;
+  }
+
+  .footer { border-top: 1px solid var(--ds-border-subtle); padding: 2rem 0 3rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; color: var(--ds-text-tertiary); font-size: 0.75rem; }
+  .footer a { color: var(--ds-text-secondary); text-decoration: none; }
+  .footer a:hover { color: var(--ds-brand); }
+
+  @media (max-width: 1023px) {
+    .layout { grid-template-columns: 1fr; padding: 0 1rem; gap: 0; }
+    .sidebar { display: none; }
+    .sidebar.open {
+      display: block; position: fixed; inset: 3.5rem 0 0 0; z-index: 40;
+      background: var(--ds-bg-base); padding: 1rem 1.25rem 2rem;
+      max-height: none; overflow-y: auto; border-top: 1px solid var(--ds-border-default);
+    }
+    .menu-toggle { display: inline-flex; }
+    .hero { padding: 1.75rem; }
+    main { padding-top: 1.25rem; }
+    .brand-text span { display: none; }
+  }
+  @media (max-width: 560px) {
+    .topbar-inner { padding: 0 1rem; }
+    .topbar-link { display: none; }
+    .demo-body { padding: 1rem; }
+    .demo-head { padding: 0.8rem 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#visao">
+      <span class="brand-logo">CF</span>
+      <span class="brand-text">
+        <strong>Compra Fácil</strong>
+        <span>Design System &amp; Tecnologias</span>
+      </span>
+    </a>
+    <div class="topbar-actions">
+      <a class="topbar-link" href="./DESIGN-SYSTEM.html" title="Abrir versão renderizada">Design System.md</a>
+      <a class="topbar-link" href="./TECNOLOGIAS.html" title="Abrir versão renderizada">Tecnologias.md</a>
+      <button class="menu-toggle inline-flex h-9 w-9 items-center justify-center rounded-ds-md border border-ds-border-default bg-ds-bg-card text-ds-text-secondary transition-colors hover:bg-ds-bg-elevated hover:text-ds-text-primary" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <button class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-ds-border-default bg-ds-bg-card text-ds-text-secondary transition-colors hover:bg-ds-bg-elevated hover:text-ds-text-primary" id="themeToggle" aria-label="Alternar tema" title="Alternar tema">
+        <svg id="iconSun" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg id="iconMoon" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-group">Visão geral</div>
+    <a href="#visao" class="active">Apresentação</a>
+
+    <div class="sidebar-group">Fundamentos</div>
+    <a href="#hierarquia">Hierarquia de fundos</a>
+    <a href="#cores">Tokens de cor</a>
+    <a href="#tipografia">Tipografia</a>
+    <a href="#raios">Raios &amp; elevação</a>
+    <a href="#movimento">Movimento</a>
+    <a href="#tema">Dark mode &amp; temas</a>
+
+    <div class="sidebar-group">Componentes</div>
+    <a href="#button">Button</a>
+    <a href="#badge">Badge</a>
+    <a href="#campos">Input / Select / Textarea</a>
+    <a href="#checkbox">Checkbox</a>
+    <a href="#chips">Chips</a>
+    <a href="#empty">EmptyState</a>
+    <a href="#pagination">Pagination</a>
+    <a href="#skeleton">Skeleton</a>
+    <a href="#sidebar-nav">SidebarNav</a>
+    <a href="#modal">Modal &amp; ConfirmDialog</a>
+    <a href="#dropdown">DropdownMenu</a>
+    <a href="#toast">Toast</a>
+
+    <div class="sidebar-group">Padrões</div>
+    <a href="#tabela">Tabela</a>
+    <a href="#card">Card &amp; KPI</a>
+    <a href="#banner">Banner de erro</a>
+    <a href="#acessibilidade">Acessibilidade</a>
+    <a href="#divergencias">Divergências</a>
+
+    <div class="sidebar-group">Tecnologias</div>
+    <a href="#stack">Stack</a>
+    <a href="#arquitetura">Arquitetura</a>
+    <a href="#rotas">Rotas</a>
+    <a href="#estado">Estado &amp; dados</a>
+    <a href="#servicos">Serviços &amp; erros</a>
+    <a href="#formularios">Formulários</a>
+    <a href="#msw">MSW</a>
+    <a href="#testes">Testes E2E</a>
+    <a href="#ambiente">Ambiente</a>
+    <a href="#seguranca">Segurança</a>
+    <a href="#convencoes">Convenções</a>
+  </aside>
+
+  <main>
+    <!-- HERO -->
+    <section id="visao">
+      <div class="hero">
+        <span class="hero-badge">◆ Documento vivo · auditoria do código</span>
+        <h1>Um <em>design system</em> e uma stack<br />para outros projetos seguirem.</h1>
+        <p>
+          Tokens, componentes, padrões de composição e as escolhas de tecnologia do
+          <strong>Compra Fácil — Gestão de Estabelecimentos</strong>. Esta página usa a
+          <strong>fonte Inter</strong> e as <strong>classes Tailwind reais</strong> do app —
+          alterne o tema no topo para conferir.
+        </p>
+        <div class="hero-stats">
+          <div class="stat"><strong>15</strong><span>componentes em <code>ui/</code></span></div>
+          <div class="stat"><strong>30+</strong><span>tokens de cor e superfície</span></div>
+          <div class="stat"><strong>6</strong><span>temas por tipo de estabelecimento</span></div>
+          <div class="stat"><strong>12</strong><span>tecnologias na stack</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FUNDAMENTOS -->
+    <section id="hierarquia">
+      <h2 class="section-title"><span class="num">2.1</span> Hierarquia de fundos</h2>
+      <p class="section-lead">A profundidade vem de uma escada de superfícies — não de bordas pesadas. Escolha o nível conforme a proximidade do conteúdo em relação ao usuário.</p>
+      <div class="demo-card">
+        <div class="demo-body col">
+          <div class="surface-stack">
+            <div class="surface-row"><span class="surface-chip" style="background: var(--ds-bg-base)"></span><code>bg-ds-bg-base</code><span class="tiny">fundo da aplicação</span></div>
+            <div class="surface-row"><span class="surface-chip" style="background: var(--ds-bg-surface)"></span><code>bg-ds-bg-surface</code><span class="tiny">faixas, thead, rodapé de modal</span></div>
+            <div class="surface-row"><span class="surface-chip" style="background: var(--ds-bg-elevated)"></span><code>bg-ds-bg-elevated</code><span class="tiny">hover, chips, ícones</span></div>
+            <div class="surface-row"><span class="surface-chip" style="background: var(--ds-bg-card)"></span><code>bg-ds-bg-card</code><span class="tiny">cards, modais, dropdowns</span></div>
+            <div class="surface-row"><span class="surface-chip" style="background: var(--ds-bg-float)"></span><code>bg-ds-bg-float</code><span class="tiny">flutuantes (reservado)</span></div>
+            <div class="surface-row"><span class="surface-chip" style="background: var(--ds-bg-popup)"></span><code>bg-ds-bg-popup</code><span class="tiny">popups (reservado)</span></div>
+            <div class="surface-row"><span class="surface-chip" style="background: var(--ds-bg-field)"></span><code>bg-ds-bg-field</code><span class="tiny">inputs, selects</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cores">
+      <h2 class="section-title"><span class="num">2.2</span> Tokens de cor</h2>
+      <p class="section-lead">Mapeados como CSS Variables e expostos no Tailwind em <code>colors.ds.*</code>. Trocar o tema é trocar variáveis — os componentes não mudam.</p>
+
+      <h3 class="sub-title">Fundos</h3>
+      <div class="swatches">
+        <div class="swatch"><div class="swatch-color" style="background: var(--ds-bg-base)"></div><div class="swatch-meta"><div class="swatch-name">bg-base</div><div class="swatch-var">--ds-bg-base</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background: var(--ds-bg-surface)"></div><div class="swatch-meta"><div class="swatch-name">bg-surface</div><div class="swatch-var">--ds-bg-surface</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background: var(--ds-bg-elevated)"></div><div class="swatch-meta"><div class="swatch-name">bg-elevated</div><div class="swatch-var">--ds-bg-elevated</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background: var(--ds-bg-card)"></div><div class="swatch-meta"><div class="swatch-name">bg-card</div><div class="swatch-var">--ds-bg-card</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background: var(--ds-bg-float)"></div><div class="swatch-meta"><div class="swatch-name">bg-float</div><div class="swatch-var">--ds-bg-float</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background: var(--ds-bg-popup)"></div><div class="swatch-meta"><div class="swatch-name">bg-popup</div><div class="swatch-var">--ds-bg-popup</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background: var(--ds-bg-field)"></div><div class="swatch-meta"><div class="swatch-name">bg-field</div><div class="swatch-var">--ds-bg-field</div></div></div>
+      </div>
+
+      <h3 class="sub-title">Bordas e texto</h3>
+      <div class="swatches">
+        <div class="swatch"><div class="swatch-color" style="background: var(--ds-border-subtle)"></div><div class="swatch-meta"><div class="swatch-name">border-subtle</div><div class="swatch-var">--ds-border-subtle</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background: var(--ds-border-default)"></div><div class="swatch-meta"><div class="swatch-name">border-default</div><div class="swatch-var">--ds-border-default</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background: var(--ds-border-strong)"></div><div class="swatch-meta"><div class="swatch-name">border-strong</div><div class="swatch-var">--ds-border-strong</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background: var(--ds-text-primary)"></div><div class="swatch-meta"><div class="swatch-name">text-primary</div><div class="swatch-var">--ds-text-primary</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background: var(--ds-text-secondary)"></div><div class="swatch-meta"><div class="swatch-name">text-secondary</div><div class="swatch-var">--ds-text-secondary</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background: var(--ds-text-tertiary)"></div><div class="swatch-meta"><div class="swatch-name">text-tertiary</div><div class="swatch-var">--ds-text-tertiary</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background: var(--ds-text-disabled)"></div><div class="swatch-meta"><div class="swatch-name">text-disabled</div><div class="swatch-var">--ds-text-disabled</div></div></div>
+      </div>
+
+      <h3 class="sub-title">Semânticas</h3>
+      <div class="swatches">
+        <div class="swatch"><div class="swatch-color" style="background: var(--ds-brand)"></div><div class="swatch-meta"><div class="swatch-name">brand</div><div class="swatch-var">--ds-brand</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background: var(--ds-brand-bg)"></div><div class="swatch-meta"><div class="swatch-name">brand-bg</div><div class="swatch-var">--ds-brand-bg</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background: var(--ds-brand-border)"></div><div class="swatch-meta"><div class="swatch-name">brand-border</div><div class="swatch-var">--ds-brand-border</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background: var(--ds-accent)"></div><div class="swatch-meta"><div class="swatch-name">accent</div><div class="swatch-var">--ds-accent</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background: var(--ds-info)"></div><div class="swatch-meta"><div class="swatch-name">info</div><div class="swatch-var">--ds-info</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background: var(--ds-info-bg)"></div><div class="swatch-meta"><div class="swatch-name">info-bg</div><div class="swatch-var">--ds-info-bg</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background: var(--ds-danger)"></div><div class="swatch-meta"><div class="swatch-name">danger</div><div class="swatch-var">--ds-danger</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background: var(--ds-danger-bg)"></div><div class="swatch-meta"><div class="swatch-name">danger-bg</div><div class="swatch-var">--ds-danger-bg</div></div></div>
+      </div>
+      <div class="callout info">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <div><strong>Semântica.</strong> <code>brand</code> = identidade e ação primária; <code>danger</code> = destruição/erro; <code>info</code> = informação. No código atual, <code>success</code> ainda usa o âmbar de <code>brand</code> — a correção recomendada está na seção de divergências.</div>
+      </div>
+    </section>
+
+    <section id="tipografia">
+      <h2 class="section-title"><span class="num">2.3</span> Tipografia</h2>
+      <p class="section-lead">Inter via <code>next/font/google</code>, exposta como <code>--font-inter</code>. Títulos em <code>font-bold</code>, rótulos em <code>font-semibold</code>, no máximo três níveis de cinza por bloco.</p>
+      <div class="demo-card">
+        <div class="demo-body col">
+          <div class="type-row"><div class="sample t-lg">Título de modal</div><span class="spec">text-lg font-bold</span></div>
+          <div class="type-row"><div class="sample t-base">Título de seção / card</div><span class="spec">text-base font-bold</span></div>
+          <div class="type-row"><div class="sample t-sm">Texto padrão de corpo e tabelas</div><span class="spec">text-sm</span></div>
+          <div class="type-row"><div class="sample t-xs">Rótulo de campo</div><span class="spec">text-xs font-semibold</span></div>
+          <div class="type-row"><div class="sample t-micro">Micro-rótulo de seção</div><span class="spec">text-[10px] uppercase tracking-wide</span></div>
+          <div class="type-row"><div class="sample text-xs font-medium text-ds-danger">Mensagem de erro de campo</div><span class="spec">text-xs font-medium text-danger</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="raios">
+      <h2 class="section-title"><span class="num">2.4</span> Raios &amp; elevação</h2>
+      <p class="section-lead">Raios de 6/10/14/20 px e quatro níveis de sombra. Cards usam <code>shadow-ds-card</code>; dropdowns/toasts <code>shadow-ds-float</code>; modais <code>shadow-ds-modal</code>.</p>
+      <div class="demo-card">
+        <div class="demo-body col">
+          <p class="demo-label">Raios</p>
+          <div class="radius-row">
+            <div class="radius-sample" style="border-radius: 6px">ds-sm · 6px</div>
+            <div class="radius-sample" style="border-radius: 10px">ds-md · 10px</div>
+            <div class="radius-sample" style="border-radius: 14px">ds-lg · 14px</div>
+            <div class="radius-sample" style="border-radius: 20px">ds-xl · 20px</div>
+          </div>
+          <p class="demo-label" style="margin-top: 1rem">Elevação</p>
+          <div class="shadow-row">
+            <div class="shadow-sample" style="box-shadow: var(--ds-shadow-card)">shadow-ds-card</div>
+            <div class="shadow-sample" style="box-shadow: var(--ds-shadow-float)">shadow-ds-float</div>
+            <div class="shadow-sample" style="box-shadow: var(--ds-shadow-modal)">shadow-ds-modal</div>
+            <div class="shadow-sample" style="box-shadow: var(--ds-shadow-glow)">shadow-ds-glow</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="movimento">
+      <h2 class="section-title"><span class="num">2.5</span> Movimento</h2>
+      <p class="section-lead">Animações curtas (150–200 ms). Overlays usam <code>fade-in</code> + <code>slide-up</code>; drawers usam <code>slide-in-left</code>. <code>prefers-reduced-motion</code> é respeitado globalmente.</p>
+      <div class="demo-card">
+        <div class="demo-body col">
+          <div class="anim-grid">
+            <div class="anim-card"><div class="anim-box animate-fade-in" id="animFade"></div>fade-in · 150ms<button class="mt-2 inline-flex h-8 items-center justify-center gap-2 rounded-ds-md border border-ds-border-default px-3 text-xs font-semibold text-ds-text-primary transition-all duration-150 hover:bg-ds-bg-elevated" onclick="replay('animFade','animate-fade-in')">Reproduzir</button></div>
+            <div class="anim-card"><div class="anim-box animate-slide-up" id="animUp"></div>slide-up · 200ms<button class="mt-2 inline-flex h-8 items-center justify-center gap-2 rounded-ds-md border border-ds-border-default px-3 text-xs font-semibold text-ds-text-primary transition-all duration-150 hover:bg-ds-bg-elevated" onclick="replay('animUp','animate-slide-up')">Reproduzir</button></div>
+            <div class="anim-card"><div class="anim-box animate-slide-in-left" id="animLeft"></div>slide-in-left · 200ms<button class="mt-2 inline-flex h-8 items-center justify-center gap-2 rounded-ds-md border border-ds-border-default px-3 text-xs font-semibold text-ds-text-primary transition-all duration-150 hover:bg-ds-bg-elevated" onclick="replay('animLeft','animate-slide-in-left')">Reproduzir</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tema">
+      <h2 class="section-title"><span class="num">2.6</span> Dark mode &amp; temas</h2>
+      <p class="section-lead">A classe <code>dark</code> no <code>&lt;html&gt;</code> + CSS Variables. <strong>Nenhum componente usa <code>dark:</code></strong>. A preferência fica em <code>localStorage['ds-theme']</code>, com script anti-FOUC no <code>&lt;head&gt;</code>.</p>
+      <div class="callout warn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+        <div><strong>Use o botão de tema no topo.</strong> Os mesmos componentes, tokens e swatches desta página se adaptam — porque tudo consome <code>var(--ds-…)</code>.</div>
+      </div>
+      <div class="demo-card">
+        <div class="demo-body col">
+          <p class="demo-label">Tema por tipo de estabelecimento</p>
+          <p class="tiny" style="margin:0">O <code>EstabelecimentoProvider</code> aplica <code>data-tipo</code> no <code>&lt;html&gt;</code>. Hoje todos os tipos compartilham a paleta âmbar; a estrutura já permite diferenciação.</p>
+          <div class="demo-row" style="margin-top:.5rem">
+            <span class="inline-flex items-center gap-1 rounded-ds-md border border-ds-border-default bg-ds-bg-elevated px-2 py-0.5 text-xs font-semibold text-ds-text-secondary">🛒 Supermercado</span>
+            <span class="inline-flex items-center gap-1 rounded-ds-md border border-ds-border-default bg-ds-bg-elevated px-2 py-0.5 text-xs font-semibold text-ds-text-secondary">🥩 Açougue</span>
+            <span class="inline-flex items-center gap-1 rounded-ds-md border border-ds-border-default bg-ds-bg-elevated px-2 py-0.5 text-xs font-semibold text-ds-text-secondary">🥖 Padaria</span>
+            <span class="inline-flex items-center gap-1 rounded-ds-md border border-ds-border-default bg-ds-bg-elevated px-2 py-0.5 text-xs font-semibold text-ds-text-secondary">🥬 Hortifruti</span>
+            <span class="inline-flex items-center gap-1 rounded-ds-md border border-ds-border-default bg-ds-bg-elevated px-2 py-0.5 text-xs font-semibold text-ds-text-secondary">🏪 Mercearia</span>
+            <span class="inline-flex items-center gap-1 rounded-ds-md border border-ds-border-default bg-ds-bg-elevated px-2 py-0.5 text-xs font-semibold text-ds-text-secondary">📦 Outro</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPONENTES -->
+    <section id="button">
+      <h2 class="section-title"><span class="num">5.1</span> Button</h2>
+      <p class="section-lead">Cinco variantes, três tamanhos, estado de loading e ícones opcionais. Ação principal: uma por contexto.</p>
+      <div class="demo-card">
+        <div class="demo-head"><span class="demo-title">Variantes</span><span class="demo-path">src/components/ui/Button.tsx</span></div>
+        <div class="demo-body">
+          <button class="inline-flex items-center justify-center gap-2 rounded-ds-md font-semibold transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-brand focus-visible:ring-offset-2 focus-visible:ring-offset-ds-bg-base bg-ds-brand text-white hover:brightness-110 active:brightness-95 shadow-ds-glow h-10 px-4 text-sm">Primary</button>
+          <button class="inline-flex items-center justify-center gap-2 rounded-ds-md font-semibold transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-brand focus-visible:ring-offset-2 focus-visible:ring-offset-ds-bg-base bg-ds-bg-elevated text-ds-text-primary border border-ds-border-default hover:bg-ds-bg-card h-10 px-4 text-sm">Secondary</button>
+          <button class="inline-flex items-center justify-center gap-2 rounded-ds-md font-semibold transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-brand focus-visible:ring-offset-2 focus-visible:ring-offset-ds-bg-base border border-ds-border-default text-ds-text-primary hover:bg-ds-bg-elevated h-10 px-4 text-sm">Outline</button>
+          <button class="inline-flex items-center justify-center gap-2 rounded-ds-md font-semibold transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-brand focus-visible:ring-offset-2 focus-visible:ring-offset-ds-bg-base text-ds-text-secondary hover:bg-ds-bg-elevated hover:text-ds-text-primary h-10 px-4 text-sm">Ghost</button>
+          <button class="inline-flex items-center justify-center gap-2 rounded-ds-md font-semibold transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-brand focus-visible:ring-offset-2 focus-visible:ring-offset-ds-bg-base bg-ds-danger text-white hover:brightness-110 active:brightness-95 h-10 px-4 text-sm">Danger</button>
+        </div>
+        <div class="demo-body" style="border-top:1px solid var(--ds-border-subtle)">
+          <p class="demo-label">Tamanhos e estados</p>
+          <div class="demo-row">
+            <button class="inline-flex items-center justify-center gap-2 rounded-ds-md font-semibold transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-brand focus-visible:ring-offset-2 focus-visible:ring-offset-ds-bg-base bg-ds-brand text-white hover:brightness-110 active:brightness-95 shadow-ds-glow h-8 px-3 text-xs">Small</button>
+            <button class="inline-flex items-center justify-center gap-2 rounded-ds-md font-semibold transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-brand focus-visible:ring-offset-2 focus-visible:ring-offset-ds-bg-base bg-ds-brand text-white hover:brightness-110 active:brightness-95 shadow-ds-glow h-10 px-4 text-sm">Medium</button>
+            <button class="inline-flex items-center justify-center gap-2 rounded-ds-md font-semibold transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-brand focus-visible:ring-offset-2 focus-visible:ring-offset-ds-bg-base bg-ds-brand text-white hover:brightness-110 active:brightness-95 shadow-ds-glow h-12 px-6 text-base">Large</button>
+            <button class="inline-flex items-center justify-center gap-2 rounded-ds-md font-semibold transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-brand focus-visible:ring-offset-2 focus-visible:ring-offset-ds-bg-base bg-ds-brand text-white hover:brightness-110 active:brightness-95 shadow-ds-glow h-10 px-4 text-sm" disabled>Disabled</button>
+            <button class="inline-flex items-center justify-center gap-2 rounded-ds-md font-semibold transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-brand focus-visible:ring-offset-2 focus-visible:ring-offset-ds-bg-base bg-ds-brand text-white hover:brightness-110 active:brightness-95 shadow-ds-glow h-10 px-4 text-sm" aria-busy="true" disabled><span class="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" aria-hidden="true"></span>Salvando…</button>
+            <button class="inline-flex items-center justify-center gap-2 rounded-ds-md font-semibold transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-brand focus-visible:ring-offset-2 focus-visible:ring-offset-ds-bg-base bg-ds-brand text-white hover:brightness-110 active:brightness-95 shadow-ds-glow h-10 px-4 text-sm"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg>Novo produto</button>
+          </div>
+        </div>
+        <details class="code-wrap"><summary>▸ Ver código</summary><pre><code>&lt;Button variante="primary" iconeEsquerda={&lt;Plus className="h-4 w-4" /&gt;}&gt;
+  Novo produto
+&lt;/Button&gt;
+
+&lt;Button variante="danger" loading={excluindo}&gt;Excluir&lt;/Button&gt;</code></pre></details>
+      </div>
+    </section>
+
+    <section id="badge">
+      <h2 class="section-title"><span class="num">5.2</span> Badge</h2>
+      <p class="section-lead">Status semânticos. No código atual, <code>success</code> e <code>warning</code> usam o âmbar; a evolução recomendada é um verde dedicado para <code>success</code>.</p>
+      <div class="demo-card">
+        <div class="demo-body">
+          <span class="inline-flex items-center gap-1 rounded-ds-md border px-2 py-0.5 text-xs font-semibold bg-ds-brand-bg text-ds-brand border-ds-brand-border">Ativo</span>
+          <span class="inline-flex items-center gap-1 rounded-ds-md border px-2 py-0.5 text-xs font-semibold bg-ds-accent-bg text-ds-accent border-ds-accent-border">Baixo</span>
+          <span class="inline-flex items-center gap-1 rounded-ds-md border px-2 py-0.5 text-xs font-semibold bg-ds-accent-bg text-ds-accent border-ds-accent-border">Accent</span>
+          <span class="inline-flex items-center gap-1 rounded-ds-md border px-2 py-0.5 text-xs font-semibold bg-ds-danger-bg text-ds-danger border border-ds-danger/30">Esgotado</span>
+          <span class="inline-flex items-center gap-1 rounded-ds-md border px-2 py-0.5 text-xs font-semibold bg-ds-bg-elevated text-ds-text-secondary border border-ds-border-default">Inativo</span>
+          <span class="inline-flex items-center gap-1 rounded-ds-md border px-2 py-0.5 text-xs font-semibold bg-ds-info-bg text-ds-info border border-ds-info/30">Info</span>
+          <span class="inline-flex items-center gap-1 rounded-ds-md border px-2 py-0.5 text-xs font-semibold bg-ds-brand-bg text-ds-brand border-ds-brand-border"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Com ícone</span>
+        </div>
+        <details class="code-wrap"><summary>▸ Ver código</summary><pre><code>&lt;Badge variante={ativo ? 'success' : 'neutral'}&gt;
+  {labelStatus(ativo)}
+&lt;/Badge&gt;</code></pre></details>
+      </div>
+    </section>
+
+    <section id="campos">
+      <h2 class="section-title"><span class="num">5.3</span> Input, Select &amp; Textarea</h2>
+      <p class="section-lead">Mesma receita visual: <code>h-10</code>, <code>rounded-ds-md</code>, fundo <code>bg-field</code>, foco com borda + anel <code>brand/30</code>. Erro troca para <code>danger</code> e expõe <code>role="alert"</code>.</p>
+      <div class="demo-card">
+        <div class="demo-head"><span class="demo-title">Formulários</span><span class="demo-path">Input.tsx · Select.tsx · Textarea.tsx</span></div>
+        <div class="demo-body">
+          <div class="flex w-full max-w-sm flex-col gap-1.5">
+            <label class="text-xs font-semibold text-ds-text-secondary" for="f1">Buscar</label>
+            <div class="relative">
+              <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ds-text-tertiary">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              </span>
+              <input id="f1" class="h-10 w-full rounded-ds-md border bg-ds-bg-field px-3 text-sm text-ds-text-primary placeholder:text-ds-text-tertiary transition-colors focus:border-ds-brand focus:outline-none focus:ring-2 focus:ring-ds-brand/30 border-ds-border-default pl-9" placeholder="Nome ou SKU…" />
+            </div>
+            <p class="text-xs text-ds-text-tertiary">Mínimo de 3 caracteres</p>
+          </div>
+          <div class="flex w-full max-w-sm flex-col gap-1.5">
+            <label class="text-xs font-semibold text-ds-text-secondary" for="f2">Categoria</label>
+            <div class="relative">
+              <select id="f2" class="h-10 w-full appearance-none rounded-ds-md border bg-ds-bg-field pl-3 pr-9 text-sm text-ds-text-primary transition-colors focus:border-ds-brand focus:outline-none focus:ring-2 focus:ring-ds-brand/30 border-ds-border-default">
+                <option value="" disabled selected>Selecione…</option>
+                <option>Mercearia</option>
+                <option>Bebidas</option>
+                <option>Limpeza</option>
+              </select>
+              <svg class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ds-text-tertiary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+          </div>
+          <div class="flex w-full max-w-sm flex-col gap-1.5">
+            <label class="text-xs font-semibold text-ds-text-secondary" for="f3">Preço</label>
+            <input id="f3" class="h-10 w-full rounded-ds-md border bg-ds-bg-field px-3 text-sm text-ds-text-primary placeholder:text-ds-text-tertiary transition-colors focus:border-ds-danger focus:outline-none focus:ring-2 focus:ring-ds-danger/30 border-ds-danger" value="-3,50" aria-invalid="true" />
+            <p class="text-xs font-medium text-ds-danger" role="alert">Preço deve ser maior que zero.</p>
+          </div>
+          <div class="flex w-full flex-col gap-1.5">
+            <label class="text-xs font-semibold text-ds-text-secondary" for="f4">Observações</label>
+            <textarea id="f4" class="min-h-[80px] w-full rounded-ds-md border bg-ds-bg-field px-3 py-2 text-sm text-ds-text-primary placeholder:text-ds-text-tertiary transition-colors resize-y focus:border-ds-brand focus:outline-none focus:ring-2 focus:ring-ds-brand/30 border-ds-border-default" rows="3" placeholder="Opcional"></textarea>
+          </div>
+        </div>
+        <details class="code-wrap"><summary>▸ Ver código</summary><pre><code>&lt;Input
+  label="Buscar"
+  placeholder="Nome ou SKU…"
+  iconeEsquerda={&lt;Search className="h-4 w-4" /&gt;}
+  erro={form.formState.errors.busca?.message}
+  hint="Mínimo de 3 caracteres"
+/&gt;</code></pre></details>
+      </div>
+    </section>
+
+    <section id="checkbox">
+      <h2 class="section-title"><span class="num">5.4</span> Checkbox</h2>
+      <p class="section-lead">Input nativo estilizado com estados checked, indeterminate e disabled. Usado também no header de tabelas para seleção parcial.</p>
+      <div class="demo-card">
+        <div class="demo-body">
+          <label class="inline-flex cursor-pointer items-center gap-2 select-none">
+            <span class="relative inline-flex items-center justify-center">
+              <input type="checkbox" class="peer h-4 w-4 cursor-pointer appearance-none rounded border border-ds-border-strong bg-ds-bg-card transition-colors checked:bg-ds-brand checked:border-ds-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-brand focus-visible:ring-offset-2 focus-visible:ring-offset-ds-bg-base disabled:cursor-not-allowed disabled:opacity-50" />
+              <svg class="pointer-events-none absolute h-3 w-3 text-white opacity-0 peer-checked:opacity-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+            <span class="text-sm text-ds-text-primary">Default</span>
+          </label>
+          <label class="inline-flex cursor-pointer items-center gap-2 select-none">
+            <span class="relative inline-flex items-center justify-center">
+              <input type="checkbox" checked class="peer h-4 w-4 cursor-pointer appearance-none rounded border border-ds-border-strong bg-ds-bg-card transition-colors checked:bg-ds-brand checked:border-ds-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-brand focus-visible:ring-offset-2 focus-visible:ring-offset-ds-bg-base disabled:cursor-not-allowed disabled:opacity-50" />
+              <svg class="pointer-events-none absolute h-3 w-3 text-white opacity-0 peer-checked:opacity-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+            <span class="text-sm text-ds-text-primary">Selecionado</span>
+          </label>
+          <label class="inline-flex cursor-pointer items-center gap-2 select-none">
+            <span class="relative inline-flex items-center justify-center">
+              <input id="indeterminate" type="checkbox" class="peer h-4 w-4 cursor-pointer appearance-none rounded border border-ds-border-strong bg-ds-bg-card transition-colors checked:bg-ds-brand checked:border-ds-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-brand focus-visible:ring-offset-2 focus-visible:ring-offset-ds-bg-base disabled:cursor-not-allowed disabled:opacity-50 [&:indeterminate]:bg-ds-brand [&:indeterminate]:border-ds-brand" />
+              <svg class="pointer-events-none absolute h-3 w-3 text-white opacity-0 peer-checked:opacity-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <svg class="pointer-events-none absolute h-3 w-3 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>
+            </span>
+            <span class="text-sm text-ds-text-primary">Indeterminado</span>
+          </label>
+          <label class="inline-flex cursor-pointer items-center gap-2 select-none">
+            <span class="relative inline-flex items-center justify-center">
+              <input type="checkbox" disabled class="peer h-4 w-4 cursor-pointer appearance-none rounded border border-ds-border-strong bg-ds-bg-card transition-colors checked:bg-ds-brand checked:border-ds-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-brand focus-visible:ring-offset-2 focus-visible:ring-offset-ds-bg-base disabled:cursor-not-allowed disabled:opacity-50" />
+              <svg class="pointer-events-none absolute h-3 w-3 text-white opacity-0 peer-checked:opacity-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+            <span class="text-sm text-ds-text-primary">Disabled</span>
+          </label>
+        </div>
+        <details class="code-wrap"><summary>▸ Ver código</summary><pre><code>&lt;Checkbox
+  label="Selecionar todos"
+  checked={todosMarcados}
+  indeterminate={algunsMarcados}
+  onChange={(e) =&gt; onTogglePagina(paginaIds, e.target.checked)}
+/&gt;</code></pre></details>
+      </div>
+    </section>
+
+    <section id="chips">
+      <h2 class="section-title"><span class="num">5.5</span> Chips</h2>
+      <p class="section-lead">Filtros em linha com toggle: clicar no chip ativo limpa a seleção. Use um grupo por dimensão de filtro.</p>
+      <div class="demo-card">
+        <div class="demo-body col">
+          <span class="text-xs font-semibold text-ds-text-secondary">Status</span>
+          <div class="flex flex-wrap gap-2" data-chips>
+            <button class="rounded-full border px-3 py-1 text-xs font-semibold transition-colors border-ds-brand bg-ds-brand-bg text-ds-brand" aria-pressed="true">Ativo</button>
+            <button class="rounded-full border px-3 py-1 text-xs font-semibold transition-colors border-ds-border-default bg-ds-bg-card text-ds-text-secondary hover:bg-ds-bg-elevated hover:text-ds-text-primary" aria-pressed="false">Inativo</button>
+            <button class="rounded-full border px-3 py-1 text-xs font-semibold transition-colors border-ds-border-default bg-ds-bg-card text-ds-text-secondary hover:bg-ds-bg-elevated hover:text-ds-text-primary" aria-pressed="false">Esgotado</button>
+          </div>
+        </div>
+        <details class="code-wrap"><summary>▸ Ver código</summary><pre><code>&lt;Chips
+  value={status}
+  onChange={setStatus}
+  options={[
+    { value: 'ativo', label: 'Ativo' },
+    { value: 'inativo', label: 'Inativo' },
+  ]}
+/&gt;</code></pre></details>
+      </div>
+    </section>
+
+    <section id="empty">
+      <h2 class="section-title"><span class="num">5.6</span> EmptyState</h2>
+      <p class="section-lead">Estado vazio com ícone, título, descrição e CTA. Deve ocupar o mesmo espaço do conteúdo real para evitar salto de layout.</p>
+      <div class="demo-card">
+        <div class="demo-body col">
+          <div class="flex flex-col items-center justify-center gap-3 rounded-ds-lg border border-ds-border-subtle bg-ds-bg-card px-6 py-12 text-center">
+            <div class="rounded-full bg-ds-bg-elevated p-4 text-ds-text-tertiary" aria-hidden="true">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+            </div>
+            <div>
+              <p class="text-base font-bold text-ds-text-primary">Nenhum produto encontrado</p>
+              <p class="mt-1 max-w-sm text-sm text-ds-text-secondary">Ajuste os filtros ou cadastre seu primeiro produto.</p>
+            </div>
+            <button class="inline-flex items-center justify-center gap-2 rounded-ds-md font-semibold transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-brand focus-visible:ring-offset-2 focus-visible:ring-offset-ds-bg-base bg-ds-brand text-white hover:brightness-110 active:brightness-95 shadow-ds-glow h-10 px-4 text-sm">Novo produto</button>
+          </div>
+        </div>
+        <details class="code-wrap"><summary>▸ Ver código</summary><pre><code>&lt;EmptyState
+  icone={&lt;Package className="h-6 w-6" /&gt;}
+  titulo="Nenhum produto encontrado"
+  descricao="Ajuste os filtros ou cadastre seu primeiro produto."
+  acao={&lt;Button&gt;Novo produto&lt;/Button&gt;}
+/&gt;</code></pre></details>
+      </div>
+    </section>
+
+    <section id="pagination">
+      <h2 class="section-title"><span class="num">5.7</span> Pagination</h2>
+      <p class="section-lead">Retorna <code>null</code> quando há uma página ou menos. Usa os botões <code>outline</code>/<code>sm</code> e é navegável por teclado.</p>
+      <div class="demo-card">
+        <div class="demo-body col">
+          <nav class="flex w-full items-center justify-between gap-3" aria-label="Paginação">
+            <button id="prevPage" class="inline-flex items-center justify-center gap-2 rounded-ds-md font-semibold transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-brand focus-visible:ring-offset-2 focus-visible:ring-offset-ds-bg-base border border-ds-border-default text-ds-text-primary hover:bg-ds-bg-elevated h-8 px-3 text-xs">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>Anterior
+            </button>
+            <span class="text-xs font-medium text-ds-text-secondary">Página <strong class="text-ds-text-primary" id="pageNum">2</strong> de <strong class="text-ds-text-primary" id="pageTotal">8</strong></span>
+            <button id="nextPage" class="inline-flex items-center justify-center gap-2 rounded-ds-md font-semibold transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-brand focus-visible:ring-offset-2 focus-visible:ring-offset-ds-bg-base border border-ds-border-default text-ds-text-primary hover:bg-ds-bg-elevated h-8 px-3 text-xs">
+              Próxima<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </nav>
+        </div>
+        <details class="code-wrap"><summary>▸ Ver código</summary><pre><code>&lt;Pagination pagina={pagina} totalPaginas={total} onChange={setPagina} /&gt;</code></pre></details>
+      </div>
+    </section>
+
+    <section id="skeleton">
+      <h2 class="section-title"><span class="num">5.8</span> Skeleton</h2>
+      <p class="section-lead">Deve espelhar o layout real (mesmas alturas, larguras e colunas) para eliminar salto visual durante o carregamento.</p>
+      <div class="demo-card">
+        <div class="demo-body col">
+          <div class="flex w-full items-center gap-3">
+            <div class="h-10 w-10 animate-pulse rounded-ds-md bg-ds-bg-elevated" aria-hidden="true"></div>
+            <div class="flex-1 space-y-2">
+              <div class="h-3 w-1/2 animate-pulse rounded-ds-md bg-ds-bg-elevated" aria-hidden="true"></div>
+              <div class="h-3 w-1/3 animate-pulse rounded-ds-md bg-ds-bg-elevated" aria-hidden="true"></div>
+            </div>
+            <div class="h-5 w-20 animate-pulse rounded-full bg-ds-bg-elevated" aria-hidden="true"></div>
+          </div>
+        </div>
+        <details class="code-wrap"><summary>▸ Ver código</summary><pre><code>&lt;Skeleton className="h-10 w-10 rounded-ds-md" /&gt;
+&lt;Skeleton className="h-3 w-1/2" /&gt;
+&lt;Skeleton className="h-5 w-20 rounded-full" /&gt;</code></pre></details>
+      </div>
+    </section>
+
+    <section id="sidebar-nav">
+      <h2 class="section-title"><span class="num">5.9</span> SidebarNav</h2>
+      <p class="section-lead">Navegação fixa do app autenticado. Item ativo usa <code>aria-current="page"</code>; no modo recolhido, o rótulo vira <code>sr-only</code> e o <code>title</code> permanece.</p>
+      <div class="demo-card">
+        <div class="demo-body">
+          <div class="w-full max-w-[240px] rounded-ds-lg border border-ds-border-subtle bg-ds-bg-card p-2 shadow-ds-card">
+            <nav aria-label="Menu lateral" class="flex flex-col gap-1 px-2 py-3">
+              <p class="px-3 pb-1 text-[10px] font-bold uppercase tracking-wide text-ds-text-tertiary">Aplicativo</p>
+              <a href="#sidebar-nav" aria-current="page" class="group flex items-center gap-3 rounded-ds-md px-3 py-2.5 text-sm font-semibold transition-colors bg-ds-brand-bg text-ds-brand">
+                <svg class="h-4 w-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                <span class="truncate">Catálogo</span>
+              </a>
+              <a href="#sidebar-nav" class="group flex items-center gap-3 rounded-ds-md px-3 py-2.5 text-sm font-semibold transition-colors text-ds-text-secondary hover:bg-ds-bg-elevated hover:text-ds-text-primary">
+                <svg class="h-4 w-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L11 19.4a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0Z"/><path d="m7 16.5-4.74-2.85M7 16.5l4.74-2.85M7 16.5v5.17"/><path d="M12.97 2.92A2 2 0 0 0 12 4.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L21 9.4a2 2 0 0 0 .97-1.71V4.63a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0Z"/><path d="m17 6.5-4.74-2.85M17 6.5l4.74-2.85M17 6.5v5.17"/></svg>
+                <span class="truncate">Estoque</span>
+              </a>
+              <a href="#sidebar-nav" class="group flex items-center gap-3 rounded-ds-md px-3 py-2.5 text-sm font-semibold transition-colors text-ds-text-secondary hover:bg-ds-bg-elevated hover:text-ds-text-primary">
+                <svg class="h-4 w-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 4.41-2.21A2 2 0 0 1 8 5h8a2 2 0 0 1 1.59.79L22 7v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/><path d="M6 5v14M18 5v14M2 12h20"/></svg>
+                <span class="truncate">Estabelecimentos</span>
+              </a>
+            </nav>
+          </div>
+        </div>
+        <details class="code-wrap"><summary>▸ Ver código</summary><pre><code>&lt;SidebarNav collapsed={collapsed} onNavigate={fecharDrawer} /&gt;</code></pre></details>
+      </div>
+    </section>
+
+    <section id="modal">
+      <h2 class="section-title"><span class="num">5.10</span> Modal &amp; ConfirmDialog</h2>
+      <p class="section-lead">O primitivo mais completo: <code>role="dialog"</code>, <code>aria-modal</code>, scroll lock, focus trap, restauração de foco e fechamento por <code>Escape</code>. No mobile vira bottom-sheet.</p>
+      <div class="demo-card">
+        <div class="demo-body">
+          <button class="inline-flex items-center justify-center gap-2 rounded-ds-md font-semibold transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-brand focus-visible:ring-offset-2 focus-visible:ring-offset-ds-bg-base bg-ds-brand text-white hover:brightness-110 active:brightness-95 shadow-ds-glow h-10 px-4 text-sm" id="openModal">Abrir Modal</button>
+          <button class="inline-flex items-center justify-center gap-2 rounded-ds-md font-semibold transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-brand focus-visible:ring-offset-2 focus-visible:ring-offset-ds-bg-base bg-ds-danger text-white hover:brightness-110 active:brightness-95 h-10 px-4 text-sm" id="openConfirm">Abrir confirmação</button>
+        </div>
+        <details class="code-wrap"><summary>▸ Ver código</summary><pre><code>&lt;Modal
+  aberto={aberto}
+  onFechar={fechar}
+  titulo="Ajustar estoque"
+  descricao="Informe a quantidade a somar ou subtrair."
+  tamanho="md"
+  rodape={
+    &lt;&gt;
+      &lt;Button variante="outline" onClick={fechar}&gt;Cancelar&lt;/Button&gt;
+      &lt;Button loading={salvando} onClick={salvar}&gt;Salvar&lt;/Button&gt;
+    &lt;/&gt;
+  }
+&gt;
+  {/* conteúdo */}
+&lt;/Modal&gt;</code></pre></details>
+      </div>
+    </section>
+
+    <section id="dropdown">
+      <h2 class="section-title"><span class="num">5.11</span> DropdownMenu</h2>
+      <p class="section-lead">Composto por <code>DropdownMenu</code>, <code>Trigger</code>, <code>Content</code>, <code>Item</code> e <code>Separator</code>. Fecha ao clicar fora e no <code>Escape</code>.</p>
+      <div class="demo-card">
+        <div class="demo-head"><span class="demo-title">Menu de ações</span><span class="demo-path">src/components/ui/DropdownMenu.tsx</span></div>
+        <div class="demo-body">
+          <div class="relative inline-block" data-dropdown>
+            <button id="dropdownTrigger" aria-haspopup="menu" aria-expanded="false" class="inline-flex items-center justify-center gap-2 rounded-ds-md font-semibold transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-brand focus-visible:ring-offset-2 focus-visible:ring-offset-ds-bg-base border border-ds-border-default text-ds-text-primary hover:bg-ds-bg-elevated h-10 px-4 text-sm">
+              Ações
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div id="dropdownMenu" role="menu" style="display:none" class="absolute right-0 z-30 mt-1 min-w-[10rem] rounded-ds-md border border-ds-border-default bg-ds-bg-card p-1 shadow-ds-float animate-fade-in">
+              <button class="flex w-full items-center gap-2 rounded-ds-sm px-3 py-2 text-left text-sm text-ds-text-primary transition-colors hover:bg-ds-bg-elevated focus:bg-ds-bg-elevated focus:outline-none" role="menuitem" onclick="closeDropdown()">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                Editar
+              </button>
+              <button class="flex w-full items-center gap-2 rounded-ds-sm px-3 py-2 text-left text-sm text-ds-text-primary transition-colors hover:bg-ds-bg-elevated focus:bg-ds-bg-elevated focus:outline-none" role="menuitem" onclick="closeDropdown()">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+                Ativar
+              </button>
+              <div class="my-1 h-px bg-ds-border-subtle" role="separator"></div>
+              <button class="flex w-full items-center gap-2 rounded-ds-sm px-3 py-2 text-left text-sm text-ds-danger transition-colors hover:bg-ds-bg-elevated focus:bg-ds-bg-elevated focus:outline-none" role="menuitem" onclick="closeDropdown()">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                Excluir
+              </button>
+            </div>
+          </div>
+        </div>
+        <details class="code-wrap"><summary>▸ Ver código</summary><pre><code>&lt;DropdownMenu&gt;
+  &lt;DropdownMenuTrigger asChild&gt;
+    &lt;button aria-label="Ações"&gt;…&lt;/button&gt;
+  &lt;/DropdownMenuTrigger&gt;
+  &lt;DropdownMenuContent align="end"&gt;
+    &lt;DropdownMenuItem onSelect={editar}&gt;Editar&lt;/DropdownMenuItem&gt;
+    &lt;DropdownMenuSeparator /&gt;
+    &lt;DropdownMenuItem onSelect={excluir}&gt;Excluir&lt;/DropdownMenuItem&gt;
+  &lt;/DropdownMenuContent&gt;
+&lt;/DropdownMenu&gt;</code></pre></details>
+      </div>
+    </section>
+
+    <section id="toast">
+      <h2 class="section-title"><span class="num">5.12</span> Toast</h2>
+      <p class="section-lead">Feedback global via <code>ToastProvider</code> + <code>useToast()</code>. Auto-dismiss em 4,5 s, empilhado no canto inferior direito, com <code>role="alert"</code>.</p>
+      <div class="demo-card">
+        <div class="demo-body">
+          <button class="inline-flex items-center justify-center gap-2 rounded-ds-md font-semibold transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-brand focus-visible:ring-offset-2 focus-visible:ring-offset-ds-bg-base bg-ds-bg-elevated text-ds-text-primary border border-ds-border-default hover:bg-ds-bg-card h-10 px-4 text-sm" onclick="showToast('success')">Sucesso</button>
+          <button class="inline-flex items-center justify-center gap-2 rounded-ds-md font-semibold transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-brand focus-visible:ring-offset-2 focus-visible:ring-offset-ds-bg-base bg-ds-bg-elevated text-ds-text-primary border border-ds-border-default hover:bg-ds-bg-card h-10 px-4 text-sm" onclick="showToast('error')">Erro</button>
+          <button class="inline-flex items-center justify-center gap-2 rounded-ds-md font-semibold transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-brand focus-visible:ring-offset-2 focus-visible:ring-offset-ds-bg-base bg-ds-bg-elevated text-ds-text-primary border border-ds-border-default hover:bg-ds-bg-card h-10 px-4 text-sm" onclick="showToast('warning')">Aviso</button>
+          <button class="inline-flex items-center justify-center gap-2 rounded-ds-md font-semibold transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-brand focus-visible:ring-offset-2 focus-visible:ring-offset-ds-bg-base bg-ds-bg-elevated text-ds-text-primary border border-ds-border-default hover:bg-ds-bg-card h-10 px-4 text-sm" onclick="showToast('info')">Info</button>
+        </div>
+        <details class="code-wrap"><summary>▸ Ver código</summary><pre><code>const toast = useToast();
+toast.sucesso('Produto salvo', 'As alterações já estão disponíveis.');
+toast.erro('Falha ao excluir', 'Tente novamente.');</code></pre></details>
+      </div>
+    </section>
+
+    <!-- PADRÕES -->
+    <section id="tabela">
+      <h2 class="section-title"><span class="num">6.1</span> Receita: tabela</h2>
+      <p class="section-lead">Shell único para todas as tabelas: container <code>rounded-ds-lg</code>, <code>thead</code> sticky em <code>bg-surface</code>, linhas com <code>divide-y</code> e hover suave.</p>
+      <div class="overflow-hidden rounded-ds-lg border border-ds-border-subtle bg-ds-bg-card">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm" role="table">
+            <thead class="sticky top-0 z-10 bg-ds-bg-surface text-xs uppercase tracking-wide text-ds-text-secondary">
+              <tr>
+                <th scope="col" class="px-3 py-3 text-left">Produto</th>
+                <th scope="col" class="px-3 py-3 text-left">SKU</th>
+                <th scope="col" class="px-3 py-3 text-left">Preço</th>
+                <th scope="col" class="px-3 py-3 text-left">Estoque</th>
+                <th scope="col" class="px-3 py-3 text-left">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-ds-border-subtle">
+              <tr class="hover:bg-ds-bg-elevated">
+                <td class="px-3 py-2.5"><div class="flex items-center gap-2.5"><span class="flex h-10 w-10 items-center justify-center overflow-hidden rounded-ds-md bg-ds-bg-elevated">🍚</span>Arroz 5kg</div></td>
+                <td class="px-3 py-2.5"><span class="inline-flex items-center rounded-md bg-ds-bg-elevated px-1.5 py-0.5 font-mono text-[10px] font-semibold text-ds-text-secondary">ARR-5KG</span></td>
+                <td class="px-3 py-2.5">R$ 28,90</td>
+                <td class="px-3 py-2.5">42</td>
+                <td class="px-3 py-2.5"><span class="inline-flex items-center gap-1 rounded-ds-md border px-2 py-0.5 text-xs font-semibold bg-ds-brand-bg text-ds-brand border-ds-brand-border">Ativo</span></td>
+              </tr>
+              <tr class="hover:bg-ds-bg-elevated">
+                <td class="px-3 py-2.5"><div class="flex items-center gap-2.5"><span class="flex h-10 w-10 items-center justify-center overflow-hidden rounded-ds-md bg-ds-bg-elevated">☕</span>Café 500g</div></td>
+                <td class="px-3 py-2.5"><span class="inline-flex items-center rounded-md bg-ds-bg-elevated px-1.5 py-0.5 font-mono text-[10px] font-semibold text-ds-text-secondary">CAF-500</span></td>
+                <td class="px-3 py-2.5">R$ 19,50</td>
+                <td class="px-3 py-2.5">8</td>
+                <td class="px-3 py-2.5"><span class="inline-flex items-center gap-1 rounded-ds-md border px-2 py-0.5 text-xs font-semibold bg-ds-accent-bg text-ds-accent border-ds-accent-border">Baixo</span></td>
+              </tr>
+              <tr class="hover:bg-ds-bg-elevated">
+                <td class="px-3 py-2.5"><div class="flex items-center gap-2.5"><span class="flex h-10 w-10 items-center justify-center overflow-hidden rounded-ds-md bg-ds-bg-elevated">🧴</span>Detergente</div></td>
+                <td class="px-3 py-2.5"><span class="inline-flex items-center rounded-md bg-ds-bg-elevated px-1.5 py-0.5 font-mono text-[10px] font-semibold text-ds-text-secondary">DET-001</span></td>
+                <td class="px-3 py-2.5">R$ 3,20</td>
+                <td class="px-3 py-2.5">0</td>
+                <td class="px-3 py-2.5"><span class="inline-flex items-center gap-1 rounded-ds-md border px-2 py-0.5 text-xs font-semibold bg-ds-danger-bg text-ds-danger border border-ds-danger/30">Esgotado</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="card">
+      <h2 class="section-title"><span class="num">6.2</span> Receita: card &amp; KPI</h2>
+      <p class="section-lead">Cards usam <code>rounded-ds-lg</code>, <code>border-subtle</code>, <code>bg-card</code> e <code>shadow-ds-card</code>. KPIs acrescentam um chip de ícone colorido.</p>
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="flex items-center gap-3 rounded-ds-lg border border-ds-border-subtle bg-ds-bg-card p-4 shadow-ds-card">
+          <span class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-ds-md bg-ds-bg-elevated text-ds-text-secondary" aria-hidden="true">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          </span>
+          <div><p class="text-lg font-bold text-ds-text-primary">128</p><p class="text-xs text-ds-text-secondary">Total de produtos</p></div>
+        </div>
+        <div class="flex items-center gap-3 rounded-ds-lg border border-ds-border-subtle bg-ds-bg-card p-4 shadow-ds-card">
+          <span class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-ds-md bg-ds-brand-bg text-ds-brand" aria-hidden="true">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </span>
+          <div><p class="text-lg font-bold text-ds-text-primary">96</p><p class="text-xs text-ds-text-secondary">Disponíveis</p></div>
+        </div>
+        <div class="flex items-center gap-3 rounded-ds-lg border border-ds-border-subtle bg-ds-bg-card p-4 shadow-ds-card">
+          <span class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-ds-md bg-ds-accent-bg text-ds-accent" aria-hidden="true">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg>
+          </span>
+          <div><p class="text-lg font-bold text-ds-text-primary">21</p><p class="text-xs text-ds-text-secondary">Estoque baixo</p></div>
+        </div>
+        <div class="flex items-center gap-3 rounded-ds-lg border border-ds-border-subtle bg-ds-bg-card p-4 shadow-ds-card">
+          <span class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-ds-md bg-ds-danger-bg text-ds-danger" aria-hidden="true">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </span>
+          <div><p class="text-lg font-bold text-ds-text-primary">11</p><p class="text-xs text-ds-text-secondary">Esgotados</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="banner">
+      <h2 class="section-title"><span class="num">6.3</span> Receita: banner de erro</h2>
+      <p class="section-lead">Blocos de erro usam <code>danger-bg</code> + borda <code>danger/30</code> + <code>role="alert"</code>. Padrão: <code>rounded-ds-lg px-4 py-3 text-sm</code> em páginas e <code>rounded-ds-md px-3 py-2 text-xs</code> em formulários compactos.</p>
+      <div class="demo-card">
+        <div class="demo-body col">
+          <div class="w-full rounded-ds-lg border border-ds-danger/30 bg-ds-danger-bg px-4 py-3 text-sm text-ds-danger" role="alert">Não foi possível carregar os dados. Tente novamente.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="acessibilidade">
+      <h2 class="section-title"><span class="num">7</span> Acessibilidade</h2>
+      <p class="section-lead">Checklist aplicado antes de considerar um componente ou fluxo pronto.</p>
+      <div class="demo-card">
+        <div class="demo-body col">
+          <ul class="checklist">
+            <li>Foco visível em todo elemento interativo.</li>
+            <li>Overlays com <code>role="dialog"</code>, <code>aria-modal</code>, scroll lock, focus trap e restauração de foco.</li>
+            <li>Formulários com <code>label</code>, <code>aria-invalid</code> e <code>aria-describedby</code> ligando erro/hint.</li>
+            <li>Botões-ícone com <code>aria-label</code>; ícones decorativos com <code>aria-hidden</code>.</li>
+            <li>Estado com <code>aria-pressed</code>, <code>aria-current</code>, <code>aria-expanded</code> e <code>aria-haspopup</code>.</li>
+            <li>Feedback assíncrono com <code>role="status"</code>/<code>aria-live</code> e toasts com <code>role="alert"</code>.</li>
+            <li>Contraste: texto sobre <code>brand</code>/<code>danger</code> sempre branco.</li>
+            <li><code>prefers-reduced-motion</code> respeitado; navegação completa por teclado.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="divergencias">
+      <h2 class="section-title"><span class="num">8</span> Padrão oficial × divergências</h2>
+      <p class="section-lead">Novos projetos devem seguir o <strong>padrão oficial</strong> — não copiar as divergências abaixo, que existem no código atual e estão mapeadas para correção.</p>
+      <div class="callout warn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+        <div><strong>Correção prioritária:</strong> criar tokens <code>success</code> (verde) e diferenciar <code>success</code>, <code>warning</code> e <code>accent</code>. O checkbox indeterminado também precisa de fundo <code>brand</code> (o app só tem a barra branca).</div>
+      </div>
+      <div class="overflow-hidden rounded-ds-lg border border-ds-border-subtle bg-ds-bg-card">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="bg-ds-bg-surface text-xs uppercase tracking-wide text-ds-text-secondary">
+              <tr><th class="px-3 py-3 text-left">#</th><th class="px-3 py-3 text-left">Divergência</th><th class="px-3 py-3 text-left">Padrão oficial</th></tr>
+            </thead>
+            <tbody class="divide-y divide-ds-border-subtle">
+              <tr><td class="px-3 py-2.5">1</td><td class="px-3 py-2.5"><code>Badge.success</code> usa âmbar; <code>warning</code> ≡ <code>accent</code></td><td class="px-3 py-2.5"><code>success</code> verde, <code>warning</code> âmbar, <code>accent</code> marca</td></tr>
+              <tr><td class="px-3 py-2.5">2</td><td class="px-3 py-2.5">Escalas de <code>tamanho</code> diferentes em Button e Modal</td><td class="px-3 py-2.5">Documentar a distinção ou renomear <code>Modal.tamanho</code> → <code>largura</code></td></tr>
+              <tr><td class="px-3 py-2.5">3</td><td class="px-3 py-2.5"><code>aria-describedby</code> só no Input</td><td class="px-3 py-2.5">Replicar em Select e Textarea</td></tr>
+              <tr><td class="px-3 py-2.5">4</td><td class="px-3 py-2.5">Ids fixos <code>modal-titulo</code>/<code>modal-descricao</code></td><td class="px-3 py-2.5">Ids únicos via <code>useId()</code></td></tr>
+              <tr><td class="px-3 py-2.5">5</td><td class="px-3 py-2.5">DropdownMenu sem <code>aria-haspopup</code>/<code>aria-expanded</code></td><td class="px-3 py-2.5">Trigger acessível + foco no primeiro item + setas</td></tr>
+              <tr><td class="px-3 py-2.5">6</td><td class="px-3 py-2.5">Dropdown triplicado (ui, UsuarioMenu, EstabelecimentoSelector)</td><td class="px-3 py-2.5">Um único primitivo</td></tr>
+              <tr><td class="px-3 py-2.5">7</td><td class="px-3 py-2.5">Shell de drawer duplicado</td><td class="px-3 py-2.5">Extrair um overlay base reutilizável</td></tr>
+              <tr><td class="px-3 py-2.5">8</td><td class="px-3 py-2.5">Sem Card, Table, Alert, IconButton</td><td class="px-3 py-2.5">Extrair primitivos das receitas</td></tr>
+              <tr><td class="px-3 py-2.5">9</td><td class="px-3 py-2.5"><code>collapsed</code> e <code>ariaLabel</code> em inglês</td><td class="px-3 py-2.5">Props em português (<code>recolhida</code>, <code>rotuloAria</code>)</td></tr>
+              <tr><td class="px-3 py-2.5">10</td><td class="px-3 py-2.5">Código morto e classe <code>dark</code> duplicada</td><td class="px-3 py-2.5">Centralizar apenas em <code>useTema</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECNOLOGIAS -->
+    <section id="stack">
+      <h2 class="section-title"><span class="num">1</span> Stack</h2>
+      <p class="section-lead">Next.js 15.0.3 (fixo) com App Router, React 18, TypeScript strict, Tailwind v3, React Query 5, RHF + Zod, MSW 2 e Playwright.</p>
+      <div class="tech-grid">
+        <div class="tech-card"><div class="tech-top"><strong>Next.js</strong><span class="ver">15.0.3</span></div><p>App Router, SSR, proxy de dev e headers de segurança.</p></div>
+        <div class="tech-card"><div class="tech-top"><strong>React</strong><span class="ver">18.3</span></div><p>Componentes client e server components.</p></div>
+        <div class="tech-card"><div class="tech-top"><strong>TypeScript</strong><span class="ver">5.6</span></div><p><code>strict</code>, <code>noUncheckedIndexedAccess</code>, alias <code>@/*</code>.</p></div>
+        <div class="tech-card"><div class="tech-top"><strong>Tailwind CSS</strong><span class="ver">3.4</span></div><p>Tokens <code>ds-*</code> via CSS Variables, <code>darkMode: class</code>.</p></div>
+        <div class="tech-card"><div class="tech-top"><strong>TanStack Query</strong><span class="ver">5.59</span></div><p>Cache, paginação, mutations e invalidação granular.</p></div>
+        <div class="tech-card"><div class="tech-top"><strong>React Hook Form</strong><span class="ver">7.53</span></div><p>Formulários com <code>mode: onBlur</code> e erros inline.</p></div>
+        <div class="tech-card"><div class="tech-top"><strong>Zod</strong><span class="ver">3.23</span></div><p>Schemas locais e regras puras em <code>src/lib</code>.</p></div>
+        <div class="tech-card"><div class="tech-top"><strong>MSW</strong><span class="ver">2.6</span></div><p>47 handlers espelhando o contrato OpenAPI.</p></div>
+        <div class="tech-card"><div class="tech-top"><strong>Playwright</strong><span class="ver">1.63</span></div><p>8 specs E2E contra a API real, em <code>:3200</code>.</p></div>
+        <div class="tech-card"><div class="tech-top"><strong>lucide-react</strong><span class="ver">0.453</span></div><p>Biblioteca única de ícones SVG.</p></div>
+        <div class="tech-card"><div class="tech-top"><strong>ESLint</strong><span class="ver">9.12</span></div><p><code>next/core-web-vitals</code>.</p></div>
+        <div class="tech-card"><div class="tech-top"><strong>PostCSS</strong><span class="ver">8.4</span></div><p>Tailwind + Autoprefixer.</p></div>
+      </div>
+    </section>
+
+    <section id="arquitetura">
+      <h2 class="section-title"><span class="num">3</span> Arquitetura em camadas</h2>
+      <p class="section-lead">Separação estrita: rotas finas → UI → hooks → services. Nenhum componente chama <code>apiFetch</code> direto; nenhum service conhece React.</p>
+      <div class="arch">
+        <div class="arch-layer"><span class="layer-tag">app/</span><div><strong>Rotas — Server Components finos</strong><span>metadata + <code>AuthGuard → AppShell → PageShell → *Client</code></span></div></div>
+        <div class="arch-arrow">↓</div>
+        <div class="arch-layer"><span class="layer-tag">components/</span><div><strong>UI — primitivos, domínio e shells</strong><span><code>ui/</code>, estabelecimentos, produtos, estoque, conta, auth, providers</span></div></div>
+        <div class="arch-arrow">↓ hooks</div>
+        <div class="arch-layer"><span class="layer-tag">hooks/</span><div><strong>Estado cliente + React Query</strong><span>queries, mutations, filtros, seleção, tema, toast</span></div></div>
+        <div class="arch-arrow">↓ chamadas</div>
+        <div class="arch-layer"><span class="layer-tag">services/api/</span><div><strong>I/O HTTP — funções puras</strong><span><code>apiFetch</code>, <code>ApiException</code>, tipos de <code>tipos.ts</code></span></div></div>
+        <div class="arch-arrow">↓ HTTP (ou MSW)</div>
+        <div class="arch-layer" style="justify-content:center"><strong style="color:var(--ds-brand)">API real / MSW</strong></div>
+      </div>
+    </section>
+
+    <section id="rotas">
+      <h2 class="section-title"><span class="num">5</span> Rotas &amp; padrão de página</h2>
+      <p class="section-lead">Páginas protegidas repetem exatamente a composição abaixo. Toda a interatividade fica no componente <code>*Client</code>.</p>
+      <div class="overflow-hidden rounded-ds-lg border border-ds-border-subtle bg-ds-bg-card">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="bg-ds-bg-surface text-xs uppercase tracking-wide text-ds-text-secondary">
+              <tr><th class="px-3 py-3 text-left">Rota</th><th class="px-3 py-3 text-left">Tipo</th><th class="px-3 py-3 text-left">Conteúdo</th></tr>
+            </thead>
+            <tbody class="divide-y divide-ds-border-subtle">
+              <tr><td class="px-3 py-2.5"><code>/</code></td><td class="px-3 py-2.5">Client</td><td class="px-3 py-2.5">Landing</td></tr>
+              <tr><td class="px-3 py-2.5"><code>/entrar</code></td><td class="px-3 py-2.5">Server (async)</td><td class="px-3 py-2.5">Login + <code>?redirect=</code></td></tr>
+              <tr><td class="px-3 py-2.5"><code>/conta/nova</code></td><td class="px-3 py-2.5">Server</td><td class="px-3 py-2.5">Cadastro</td></tr>
+              <tr><td class="px-3 py-2.5"><code>/estabelecimentos</code></td><td class="px-3 py-2.5">Server</td><td class="px-3 py-2.5">Lista</td></tr>
+              <tr><td class="px-3 py-2.5"><code>/estabelecimentos/novo</code></td><td class="px-3 py-2.5">Server</td><td class="px-3 py-2.5">Criação</td></tr>
+              <tr><td class="px-3 py-2.5"><code>/estabelecimentos/[id]</code></td><td class="px-3 py-2.5">Client</td><td class="px-3 py-2.5">Detalhe/edição</td></tr>
+              <tr><td class="px-3 py-2.5"><code>/produtos</code></td><td class="px-3 py-2.5">Server</td><td class="px-3 py-2.5">Catálogo</td></tr>
+              <tr><td class="px-3 py-2.5"><code>/estoque</code></td><td class="px-3 py-2.5">Server</td><td class="px-3 py-2.5">Estoque</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <details class="code-wrap" style="border:1px solid var(--ds-border-subtle); border-radius:14px; margin-top:1rem; background:var(--ds-bg-card)">
+        <summary>▸ Ver composição de página</summary>
+        <pre><code>export default function ProdutosPage() {
+  return (
+    &lt;AuthGuard&gt;
+      &lt;AppShell&gt;
+        &lt;PageShell variant="list"&gt;
+          &lt;ProdutoCatalogoClient /&gt;
+        &lt;/PageShell&gt;
+      &lt;/AppShell&gt;
+    &lt;/AuthGuard&gt;
+  );
+}</code></pre>
+      </details>
+    </section>
+
+    <section id="estado">
+      <h2 class="section-title"><span class="num">6</span> Estado &amp; dados</h2>
+      <p class="section-lead"><code>staleTime</code> 30 s, <code>gcTime</code> 5 min, <code>retry: 1</code> e <code>refetchOnWindowFocus: false</code>. Hooks de domínio recebem <code>estabelecimentoId</code> e usam <code>enabled</code>.</p>
+      <div class="demo-card">
+        <div class="demo-body col">
+          <div class="w-full overflow-hidden rounded-ds-lg border border-ds-border-subtle bg-ds-bg-card">
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm">
+                <thead class="bg-ds-bg-surface text-xs uppercase tracking-wide text-ds-text-secondary">
+                  <tr><th class="px-3 py-3 text-left">Contexto</th><th class="px-3 py-3 text-left">Expõe</th><th class="px-3 py-3 text-left">Persistência</th></tr>
+                </thead>
+                <tbody class="divide-y divide-ds-border-subtle">
+                  <tr><td class="px-3 py-2.5"><code>UsuarioProvider</code></td><td class="px-3 py-2.5">sessão, entrar, criarConta, sair</td><td class="px-3 py-2.5"><code>cf-usuario-atual</code></td></tr>
+                  <tr><td class="px-3 py-2.5"><code>EstabelecimentoProvider</code></td><td class="px-3 py-2.5">tenant ativo, lista, definir</td><td class="px-3 py-2.5"><code>cf-estabelecimento-ativo</code></td></tr>
+                  <tr><td class="px-3 py-2.5"><code>SidebarProvider</code></td><td class="px-3 py-2.5">collapsed, drawer mobile</td><td class="px-3 py-2.5"><code>cf-sidebar-collapsed:v1</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p class="tiny" style="margin:.5rem 0 0">Query keys hierárquicas: <code>['produtos', estabelecimentoId, 'list', params]</code>; invalidação granular no <code>onSuccess</code>; helpers cross-recurso <code>invalidarEstoque</code> e <code>invalidarTenant</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicos">
+      <h2 class="section-title"><span class="num">7</span> Serviços &amp; erros</h2>
+      <p class="section-lead"><code>fetch</code> nativo com timeout de 20 s, <code>AbortController</code> e resposta tipada. Erros viram <code>ApiException</code> com <code>Notificacao[]</code>, convertidos por <code>toApiError</code>.</p>
+      <div class="demo-card">
+        <div class="demo-body col">
+          <div class="demo-row">
+            <span class="inline-flex items-center rounded-md bg-ds-bg-elevated px-1.5 py-0.5 font-mono text-[10px] font-semibold text-ds-text-secondary">200 → T</span>
+            <span class="inline-flex items-center rounded-md bg-ds-bg-elevated px-1.5 py-0.5 font-mono text-[10px] font-semibold text-ds-text-secondary">204 → undefined</span>
+            <span class="inline-flex items-center rounded-md bg-ds-bg-elevated px-1.5 py-0.5 font-mono text-[10px] font-semibold text-ds-text-secondary">blob → downloads</span>
+            <span class="inline-flex items-center rounded-md bg-ds-bg-elevated px-1.5 py-0.5 font-mono text-[10px] font-semibold text-ds-text-secondary">timeout → TIMEOUT</span>
+            <span class="inline-flex items-center rounded-md bg-ds-bg-elevated px-1.5 py-0.5 font-mono text-[10px] font-semibold text-ds-text-secondary">rede → ERRO_REDE</span>
+          </div>
+          <pre style="margin:0;width:100%;overflow:auto;background:var(--ds-bg-surface);border:1px solid var(--ds-border-subtle);border-radius:10px;padding:.9rem;font-size:.72rem"><code>const api = toApiError(err);
+toast.erro('Falha', api.notificacoes[0]?.mensagem);
+
+// ou, por campo:
+form.setError(n.campo, { type: 'server', message: n.mensagem });</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="formularios">
+      <h2 class="section-title"><span class="num">8</span> Formulários</h2>
+      <p class="section-lead">Schema Zod local no componente, <code>zodResolver</code>, <code>mode: 'onBlur'</code>, <code>&lt;form noValidate&gt;</code>. Mensagens em português; erros de servidor viram erros de campo.</p>
+      <details class="code-wrap" style="border:1px solid var(--ds-border-subtle); border-radius:14px; background:var(--ds-bg-card)" open>
+        <summary>▸ Padrão de formulário</summary>
+        <pre><code>const schema = z.object({
+  nome: z.string().min(3, 'Nome deve ter no mínimo 3 caracteres.'),
+  preco: z.coerce.number().positive('Preço deve ser maior que zero.'),
+});
+
+type Values = z.infer&lt;typeof schema&gt;;
+
+const form = useForm&lt;Values&gt;({
+  resolver: zodResolver(schema),
+  defaultValues: { nome: '', preco: 0 },
+  mode: 'onBlur',
+});</code></pre>
+      </details>
+    </section>
+
+    <section id="msw">
+      <h2 class="section-title"><span class="num">9</span> Mock com MSW</h2>
+      <p class="section-lead">Ligado por padrão (<code>NEXT_PUBLIC_ENABLE_MSW !== 'false'</code>). A árvore só renderiza após <code>worker.start()</code>. Mock e backend falam o <strong>mesmo contrato</strong>.</p>
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div class="rounded-ds-lg border border-ds-border-subtle bg-ds-bg-card p-4 shadow-ds-card"><h4 class="text-sm font-bold">47 handlers</h4><p class="mt-1 text-xs text-ds-text-secondary">Usuários, estabelecimentos, produtos, estoque, categorias, emojis, fotos, exclusão.</p></div>
+        <div class="rounded-ds-lg border border-ds-border-subtle bg-ds-bg-card p-4 shadow-ds-card"><h4 class="text-sm font-bold">Estado in-memory</h4><p class="mt-1 text-xs text-ds-text-secondary">Set de excluídos, validações com <code>Notificacao[]</code> e <code>delay</code> simulado.</p></div>
+        <div class="rounded-ds-lg border border-ds-border-subtle bg-ds-bg-card p-4 shadow-ds-card"><h4 class="text-sm font-bold">Seed</h4><p class="mt-1 text-xs text-ds-text-secondary">Usuário <code>maria@exemplo.com</code> / <code>Senha@123</code>, 100 emojis e produtos.</p></div>
+      </div>
+    </section>
+
+    <section id="testes">
+      <h2 class="section-title"><span class="num">10</span> Testes E2E</h2>
+      <p class="section-lead">Playwright com <code>workers: 1</code>, <code>baseURL :3200</code> e <code>webServer</code> automático. Roda contra a API real, com provisionamento via API e coleta de erros de console.</p>
+      <div class="overflow-hidden rounded-ds-lg border border-ds-border-subtle bg-ds-bg-card">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="bg-ds-bg-surface text-xs uppercase tracking-wide text-ds-text-secondary">
+              <tr><th class="px-3 py-3 text-left">Spec</th><th class="px-3 py-3 text-left">Cobre</th></tr>
+            </thead>
+            <tbody class="divide-y divide-ds-border-subtle">
+              <tr><td class="px-3 py-2.5"><code>smoke</code></td><td class="px-3 py-2.5">Rotas públicas/protegidas e redirect</td></tr>
+              <tr><td class="px-3 py-2.5"><code>auth</code></td><td class="px-3 py-2.5">Cadastro, login, logout, redirect, isolamento de tenant</td></tr>
+              <tr><td class="px-3 py-2.5"><code>fluxos</code></td><td class="px-3 py-2.5">Catálogo, busca, criação, upload, lote, export</td></tr>
+              <tr><td class="px-3 py-2.5"><code>estoque</code></td><td class="px-3 py-2.5">KPIs, ajuste, NF, alerta, inventário</td></tr>
+              <tr><td class="px-3 py-2.5"><code>estabelecimentos-mercado</code></td><td class="px-3 py-2.5">Regras de mercado, wizard, responsividade, a11y</td></tr>
+              <tr><td class="px-3 py-2.5"><code>exclusao</code></td><td class="px-3 py-2.5">Exclusão lógica, rollback, cascata</td></tr>
+              <tr><td class="px-3 py-2.5"><code>menu-lateral</code></td><td class="px-3 py-2.5">Sidebar, collapse persistido, drawer</td></tr>
+              <tr><td class="px-3 py-2.5"><code>console-clean</code></td><td class="px-3 py-2.5">Zero <code>console.error</code> real</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="ambiente">
+      <h2 class="section-title"><span class="num">12</span> Ambiente</h2>
+      <div class="overflow-hidden rounded-ds-lg border border-ds-border-subtle bg-ds-bg-card">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="bg-ds-bg-surface text-xs uppercase tracking-wide text-ds-text-secondary">
+              <tr><th class="px-3 py-3 text-left">Variável</th><th class="px-3 py-3 text-left">Padrão</th><th class="px-3 py-3 text-left">Uso</th></tr>
+            </thead>
+            <tbody class="divide-y divide-ds-border-subtle">
+              <tr><td class="px-3 py-2.5"><code>NEXT_PUBLIC_API_URL</code></td><td class="px-3 py-2.5"><code>/api</code></td><td class="px-3 py-2.5">Base da API no browser (proxy relativo)</td></tr>
+              <tr><td class="px-3 py-2.5"><code>API_PROXY_TARGET</code></td><td class="px-3 py-2.5"><code>http://localhost:5115</code></td><td class="px-3 py-2.5">Alvo dos rewrites (server-side)</td></tr>
+              <tr><td class="px-3 py-2.5"><code>NEXT_PUBLIC_ENABLE_MSW</code></td><td class="px-3 py-2.5"><code>true</code></td><td class="px-3 py-2.5"><code>false</code> desliga o mock (API real)</td></tr>
+              <tr><td class="px-3 py-2.5"><code>NEXT_PUBLIC_ESTABELECIMENTO_ID_PADRAO</code></td><td class="px-3 py-2.5">vazio</td><td class="px-3 py-2.5">Documentada; auto-seleção é do provider</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="seguranca">
+      <h2 class="section-title"><span class="num">13</span> Segurança</h2>
+      <div class="callout danger">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+        <div><strong>Modelo atual:</strong> sessão client-side em <code>localStorage</code>, sem JWT/cookies <code>HttpOnly</code> e sem <code>middleware</code>. O <code>AuthGuard</code> protege a UI, não o servidor. Para requisitos reais de segurança, evoluir para cookie <code>HttpOnly</code>/<code>Secure</code> + validação no servidor.</div>
+      </div>
+      <div class="demo-card">
+        <div class="demo-body col">
+          <ul class="checklist">
+            <li>Headers globais: <code>X-Content-Type-Options: nosniff</code> e <code>X-Frame-Options: DENY</code>.</li>
+            <li>Proxy de dev evita CORS e mantém a API <em>fail-closed</em>.</li>
+            <li><code>destinoSeguro()</code> sanitiza o redirect do login (só paths internos).</li>
+            <li>Exclusões enviam <code>X-Usuario-Id</code> explicitamente.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="convencoes">
+      <h2 class="section-title"><span class="num">14</span> Convenções &amp; regras de ouro</h2>
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="rounded-ds-lg border border-ds-border-subtle bg-ds-bg-card p-4 shadow-ds-card"><h4 class="text-sm font-bold">Nomenclatura</h4><p class="mt-1 text-xs text-ds-text-secondary"><code>PascalCase.tsx</code>, <code>use&lt;Recurso&gt;.ts</code>, props em português, constantes em <code>UPPER_SNAKE_CASE</code>.</p></div>
+        <div class="rounded-ds-lg border border-ds-border-subtle bg-ds-bg-card p-4 shadow-ds-card"><h4 class="text-sm font-bold">Estrutura</h4><p class="mt-1 text-xs text-ds-text-secondary">Um componente por arquivo, named exports, <code>'use client'</code> na primeira linha, tipos de API só em <code>tipos.ts</code>.</p></div>
+        <div class="rounded-ds-lg border border-ds-border-subtle bg-ds-bg-card p-4 shadow-ds-card"><h4 class="text-sm font-bold">Dados</h4><p class="mt-1 text-xs text-ds-text-secondary">Sem <code>apiFetch</code> em componentes; <code>estabelecimentoId</code> como primeiro parâmetro; invalidação no <code>onSuccess</code>.</p></div>
+        <div class="rounded-ds-lg border border-ds-border-subtle bg-ds-bg-card p-4 shadow-ds-card"><h4 class="text-sm font-bold">UI</h4><p class="mt-1 text-xs text-ds-text-secondary">Tokens <code>ds-*</code>, primitivos de <code>ui/</code>, acessibilidade obrigatória e feedback via toast.</p></div>
+        <div class="rounded-ds-lg border border-ds-border-subtle bg-ds-bg-card p-4 shadow-ds-card"><h4 class="text-sm font-bold">Evite</h4><p class="mt-1 text-xs text-ds-text-secondary"><code>dark:</code> do Tailwind, estilos duplicados de tabela/card/modal, dropdowns à mão e validação de API sem atualizar <code>tipos.ts</code>.</p></div>
+        <div class="rounded-ds-lg border border-ds-border-subtle bg-ds-bg-card p-4 shadow-ds-card"><h4 class="text-sm font-bold">Antes do PR</h4><p class="mt-1 text-xs text-ds-text-secondary"><code>lint</code> · <code>typecheck</code> · <code>build</code> · <code>e2e</code>.</p></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>
+        <strong style="color: var(--ds-text-primary)">Compra Fácil — Design System &amp; Tecnologias</strong><br />
+        Auditoria gerada a partir do código-fonte. Abra os documentos completos:
+        <a href="./DESIGN-SYSTEM.html">DESIGN-SYSTEM.md</a> · <a href="./TECNOLOGIAS.html">TECNOLOGIAS.md</a>
+      </div>
+      <div>15 componentes · 30+ tokens · 12 tecnologias</div>
+    </footer>
+  </main>
+</div>
+
+<!-- Modal (mesmas classes do primitivo) -->
+<div id="demoModal" class="fixed inset-0 z-40 flex items-end justify-center sm:items-center" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle" style="display:none">
+  <div class="absolute inset-0 bg-black/50 backdrop-blur-sm animate-fade-in" data-close-modal></div>
+  <div class="relative z-10 m-0 flex max-h-[95vh] w-full max-w-lg flex-col rounded-t-ds-xl bg-ds-bg-card shadow-ds-modal animate-slide-up sm:m-4 sm:rounded-ds-xl">
+    <header class="flex items-start justify-between gap-4 border-b border-ds-border-subtle px-6 py-4">
+      <div class="min-w-0">
+        <h2 id="demoModalTitle" class="text-lg font-bold text-ds-text-primary">Ajustar estoque</h2>
+        <p class="mt-1 text-xs text-ds-text-secondary">Informe a quantidade a somar ou subtrair.</p>
+      </div>
+      <button type="button" class="rounded-ds-sm p-1.5 text-ds-text-tertiary transition-colors hover:bg-ds-bg-elevated hover:text-ds-text-primary" aria-label="Fechar" data-close-modal>
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </header>
+    <div class="flex-1 overflow-y-auto px-6 py-5">
+      <div class="flex flex-col gap-1.5">
+        <label class="text-xs font-semibold text-ds-text-secondary" for="demoQtd">Quantidade</label>
+        <input id="demoQtd" type="number" value="1" class="h-10 w-full rounded-ds-md border bg-ds-bg-field px-3 text-sm text-ds-text-primary placeholder:text-ds-text-tertiary transition-colors focus:border-ds-brand focus:outline-none focus:ring-2 focus:ring-ds-brand/30 border-ds-border-default" />
+        <p class="text-xs text-ds-text-tertiary">Use valores negativos para subtrair.</p>
+      </div>
+    </div>
+    <footer class="flex flex-wrap items-center justify-end gap-2 border-t border-ds-border-subtle bg-ds-bg-surface px-6 py-3">
+      <button class="inline-flex items-center justify-center gap-2 rounded-ds-md font-semibold transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-brand focus-visible:ring-offset-2 focus-visible:ring-offset-ds-bg-base border border-ds-border-default text-ds-text-primary hover:bg-ds-bg-elevated h-10 px-4 text-sm" data-close-modal>Cancelar</button>
+      <button class="inline-flex items-center justify-center gap-2 rounded-ds-md font-semibold transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-brand focus-visible:ring-offset-2 focus-visible:ring-offset-ds-bg-base bg-ds-brand text-white hover:brightness-110 active:brightness-95 shadow-ds-glow h-10 px-4 text-sm" data-close-modal>Salvar</button>
+    </footer>
+  </div>
+</div>
+
+<!-- Confirmação (ConfirmDialogLayout dentro do Modal) -->
+<div id="confirmModal" class="fixed inset-0 z-40 flex items-end justify-center sm:items-center" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" style="display:none">
+  <div class="absolute inset-0 bg-black/50 backdrop-blur-sm animate-fade-in" data-close-modal></div>
+  <div class="relative z-10 m-0 flex max-h-[95vh] w-full max-w-sm flex-col rounded-t-ds-xl bg-ds-bg-card shadow-ds-modal animate-slide-up sm:m-4 sm:rounded-ds-xl">
+    <header class="flex items-start justify-between gap-4 border-b border-ds-border-subtle px-6 py-4">
+      <div class="min-w-0">
+        <h2 id="confirmTitle" class="text-lg font-bold text-ds-text-primary">Excluir produto</h2>
+      </div>
+      <button type="button" class="rounded-ds-sm p-1.5 text-ds-text-tertiary transition-colors hover:bg-ds-bg-elevated hover:text-ds-text-primary" aria-label="Fechar" data-close-modal>
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </header>
+    <div class="flex-1 overflow-y-auto px-6 py-5">
+      <div class="flex flex-col items-center gap-3 text-center">
+        <div class="rounded-full bg-ds-danger-bg p-3 text-ds-danger">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        </div>
+        <div>
+          <p class="text-base font-bold text-ds-text-primary">Excluir produto?</p>
+          <p class="mt-1 text-sm text-ds-text-secondary">Esta ação não pode ser desfeita.</p>
+        </div>
+      </div>
+    </div>
+    <footer class="flex flex-wrap items-center justify-end gap-2 border-t border-ds-border-subtle bg-ds-bg-surface px-6 py-3">
+      <button class="inline-flex items-center justify-center gap-2 rounded-ds-md font-semibold transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-brand focus-visible:ring-offset-2 focus-visible:ring-offset-ds-bg-base border border-ds-border-default text-ds-text-primary hover:bg-ds-bg-elevated h-10 px-4 text-sm" data-close-modal>Cancelar</button>
+      <button class="inline-flex items-center justify-center gap-2 rounded-ds-md font-semibold transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-brand focus-visible:ring-offset-2 focus-visible:ring-offset-ds-bg-base bg-ds-danger text-white hover:brightness-110 active:brightness-95 h-10 px-4 text-sm" data-close-modal>Excluir</button>
+    </footer>
+  </div>
+</div>
+
+<div class="pointer-events-none fixed bottom-4 right-4 z-50 flex w-full max-w-sm flex-col gap-2" id="toastRegion" role="region" aria-label="Notificações" aria-live="polite"></div>
+
+<script>
+  /* ── Tema (mesma chave do app: ds-theme) ── */
+  const root = document.documentElement;
+  const sun = document.getElementById('iconSun');
+  const moon = document.getElementById('iconMoon');
+  const themeBtn = document.getElementById('themeToggle');
+
+  function applyTheme(theme) {
+    root.classList.toggle('dark', theme === 'dark');
+    sun.style.display = theme === 'dark' ? 'none' : '';
+    moon.style.display = theme === 'dark' ? '' : 'none';
+    themeBtn.setAttribute('aria-label', theme === 'dark' ? 'Mudar para tema claro' : 'Mudar para tema escuro');
+  }
+
+  (function initTheme() {
+    let stored = null;
+    try { stored = localStorage.getItem('ds-theme'); } catch (e) {}
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(stored === 'dark' || (!stored && prefersDark) ? 'dark' : 'light');
+  })();
+
+  themeBtn.addEventListener('click', () => {
+    const next = root.classList.contains('dark') ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem('ds-theme', next); } catch (e) {}
+  });
+
+  /* ── Menu mobile ── */
+  const sidebar = document.getElementById('sidebar');
+  const menuToggle = document.getElementById('menuToggle');
+  menuToggle.addEventListener('click', () => {
+    const open = sidebar.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(open));
+  });
+  sidebar.querySelectorAll('a').forEach((a) => {
+    a.addEventListener('click', () => {
+      sidebar.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  /* ── Nav ativa por scroll ── */
+  const sections = Array.from(document.querySelectorAll('main section[id]'));
+  const navLinks = Array.from(sidebar.querySelectorAll('a[href^="#"]'));
+  const linkById = new Map(navLinks.map((a) => [a.getAttribute('href').slice(1), a]));
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      navLinks.forEach((a) => a.classList.remove('active'));
+      const link = linkById.get(entry.target.id);
+      if (link) link.classList.add('active');
+    });
+  }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
+
+  sections.forEach((s) => observer.observe(s));
+
+  /* ── Checkbox indeterminado ── */
+  const ind = document.getElementById('indeterminate');
+  if (ind) ind.indeterminate = true;
+
+  /* ── Chips (toggle único, classes reais do app) ── */
+  const CHIP_ATIVO = 'rounded-full border px-3 py-1 text-xs font-semibold transition-colors border-ds-brand bg-ds-brand-bg text-ds-brand';
+  const CHIP_INATIVO = 'rounded-full border px-3 py-1 text-xs font-semibold transition-colors border-ds-border-default bg-ds-bg-card text-ds-text-secondary hover:bg-ds-bg-elevated hover:text-ds-text-primary';
+  document.querySelectorAll('[data-chips]').forEach((group) => {
+    group.querySelectorAll('button').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const active = chip.getAttribute('aria-pressed') === 'true';
+        group.querySelectorAll('button').forEach((c) => {
+          c.setAttribute('aria-pressed', 'false');
+          c.className = CHIP_INATIVO;
+        });
+        if (!active) {
+          chip.setAttribute('aria-pressed', 'true');
+          chip.className = CHIP_ATIVO;
+        }
+      });
+    });
+  });
+
+  /* ── Paginação ── */
+  const pageNum = document.getElementById('pageNum');
+  const pageTotal = document.getElementById('pageTotal');
+  const prevPage = document.getElementById('prevPage');
+  const nextPage = document.getElementById('nextPage');
+  if (pageNum && pageTotal) {
+    const total = Number(pageTotal.textContent);
+    let current = Number(pageNum.textContent);
+    const sync = () => {
+      pageNum.textContent = String(current);
+      prevPage.disabled = current <= 1;
+      nextPage.disabled = current >= total;
+    };
+    prevPage.addEventListener('click', () => { if (current > 1) { current--; sync(); } });
+    nextPage.addEventListener('click', () => { if (current < total) { current++; sync(); } });
+    sync();
+  }
+
+  /* ── Modais (mesmo comportamento do primitivo) ── */
+  let lastFocused = null;
+
+  function openModal(el) {
+    lastFocused = document.activeElement;
+    el.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+    const focusable = el.querySelector('input, select, textarea, button, [tabindex]:not([tabindex="-1"])');
+    if (focusable) setTimeout(() => focusable.focus(), 30);
+  }
+
+  function closeModal(el) {
+    el.style.display = 'none';
+    document.body.style.overflow = '';
+    if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+  }
+
+  const demoModal = document.getElementById('demoModal');
+  const confirmModal = document.getElementById('confirmModal');
+
+  document.getElementById('openModal').addEventListener('click', () => openModal(demoModal));
+  document.getElementById('openConfirm').addEventListener('click', () => openModal(confirmModal));
+
+  document.querySelectorAll('[data-close-modal]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const overlay = el.closest('[role="dialog"]');
+      if (overlay) closeModal(overlay);
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    document.querySelectorAll('[role="dialog"]').forEach((d) => {
+      if (d.style.display !== 'none') closeModal(d);
+    });
+    closeDropdown();
+  });
+
+  /* ── Dropdown ── */
+  const dropdownTrigger = document.getElementById('dropdownTrigger');
+  const dropdownMenu = document.getElementById('dropdownMenu');
+
+  function openDropdown() {
+    dropdownMenu.style.display = '';
+    dropdownTrigger.setAttribute('aria-expanded', 'true');
+  }
+  function closeDropdown() {
+    if (!dropdownMenu || dropdownMenu.style.display === 'none') return;
+    dropdownMenu.style.display = 'none';
+    dropdownTrigger.setAttribute('aria-expanded', 'false');
+  }
+
+  if (dropdownTrigger) {
+    dropdownTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (dropdownMenu.style.display === 'none') openDropdown(); else closeDropdown();
+    });
+    document.addEventListener('mousedown', (e) => {
+      if (!e.target.closest('[data-dropdown]')) closeDropdown();
+    });
+  }
+
+  /* ── Toasts (classes reais do ToastProvider) ── */
+  const toastRegion = document.getElementById('toastRegion');
+  const toastIcons = {
+    success: '<svg class="mt-0.5 h-5 w-5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m22 4-10 10.01-3-3"/></svg>',
+    error: '<svg class="mt-0.5 h-5 w-5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>',
+    warning: '<svg class="mt-0.5 h-5 w-5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg>',
+    info: '<svg class="mt-0.5 h-5 w-5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>'
+  };
+  const toastCopy = {
+    success: ['Produto salvo', 'As alterações já estão disponíveis.'],
+    error: ['Falha ao excluir', 'Tente novamente em instantes.'],
+    warning: ['Estoque baixo', 'Restam apenas 3 unidades.'],
+    info: ['Importação concluída', '12 itens processados.']
+  };
+  const toastVariant = {
+    success: 'border-ds-brand-border bg-ds-brand-bg text-ds-brand',
+    error: 'border-ds-danger bg-ds-danger-bg text-ds-danger',
+    warning: 'border-ds-accent-border bg-ds-accent-bg text-ds-accent',
+    info: 'border-ds-info bg-ds-info-bg text-ds-info'
+  };
+
+  function showToast(variant) {
+    const [title, msg] = toastCopy[variant];
+    const el = document.createElement('div');
+    el.className = 'pointer-events-auto flex items-start gap-3 rounded-ds-lg border bg-ds-bg-card p-3 shadow-ds-float animate-slide-up ' + toastVariant[variant];
+    el.setAttribute('role', 'alert');
+    el.innerHTML =
+      toastIcons[variant] +
+      '<div class="flex-1 min-w-0"><p class="text-sm font-semibold text-ds-text-primary">' + title + '</p><p class="mt-0.5 text-xs text-ds-text-secondary">' + msg + '</p></div>' +
+      '<button class="rounded-ds-sm p-1 text-ds-text-tertiary transition-colors hover:bg-ds-bg-elevated hover:text-ds-text-primary" aria-label="Fechar notificação">' +
+      '<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>' +
+      '</button>';
+    toastRegion.appendChild(el);
+    const remove = () => el.remove();
+    el.querySelector('button').addEventListener('click', remove);
+    setTimeout(remove, 4500);
+  }
+
+  /* ── Replay de animações ── */
+  function replay(id, cls) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove('animate-fade-in', 'animate-slide-up', 'animate-slide-in-left');
+    void el.offsetWidth;
+    el.classList.add(cls);
+    setTimeout(() => el.classList.remove(cls), 400);
+  }
+</script>
+</body>
+</html>

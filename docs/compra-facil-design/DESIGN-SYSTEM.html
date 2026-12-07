@@ -1,0 +1,1922 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Design System — Compra Fácil</title>
+<link rel="stylesheet" href="./fonts.css" />
+<link rel="stylesheet" href="./apresentacao.css" />
+<link rel="stylesheet" href="./doc.css" />
+</head>
+<body>
+<header class="doc-topbar">
+  <div class="doc-topbar-inner">
+    <a class="doc-brand" href="./apresentacao.html">
+      <span class="doc-logo">CF</span>
+      <span class="doc-brand-text">
+        <strong>Compra Fácil</strong>
+        <span>Design System</span>
+      </span>
+    </a>
+    <div class="doc-actions">
+      <a class="doc-link" href="./apresentacao.html">← Apresentação</a>
+      <a class="doc-link" href="./TECNOLOGIAS.html">Tecnologias</a>
+      <button class="doc-icon-btn" id="themeToggle" aria-label="Alternar tema" title="Alternar tema">
+        <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="doc-wrap">
+  <article class="doc-article">
+<h1 id="design-system--compra-fácil-estabelecimento">Design System — Compra Fácil (Estabelecimento)</h1>
+<blockquote>
+<p>Documento de referência do design system do frontend <strong>Compra Fácil — Gestão de Estabelecimentos</strong>.
+Objetivo: permitir que <strong>outros projetos</strong> repliquem fielmente os tokens, componentes e padrões visuais daqui.</p>
+<ul>
+<li><strong>Stack visual:</strong> Tailwind CSS v3 + CSS Variables + TypeScript</li>
+<li><strong>Biblioteca de ícones:</strong> <a href="https://lucide.dev/" target="_blank" rel="noopener noreferrer"><code>lucide-react</code></a></li>
+<li><strong>Fonte:</strong> Inter (via <code>next/font/google</code>)</li>
+<li><strong>Idioma da interface e das props:</strong> português (Brasil)</li>
+</ul>
+<p>🖥️ <strong>Apresentação visual:</strong> abra <a href="./apresentacao.html"><code>apresentacao.html</code></a> para navegar pelos componentes com demonstrações ao vivo e alternância de tema.</p>
+</blockquote>
+<hr>
+<h2 id="sumário">Sumário</h2>
+<ol>
+<li><a href="#1-princípios">Princípios</a></li>
+<li><a href="#2-fundamentos">Fundamentos</a><ul>
+<li><a href="#21-hierarquia-de-fundos">2.1 Hierarquia de fundos</a></li>
+<li><a href="#22-tokens-de-cor">2.2 Tokens de cor</a></li>
+<li><a href="#23-tipografia">2.3 Tipografia</a></li>
+<li><a href="#24-raios-espaçamento-e-elevação">2.4 Raios, espaçamento e elevação</a></li>
+<li><a href="#25-movimento">2.5 Movimento</a></li>
+<li><a href="#26-foco-e-acessibilidade-global">2.6 Foco e acessibilidade global</a></li>
+</ul>
+</li>
+<li><a href="#3-tema-e-dark-mode">Tema e dark mode</a></li>
+<li><a href="#4-como-consumir">Como consumir</a></li>
+<li><a href="#5-componentes">Componentes</a></li>
+<li><a href="#6-receitas-de-composição">Receitas de composição</a></li>
+<li><a href="#7-acessibilidade--checklist">Acessibilidade — checklist</a></li>
+<li><a href="#8-padrão-oficial--divergências-conhecidas">Padrão oficial × divergências conhecidas</a></li>
+<li><a href="#9-aplicando-em-um-novo-projeto">Aplicando em um novo projeto</a></li>
+</ol>
+<hr>
+<h2 id="1-princípios">1. Princípios</h2>
+<p>O design system foi desenhado com inspiração em <strong>Linear, Stripe, Vercel e Raycast</strong>, com estes princípios:</p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Princípio</th>
+<th>Na prática</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Superfícies em camadas</strong></td>
+<td>Fundos evoluem de <code>bg-base</code> → <code>surface</code> → <code>elevated</code> → <code>card</code> → <code>float</code> → <code>popup</code> → <code>field</code>, criando profundidade sem depender de bordas pesadas.</td>
+</tr>
+<tr>
+<td><strong>Cor com significado</strong></td>
+<td><code>brand</code> (âmbar) é a cor de identidade e ação primária; <code>danger</code> para destruição/erro; <code>info</code> para informação. Nada de cor decorativa aleatória.</td>
+</tr>
+<tr>
+<td><strong>Tokens, nunca hex</strong></td>
+<td>Componentes usam exclusivamente classes <code>ds-*</code>. Trocar o tema = trocar variáveis, não componentes.</td>
+</tr>
+<tr>
+<td><strong>Discreto por padrão</strong></td>
+<td>Bordas de 1px em <code>border-subtle</code>/<code>border-default</code>, sombras suaves, animações curtas (150–200 ms).</td>
+</tr>
+<tr>
+<td><strong>Acessível por construção</strong></td>
+<td>Foco visível global, <code>aria-*</code> sistemático, contraste, <code>prefers-reduced-motion</code>, foco preso em overlays.</td>
+</tr>
+<tr>
+<td><strong>Densidade controlada</strong></td>
+<td>Tabelas e cards compactos (<code>p-3</code>/<code>p-4</code>), tipografia pequena (<code>text-xs</code>/<code>text-sm</code>) para telas operacionais.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Regra de ouro:</strong> se você precisar de uma cor, espaçamento ou sombra, use um token existente. Se não existir, <strong>crie um token</strong> — não escreva um valor solto no componente.</p>
+<hr>
+<h2 id="2-fundamentos">2. Fundamentos</h2>
+<h3 id="21-hierarquia-de-fundos">2.1 Hierarquia de fundos</h3>
+<p>A profundidade é expressa por uma escada de superfícies. Escolha o nível de acordo com a proximidade do conteúdo em relação ao usuário:</p>
+<pre><code>Base  →  Surface  →  Elevated  →  Card  →  Float  →  Popup  →  Field
+fundo    faixas      hover /      cartões   menus    modais    inputs /
+da app   internas    chips        e painéis flutuantes popups   selects
+</code></pre>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Uso típico</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>bg-ds-bg-base</code></td>
+<td>Fundo da aplicação (<code>body</code>, <code>AppShell</code>)</td>
+</tr>
+<tr>
+<td><code>bg-ds-bg-surface</code></td>
+<td>Faixas internas: <code>thead</code> de tabela, rodapé de modal</td>
+</tr>
+<tr>
+<td><code>bg-ds-bg-elevated</code></td>
+<td>Hover de itens, chips, círculos de ícone, skeletons</td>
+</tr>
+<tr>
+<td><code>bg-ds-bg-card</code></td>
+<td>Cartões, painéis, modais, dropdowns</td>
+</tr>
+<tr>
+<td><code>bg-ds-bg-float</code></td>
+<td>Elementos flutuantes (reservado)</td>
+</tr>
+<tr>
+<td><code>bg-ds-bg-popup</code></td>
+<td>Popups (reservado)</td>
+</tr>
+<tr>
+<td><code>bg-ds-bg-field</code></td>
+<td>Campos de formulário (<code>input</code>, <code>select</code>, <code>textarea</code>)</td>
+</tr>
+</tbody></table></div>
+<h3 id="22-tokens-de-cor">2.2 Tokens de cor</h3>
+<p>Os tokens vivem em <code>src/app/globals.css</code> como CSS Variables e são expostos ao Tailwind no namespace <code>ds</code> (<code>tailwind.config.ts</code>).</p>
+<h4 id="cores--light-padrão">Cores — Light (padrão)</h4>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Variável</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>bg-base</code></td>
+<td><code>--ds-bg-base</code></td>
+<td><code>#ffffff</code></td>
+</tr>
+<tr>
+<td><code>bg-surface</code></td>
+<td><code>--ds-bg-surface</code></td>
+<td><code>#f8fafc</code></td>
+</tr>
+<tr>
+<td><code>bg-elevated</code></td>
+<td><code>--ds-bg-elevated</code></td>
+<td><code>#f1f5f9</code></td>
+</tr>
+<tr>
+<td><code>bg-card</code></td>
+<td><code>--ds-bg-card</code></td>
+<td><code>#ffffff</code></td>
+</tr>
+<tr>
+<td><code>bg-float</code></td>
+<td><code>--ds-bg-float</code></td>
+<td><code>#ffffff</code></td>
+</tr>
+<tr>
+<td><code>bg-popup</code></td>
+<td><code>--ds-bg-popup</code></td>
+<td><code>#ffffff</code></td>
+</tr>
+<tr>
+<td><code>bg-field</code></td>
+<td><code>--ds-bg-field</code></td>
+<td><code>#f8fafc</code></td>
+</tr>
+<tr>
+<td><code>border-subtle</code></td>
+<td><code>--ds-border-subtle</code></td>
+<td><code>#f1f5f9</code></td>
+</tr>
+<tr>
+<td><code>border-default</code></td>
+<td><code>--ds-border-default</code></td>
+<td><code>#e2e8f0</code></td>
+</tr>
+<tr>
+<td><code>border-strong</code></td>
+<td><code>--ds-border-strong</code></td>
+<td><code>#cbd5e1</code></td>
+</tr>
+<tr>
+<td><code>text-primary</code></td>
+<td><code>--ds-text-primary</code></td>
+<td><code>#0f172a</code></td>
+</tr>
+<tr>
+<td><code>text-secondary</code></td>
+<td><code>--ds-text-secondary</code></td>
+<td><code>#475569</code></td>
+</tr>
+<tr>
+<td><code>text-tertiary</code></td>
+<td><code>--ds-text-tertiary</code></td>
+<td><code>#94a3b8</code></td>
+</tr>
+<tr>
+<td><code>text-disabled</code></td>
+<td><code>--ds-text-disabled</code></td>
+<td><code>#cbd5e1</code></td>
+</tr>
+<tr>
+<td><code>brand</code></td>
+<td><code>--ds-brand</code></td>
+<td><code>#d97706</code> (âmbar)</td>
+</tr>
+<tr>
+<td><code>brand-bg</code></td>
+<td><code>--ds-brand-bg</code></td>
+<td><code>#fffbeb</code></td>
+</tr>
+<tr>
+<td><code>brand-border</code></td>
+<td><code>--ds-brand-border</code></td>
+<td><code>#fde68a</code></td>
+</tr>
+<tr>
+<td><code>accent</code></td>
+<td><code>--ds-accent</code></td>
+<td><code>#d97706</code></td>
+</tr>
+<tr>
+<td><code>accent-bg</code></td>
+<td><code>--ds-accent-bg</code></td>
+<td><code>#fffbeb</code></td>
+</tr>
+<tr>
+<td><code>accent-border</code></td>
+<td><code>--ds-accent-border</code></td>
+<td><code>#fde68a</code></td>
+</tr>
+<tr>
+<td><code>info</code></td>
+<td><code>--ds-info</code></td>
+<td><code>#2563eb</code></td>
+</tr>
+<tr>
+<td><code>info-bg</code></td>
+<td><code>--ds-info-bg</code></td>
+<td><code>#eff6ff</code></td>
+</tr>
+<tr>
+<td><code>danger</code></td>
+<td><code>--ds-danger</code></td>
+<td><code>#dc2626</code></td>
+</tr>
+<tr>
+<td><code>danger-bg</code></td>
+<td><code>--ds-danger-bg</code></td>
+<td><code>#fef2f2</code></td>
+</tr>
+</tbody></table></div>
+<h4 id="cores--dark-dark">Cores — Dark (<code>.dark</code>)</h4>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Variável</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>bg-base</code></td>
+<td><code>--ds-bg-base</code></td>
+<td><code>#09090b</code></td>
+</tr>
+<tr>
+<td><code>bg-surface</code></td>
+<td><code>--ds-bg-surface</code></td>
+<td><code>#0c1220</code></td>
+</tr>
+<tr>
+<td><code>bg-elevated</code></td>
+<td><code>--ds-bg-elevated</code></td>
+<td><code>#111927</code></td>
+</tr>
+<tr>
+<td><code>bg-card</code></td>
+<td><code>--ds-bg-card</code></td>
+<td><code>#161f2e</code></td>
+</tr>
+<tr>
+<td><code>bg-float</code></td>
+<td><code>--ds-bg-float</code></td>
+<td><code>#1b2638</code></td>
+</tr>
+<tr>
+<td><code>bg-popup</code></td>
+<td><code>--ds-bg-popup</code></td>
+<td><code>#222f44</code></td>
+</tr>
+<tr>
+<td><code>bg-field</code></td>
+<td><code>--ds-bg-field</code></td>
+<td><code>#151d2b</code></td>
+</tr>
+<tr>
+<td><code>border-subtle</code></td>
+<td><code>--ds-border-subtle</code></td>
+<td><code>rgba(255,255,255,0.05)</code></td>
+</tr>
+<tr>
+<td><code>border-default</code></td>
+<td><code>--ds-border-default</code></td>
+<td><code>rgba(255,255,255,0.08)</code></td>
+</tr>
+<tr>
+<td><code>border-strong</code></td>
+<td><code>--ds-border-strong</code></td>
+<td><code>rgba(255,255,255,0.12)</code></td>
+</tr>
+<tr>
+<td><code>text-primary</code></td>
+<td><code>--ds-text-primary</code></td>
+<td><code>#f3f4f6</code></td>
+</tr>
+<tr>
+<td><code>text-secondary</code></td>
+<td><code>--ds-text-secondary</code></td>
+<td><code>#a1a1aa</code></td>
+</tr>
+<tr>
+<td><code>text-tertiary</code></td>
+<td><code>--ds-text-tertiary</code></td>
+<td><code>#71717a</code></td>
+</tr>
+<tr>
+<td><code>text-disabled</code></td>
+<td><code>--ds-text-disabled</code></td>
+<td><code>#52525b</code></td>
+</tr>
+<tr>
+<td><code>brand</code></td>
+<td><code>--ds-brand</code></td>
+<td><code>#f59e0b</code></td>
+</tr>
+<tr>
+<td><code>brand-bg</code></td>
+<td><code>--ds-brand-bg</code></td>
+<td><code>rgba(245,158,11,0.08)</code></td>
+</tr>
+<tr>
+<td><code>brand-border</code></td>
+<td><code>--ds-brand-border</code></td>
+<td><code>rgba(245,158,11,0.15)</code></td>
+</tr>
+<tr>
+<td><code>accent</code></td>
+<td><code>--ds-accent</code></td>
+<td><code>#f59e0b</code></td>
+</tr>
+<tr>
+<td><code>accent-bg</code></td>
+<td><code>--ds-accent-bg</code></td>
+<td><code>rgba(245,158,11,0.08)</code></td>
+</tr>
+<tr>
+<td><code>accent-border</code></td>
+<td><code>--ds-accent-border</code></td>
+<td><code>rgba(245,158,11,0.15)</code></td>
+</tr>
+<tr>
+<td><code>info</code></td>
+<td><code>--ds-info</code></td>
+<td><code>#3b82f6</code></td>
+</tr>
+<tr>
+<td><code>info-bg</code></td>
+<td><code>--ds-info-bg</code></td>
+<td><code>rgba(59,130,246,0.08)</code></td>
+</tr>
+<tr>
+<td><code>danger</code></td>
+<td><code>--ds-danger</code></td>
+<td><code>#ef4444</code></td>
+</tr>
+<tr>
+<td><code>danger-bg</code></td>
+<td><code>--ds-danger-bg</code></td>
+<td><code>rgba(239,68,68,0.08)</code></td>
+</tr>
+</tbody></table></div>
+<h4 id="semântica-das-cores">Semântica das cores</h4>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Papel</th>
+<th>Token base</th>
+<th>Onde usar</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Identidade / ação primária</td>
+<td><code>brand</code> + <code>brand-bg</code> + <code>brand-border</code></td>
+<td>Botão <code>primary</code>, item ativo de menu, foco.</td>
+</tr>
+<tr>
+<td>Sucesso / positivo</td>
+<td><code>success</code> <em>(ver §8)</em></td>
+<td>Status &quot;Ativo&quot;, nível &quot;Disponível&quot;. Hoje usa <code>brand</code>.</td>
+</tr>
+<tr>
+<td>Atenção / aviso</td>
+<td><code>accent</code> / <code>warning</code></td>
+<td>Nível &quot;Baixo&quot;, alertas não destrutivos.</td>
+</tr>
+<tr>
+<td>Perigo / destrutivo</td>
+<td><code>danger</code> + <code>danger-bg</code></td>
+<td>Excluir, erros, nível &quot;Esgotado&quot;.</td>
+</tr>
+<tr>
+<td>Informação</td>
+<td><code>info</code> + <code>info-bg</code></td>
+<td>Avisos neutros, dicas.</td>
+</tr>
+<tr>
+<td>Neutro / inativo</td>
+<td><code>text-secondary</code> + <code>bg-elevated</code></td>
+<td>Status &quot;Inativo&quot;, metadados.</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p>Bordas de estados coloridos usam a cor com opacidade: <code>border-ds-danger/30</code>, <code>border-ds-info/30</code>.</p>
+</blockquote>
+<h3 id="23-tipografia">2.3 Tipografia</h3>
+<ul>
+<li><strong>Família:</strong> Inter, carregada em <code>src/app/layout.tsx</code> com <code>next/font/google</code> e exposta como <code>--font-inter</code>.<pre><code class="language-ts">const inter = Inter({ subsets: [&#39;latin&#39;], display: &#39;swap&#39;, variable: &#39;--font-inter&#39; });
+// &lt;html className={inter.variable}&gt;
+</code></pre>
+</li>
+<li><code>fontFamily.sans</code> no Tailwind aponta para <code>var(--font-inter)</code>; o <code>body</code> também define o fallback <code>system-ui</code>.</li>
+</ul>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Papel</th>
+<th>Classes</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Título de modal</td>
+<td><code>text-lg font-bold text-ds-text-primary</code></td>
+<td>Cabeçalho do <code>Modal</code></td>
+</tr>
+<tr>
+<td>Título de seção / card</td>
+<td><code>text-base font-bold text-ds-text-primary</code></td>
+<td><code>EmptyState</code>, <code>ConfirmDialogLayout</code></td>
+</tr>
+<tr>
+<td>Título de card compacto</td>
+<td><code>text-sm font-bold</code></td>
+<td><code>SidebarBrand</code>, cards de domínio</td>
+</tr>
+<tr>
+<td>Texto padrão</td>
+<td><code>text-sm text-ds-text-primary</code></td>
+<td>Corpo, tabelas, botões <code>md</code></td>
+</tr>
+<tr>
+<td>Texto secundário</td>
+<td><code>text-sm text-ds-text-secondary</code></td>
+<td>Descrições, metadados</td>
+</tr>
+<tr>
+<td>Rótulo de campo</td>
+<td><code>text-xs font-semibold text-ds-text-secondary</code></td>
+<td><code>label</code> de <code>Input</code>/<code>Select</code></td>
+</tr>
+<tr>
+<td>Erro de campo</td>
+<td><code>text-xs font-medium text-ds-danger</code></td>
+<td><code>erro</code> de formulários</td>
+</tr>
+<tr>
+<td>Micro-rótulo / seção</td>
+<td><code>text-[10px] font-bold uppercase tracking-wide text-ds-text-tertiary</code></td>
+<td>&quot;Aplicativo&quot; na sidebar</td>
+</tr>
+<tr>
+<td>Código / SKU</td>
+<td><code>font-mono text-[10px] text-ds-text-tertiary</code></td>
+<td>SKU nas tabelas</td>
+</tr>
+</tbody></table></div>
+<p><strong>Regras:</strong> títulos com <code>font-bold</code>; rótulos com <code>font-semibold</code>; nunca usar mais de 3 níveis de cinza no mesmo bloco.</p>
+<h3 id="24-raios-espaçamento-e-elevação">2.4 Raios, espaçamento e elevação</h3>
+<p><strong>Raios</strong> (<code>tailwind.config.ts</code> → <code>borderRadius</code>):</p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Classe</th>
+<th>Valor</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>rounded-ds-sm</code></td>
+<td><code>6px</code></td>
+<td>Itens de menu, botões-ícone, tags pequenas</td>
+</tr>
+<tr>
+<td><code>rounded-ds-md</code></td>
+<td><code>10px</code></td>
+<td><strong>Padrão</strong>: botões, inputs, badges, chips de ícone</td>
+</tr>
+<tr>
+<td><code>rounded-ds-lg</code></td>
+<td><code>14px</code></td>
+<td>Cards, tabelas, banners, toasts</td>
+</tr>
+<tr>
+<td><code>rounded-ds-xl</code></td>
+<td><code>20px</code></td>
+<td>Modais</td>
+</tr>
+<tr>
+<td><code>rounded-full</code></td>
+<td>—</td>
+<td>Chips de filtro, avatares, botões circulares</td>
+</tr>
+</tbody></table></div>
+<p><strong>Espaçamento:</strong> escala padrão do Tailwind (4px). Convenções:</p>
+<ul>
+<li>Padding de card: <code>p-3</code> (compacto) ou <code>p-4</code> (KPI/estabelecimento).</li>
+<li>Padding de modal: header/corpo/footer usam <code>px-6</code> e <code>py-4</code>/<code>py-5</code>/<code>py-3</code>.</li>
+<li>Gap de formulário: <code>gap-1.5</code> entre label, campo e erro; <code>gap-2</code> entre botões.</li>
+<li>Conteúdo de página: <code>px-4 py-6 sm:px-6</code> (<code>PageShell</code>).</li>
+</ul>
+<p><strong>Elevação</strong> (<code>boxShadow.ds-*</code>):</p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Classe</th>
+<th>Light</th>
+<th>Dark</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>shadow-ds-card</code></td>
+<td><code>0 1px 3px rgba(0,0,0,.04), 0 1px 2px rgba(0,0,0,.06)</code></td>
+<td><code>0 8px 30px rgba(0,0,0,.18)</code></td>
+</tr>
+<tr>
+<td><code>shadow-ds-float</code></td>
+<td><code>0 4px 16px rgba(0,0,0,.08)</code></td>
+<td><code>0 12px 40px rgba(0,0,0,.30)</code></td>
+</tr>
+<tr>
+<td><code>shadow-ds-modal</code></td>
+<td><code>0 20px 60px rgba(0,0,0,.15)</code></td>
+<td><code>0 40px 120px rgba(0,0,0,.45)</code></td>
+</tr>
+<tr>
+<td><code>shadow-ds-glow</code></td>
+<td><code>0 0 30px rgba(217,119,6,.12)</code></td>
+<td><code>0 0 40px rgba(245,158,11,.08)</code></td>
+</tr>
+</tbody></table></div>
+<p><strong>Uso:</strong> cards → <code>shadow-ds-card</code>; dropdowns/toasts → <code>shadow-ds-float</code>; modais → <code>shadow-ds-modal</code>; botão primário e logo → <code>shadow-ds-glow</code>.</p>
+<h3 id="25-movimento">2.5 Movimento</h3>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Classe</th>
+<th>Keyframe</th>
+<th>Duração</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>animate-fade-in</code></td>
+<td>opacity 0→1</td>
+<td>150 ms ease-out</td>
+</tr>
+<tr>
+<td><code>animate-fade-out</code></td>
+<td>opacity 1→0</td>
+<td>150 ms ease-out</td>
+</tr>
+<tr>
+<td><code>animate-slide-up</code></td>
+<td>translateY(8px)→0 + fade</td>
+<td>200 ms ease-out</td>
+</tr>
+<tr>
+<td><code>animate-slide-in-left</code></td>
+<td>translateX(-100%)→0 + fade</td>
+<td>200 ms ease-out</td>
+</tr>
+<tr>
+<td><code>animate-slide-out-left</code></td>
+<td>translateX(0)→-100% + fade</td>
+<td>150 ms ease-in</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>Overlays/modais: <code>fade-in</code> no backdrop + <code>slide-up</code> no painel.</li>
+<li>Drawers: <code>slide-in-left</code>.</li>
+<li>Toasts: <code>slide-up</code>.</li>
+<li>Transições de cor: <code>transition-colors</code>; ícones/botões: <code>transition-all duration-150</code>.</li>
+</ul>
+<p><strong>Reduced motion</strong> é tratado globalmente em <code>globals.css</code>:</p>
+<pre><code class="language-css">@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</code></pre>
+<h3 id="26-foco-e-acessibilidade-global">2.6 Foco e acessibilidade global</h3>
+<pre><code class="language-css">*:focus-visible {
+  outline: 2px solid var(--ds-brand);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+</code></pre>
+<p>Além disso, os componentes interativos usam anel explícito:</p>
+<ul>
+<li><code>Button</code>/<code>Checkbox</code>: <code>focus-visible:ring-2 focus-visible:ring-ds-brand focus-visible:ring-offset-2 focus-visible:ring-offset-ds-bg-base</code></li>
+<li><code>Input</code>/<code>Select</code>/<code>Textarea</code>: <code>focus:ring-2 focus:ring-ds-brand/30</code> (anel mais suave, pois o foco já é indicado pela borda <code>focus:border-ds-brand</code>)</li>
+</ul>
+<hr>
+<h2 id="3-tema-e-dark-mode">3. Tema e dark mode</h2>
+<h3 id="31-mecânica">3.1 Mecânica</h3>
+<ul>
+<li><code>tailwind.config.ts</code> usa <code>darkMode: &#39;class&#39;</code>.</li>
+<li>A classe <code>dark</code> é aplicada no <code>&lt;html&gt;</code>.</li>
+<li><strong>Nenhum componente usa variantes <code>dark:</code> do Tailwind.</strong> Toda a adaptação é feita por CSS Variables em <code>globals.css</code> (bloco <code>.dark { ... }</code>).</li>
+<li>A preferência é persistida em <code>localStorage</code> na chave <strong><code>ds-theme</code></strong> (<code>&#39;light&#39; | &#39;dark&#39;</code>).</li>
+</ul>
+<p>Fluxo anti-FOUC:</p>
+<ol>
+<li><strong>Script inline no <code>&lt;head&gt;</code></strong> (<code>src/app/layout.tsx</code>) lê <code>ds-theme</code> e aplica <code>dark</code> antes da hidratação, com fallback para <code>prefers-color-scheme</code>.</li>
+<li><strong><code>useTema()</code></strong> (<code>src/hooks/useTema.ts</code>) lê, aplica a classe e persiste.</li>
+<li><strong><code>&lt;ThemeToggle /&gt;</code></strong> consome <code>useTema()</code> e exibe <code>Sun</code>/<code>Moon</code>.</li>
+</ol>
+<h3 id="32-tema-por-tipo-de-estabelecimento">3.2 Tema por tipo de estabelecimento</h3>
+<p>O <code>EstabelecimentoProvider</code> aplica <code>data-tipo</code> no <code>&lt;html&gt;</code> com o tipo do estabelecimento ativo (<code>Supermercado</code>, <code>Acougue</code>, <code>Padaria</code>, <code>Hortifruti</code>, <code>Mercearia</code>, <code>Outro</code>).</p>
+<pre><code class="language-css">:root[data-tipo=&#39;Supermercado&#39;] { --ds-brand: #d97706; /* ... */ }
+.dark[data-tipo=&#39;Supermercado&#39;] { --ds-brand: #f59e0b; /* ... */ }
+</code></pre>
+<blockquote>
+<p>No estado atual, <strong>todos os tipos compartilham a mesma paleta âmbar</strong>. A estrutura já está pronta para diferenciação futura por tipo — basta alterar as variáveis de cada seletor. Os metadados visuais por tipo (label, cor, emoji) ficam em <code>ESTABELECIMENTO_TIPO_META</code> (<code>src/lib/utils.ts</code>).</p>
+</blockquote>
+<h3 id="33-boas-práticas">3.3 Boas práticas</h3>
+<ul>
+<li>Use tokens, nunca <code>dark:</code> no componente.</li>
+<li>Para transparências, use a cor do token com <code>/opacidade</code> (<code>bg-ds-bg-elevated/50</code>, <code>border-ds-danger/30</code>).</li>
+<li>Ao criar um novo token, defina-o <strong>nos dois blocos</strong> (<code>:root</code> e <code>.dark</code>).</li>
+</ul>
+<hr>
+<h2 id="4-como-consumir">4. Como consumir</h2>
+<h3 id="41-tailwind--namespace-ds">4.1 Tailwind — namespace <code>ds</code></h3>
+<pre><code class="language-ts">// tailwind.config.ts (trecho essencial)
+const config: Config = {
+  darkMode: &#39;class&#39;,
+  content: [
+    &#39;./src/app/**/*.{ts,tsx}&#39;,
+    &#39;./src/components/**/*.{ts,tsx}&#39;,
+    &#39;./src/hooks/**/*.{ts,tsx}&#39;,
+    &#39;./src/services/**/*.{ts,tsx}&#39;,
+    &#39;./src/lib/**/*.{ts,tsx}&#39;,
+  ],
+  theme: {
+    extend: {
+      colors: {
+        ds: {
+          &#39;bg-base&#39;: &#39;var(--ds-bg-base)&#39;,
+          &#39;bg-surface&#39;: &#39;var(--ds-bg-surface)&#39;,
+          &#39;bg-elevated&#39;: &#39;var(--ds-bg-elevated)&#39;,
+          &#39;bg-card&#39;: &#39;var(--ds-bg-card)&#39;,
+          &#39;bg-float&#39;: &#39;var(--ds-bg-float)&#39;,
+          &#39;bg-popup&#39;: &#39;var(--ds-bg-popup)&#39;,
+          &#39;bg-field&#39;: &#39;var(--ds-bg-field)&#39;,
+          &#39;border-subtle&#39;: &#39;var(--ds-border-subtle)&#39;,
+          &#39;border-default&#39;: &#39;var(--ds-border-default)&#39;,
+          &#39;border-strong&#39;: &#39;var(--ds-border-strong)&#39;,
+          &#39;text-primary&#39;: &#39;var(--ds-text-primary)&#39;,
+          &#39;text-secondary&#39;: &#39;var(--ds-text-secondary)&#39;,
+          &#39;text-tertiary&#39;: &#39;var(--ds-text-tertiary)&#39;,
+          &#39;text-disabled&#39;: &#39;var(--ds-text-disabled)&#39;,
+          brand: &#39;var(--ds-brand)&#39;,
+          &#39;brand-bg&#39;: &#39;var(--ds-brand-bg)&#39;,
+          &#39;brand-border&#39;: &#39;var(--ds-brand-border)&#39;,
+          accent: &#39;var(--ds-accent)&#39;,
+          &#39;accent-bg&#39;: &#39;var(--ds-accent-bg)&#39;,
+          &#39;accent-border&#39;: &#39;var(--ds-accent-border)&#39;,
+          info: &#39;var(--ds-info)&#39;,
+          &#39;info-bg&#39;: &#39;var(--ds-info-bg)&#39;,
+          danger: &#39;var(--ds-danger)&#39;,
+          &#39;danger-bg&#39;: &#39;var(--ds-danger-bg)&#39;,
+        },
+      },
+      fontFamily: { sans: [&#39;var(--font-inter)&#39;, &#39;system-ui&#39;, &#39;sans-serif&#39;] },
+      boxShadow: {
+        &#39;ds-card&#39;: &#39;var(--ds-shadow-card)&#39;,
+        &#39;ds-float&#39;: &#39;var(--ds-shadow-float)&#39;,
+        &#39;ds-modal&#39;: &#39;var(--ds-shadow-modal)&#39;,
+        &#39;ds-glow&#39;: &#39;var(--ds-shadow-glow)&#39;,
+      },
+      borderRadius: {
+        &#39;ds-sm&#39;: &#39;6px&#39;,
+        &#39;ds-md&#39;: &#39;10px&#39;,
+        &#39;ds-lg&#39;: &#39;14px&#39;,
+        &#39;ds-xl&#39;: &#39;20px&#39;,
+      },
+      keyframes: {
+        &#39;fade-in&#39;: { from: { opacity: &#39;0&#39; }, to: { opacity: &#39;1&#39; } },
+        &#39;fade-out&#39;: { from: { opacity: &#39;1&#39; }, to: { opacity: &#39;0&#39; } },
+        &#39;slide-up&#39;: {
+          from: { opacity: &#39;0&#39;, transform: &#39;translateY(8px)&#39; },
+          to: { opacity: &#39;1&#39;, transform: &#39;translateY(0)&#39; },
+        },
+        &#39;slide-in-left&#39;: {
+          from: { opacity: &#39;0&#39;, transform: &#39;translateX(-100%)&#39; },
+          to: { opacity: &#39;1&#39;, transform: &#39;translateX(0)&#39; },
+        },
+        &#39;slide-out-left&#39;: {
+          from: { opacity: &#39;1&#39;, transform: &#39;translateX(0)&#39; },
+          to: { opacity: &#39;0&#39;, transform: &#39;translateX(-100%)&#39; },
+        },
+      },
+      animation: {
+        &#39;fade-in&#39;: &#39;fade-in 150ms ease-out&#39;,
+        &#39;fade-out&#39;: &#39;fade-out 150ms ease-out&#39;,
+        &#39;slide-up&#39;: &#39;slide-up 200ms ease-out&#39;,
+        &#39;slide-in-left&#39;: &#39;slide-in-left 200ms ease-out&#39;,
+        &#39;slide-out-left&#39;: &#39;slide-out-left 150ms ease-in&#39;,
+      },
+    },
+  },
+  plugins: [],
+};
+</code></pre>
+<blockquote>
+<p>⚠️ <strong>Nota sobre opacidade em tokens:</strong> os tokens são mapeados como <code>var(--ds-…)</code> contendo cores completas (hex/rgba). Com Tailwind v3, modificadores de opacidade em cores assim (ex.: <code>bg-ds-bg-elevated/50</code>, <code>border-ds-danger/30</code>) <strong>podem não aplicar a transparência</strong> como esperado. O código atual usa essas classes em alguns pontos, mas o padrão recomendado é:</p>
+<ul>
+<li>usar os tokens <code>*-bg</code>/<code>*-border</code> já pensados para superfícies coloridas;</li>
+<li>quando precisar de transparência, <strong>criar um token dedicado</strong> com o alfa embutido (ex.: <code>--ds-border-danger-soft</code>) em vez de usar <code>/opacidade</code>;</li>
+<li>ou adotar <code>color-mix()</code>/<code>rgb(var(--x) / &lt;alpha-value&gt;)</code> com variáveis que guardem <strong>canais</strong> (<code>R G B</code>) e um mapeamento <code>&lt;alpha-value&gt;</code>.</li>
+</ul>
+</blockquote>
+<h3 id="42-helper-cn">4.2 Helper <code>cn</code></h3>
+<p><code>src/lib/utils.ts</code>:</p>
+<pre><code class="language-ts">export const cn = (
+  ...classes: Array&lt;string | false | null | undefined&gt;
+): string =&gt; classes.filter(Boolean).join(&#39; &#39;);
+</code></pre>
+<ul>
+<li>Concatena classes e descarta valores falsos.</li>
+<li>⚠️ <strong>Não resolve conflitos</strong> (não é <code>clsx</code> + <code>tailwind-merge</code>). Evite passar uma classe que conflite com a do componente (ex.: <code>px-2</code> em um <code>Button</code> que já define <code>px-4</code>). Para variantes, prefira props (<code>variante</code>, <code>tamanho</code>).</li>
+</ul>
+<h3 id="43-ícones">4.3 Ícones</h3>
+<ul>
+<li>Biblioteca única: <code>lucide-react</code>.</li>
+<li>Tamanhos: <code>h-4 w-4</code> (padrão inline), <code>h-5 w-5</code> (ações de header/modal), <code>h-6 w-6</code> (ícone de confirmação).</li>
+<li>Ícones decorativos recebem <code>aria-hidden=&quot;true&quot;</code>; botões-ícone recebem <code>aria-label</code>.</li>
+</ul>
+<h3 id="44-formatação">4.4 Formatação</h3>
+<p>Funções utilitárias centralizadas em <code>src/lib/utils.ts</code>:</p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Função</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>formatBRL(value)</code></td>
+<td>Moeda pt-BR/BRL</td>
+</tr>
+<tr>
+<td><code>formatNumero(value)</code></td>
+<td>Número pt-BR</td>
+</tr>
+<tr>
+<td><code>labelStatus(ativo)</code></td>
+<td>&quot;Ativo&quot;/&quot;Inativo&quot;</td>
+</tr>
+<tr>
+<td><code>calcularNivelEstoque</code>, <code>corNivelEstoque</code>, <code>labelNivelEstoque</code></td>
+<td>Nível de estoque e variante de <code>Badge</code></td>
+</tr>
+<tr>
+<td><code>iniciais(nome)</code></td>
+<td>Avatar textual</td>
+</tr>
+<tr>
+<td><code>formatCNPJ</code>, <code>validarCNPJ</code></td>
+<td>CNPJ</td>
+</tr>
+<tr>
+<td><code>urlMidia</code>, <code>origemMidia</code>, <code>downloadBlob</code></td>
+<td>URLs de mídia e downloads</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="5-componentes">5. Componentes</h2>
+<p>Todos os primitivos ficam em <strong><code>src/components/ui/</code></strong>, exportam <strong>named exports</strong>, declaram <code>&#39;use client&#39;</code> e usam <code>cn()</code>. Não há <code>index.ts</code> de barril — importe pelo caminho do arquivo:</p>
+<pre><code class="language-tsx">import { Button } from &#39;@/components/ui/Button&#39;;
+</code></pre>
+<h3 id="resumo">Resumo</h3>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Arquivo</th>
+<th>Tipo</th>
+<th>Props principais</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Badge</code></td>
+<td><code>Badge.tsx</code></td>
+<td>Simples</td>
+<td><code>variante</code>, <code>icone</code>, <code>children</code>, <code>className</code></td>
+</tr>
+<tr>
+<td><code>Button</code></td>
+<td><code>Button.tsx</code></td>
+<td><code>forwardRef</code></td>
+<td><code>variante</code>, <code>tamanho</code>, <code>loading</code>, <code>iconeEsquerda</code>, <code>iconeDireita</code>, <code>fullWidth</code></td>
+</tr>
+<tr>
+<td><code>Checkbox</code></td>
+<td><code>Checkbox.tsx</code></td>
+<td><code>forwardRef</code></td>
+<td><code>label</code>, <code>indeterminate</code> + attrs nativos</td>
+</tr>
+<tr>
+<td><code>Chips&lt;T&gt;</code></td>
+<td><code>Chips.tsx</code></td>
+<td>Genérico</td>
+<td><code>options</code>, <code>value</code>, <code>onChange</code>, <code>rotulo</code>, <code>ariaLabel</code></td>
+</tr>
+<tr>
+<td><code>ConfirmDialogLayout</code></td>
+<td><code>ConfirmDialog.tsx</code></td>
+<td>Layout</td>
+<td><code>icone</code>, <code>titulo</code>, <code>descricao</code>, <code>detalhes</code></td>
+</tr>
+<tr>
+<td><code>DropdownMenu*</code></td>
+<td><code>DropdownMenu.tsx</code></td>
+<td>Composto</td>
+<td>Trigger/Content/Item/Separator</td>
+</tr>
+<tr>
+<td><code>EmptyState</code></td>
+<td><code>EmptyState.tsx</code></td>
+<td>Simples</td>
+<td><code>icone</code>, <code>titulo</code>, <code>descricao</code>, <code>acao</code></td>
+</tr>
+<tr>
+<td><code>Input</code></td>
+<td><code>Input.tsx</code></td>
+<td><code>forwardRef</code></td>
+<td><code>label</code>, <code>erro</code>, <code>hint</code>, <code>iconeEsquerda</code>, <code>fullWidth</code></td>
+</tr>
+<tr>
+<td><code>Modal</code></td>
+<td><code>Modal.tsx</code></td>
+<td>Overlay</td>
+<td><code>aberto</code>, <code>onFechar</code>, <code>titulo</code>, <code>descricao</code>, <code>rodape</code>, <code>tamanho</code></td>
+</tr>
+<tr>
+<td><code>Pagination</code></td>
+<td><code>Pagination.tsx</code></td>
+<td>Simples</td>
+<td><code>pagina</code>, <code>totalPaginas</code>, <code>onChange</code></td>
+</tr>
+<tr>
+<td><code>Select</code></td>
+<td><code>Select.tsx</code></td>
+<td><code>forwardRef</code></td>
+<td><code>label</code>, <code>erro</code>, <code>hint</code>, <code>options</code>, <code>placeholder</code></td>
+</tr>
+<tr>
+<td><code>SidebarNav</code></td>
+<td><code>SidebarNav.tsx</code></td>
+<td>Navegação</td>
+<td><code>collapsed</code>, <code>onNavigate</code></td>
+</tr>
+<tr>
+<td><code>Skeleton</code></td>
+<td><code>Skeleton.tsx</code></td>
+<td>Simples</td>
+<td><code>className</code></td>
+</tr>
+<tr>
+<td><code>Textarea</code></td>
+<td><code>Textarea.tsx</code></td>
+<td><code>forwardRef</code></td>
+<td><code>label</code>, <code>erro</code>, <code>hint</code>, <code>fullWidth</code></td>
+</tr>
+<tr>
+<td><code>ThemeToggle</code></td>
+<td><code>ThemeToggle.tsx</code></td>
+<td>Simples</td>
+<td><code>className</code></td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>Também fazem parte do padrão visual (fora de <code>ui/</code>):</strong> <code>ToastProvider</code> + <code>useToast</code> (<code>src/hooks/useToast.tsx</code>) e os shells <code>AppShell</code>, <code>TopBar</code>, <code>PageShell</code> (<code>src/components/</code>).</p>
+</blockquote>
+<hr>
+<h3 id="51-badge">5.1 Badge</h3>
+<pre><code class="language-tsx">import { Badge } from &#39;@/components/ui/Badge&#39;;
+
+&lt;Badge variante=&quot;success&quot;&gt;Ativo&lt;/Badge&gt;
+&lt;Badge variante=&quot;danger&quot; icone={&lt;Trash2 className=&quot;h-3 w-3&quot; aria-hidden /&gt;}&gt;Esgotado&lt;/Badge&gt;
+</code></pre>
+<p><strong>Props</strong></p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Tipo</th>
+<th>Default</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>variante</code></td>
+<td><code>&#39;success&#39; | &#39;warning&#39; | &#39;danger&#39; | &#39;neutral&#39; | &#39;info&#39; | &#39;accent&#39;</code></td>
+<td><code>&#39;neutral&#39;</code></td>
+<td>Cor semântica</td>
+</tr>
+<tr>
+<td><code>icone</code></td>
+<td><code>ReactNode</code></td>
+<td>—</td>
+<td>Ícone à esquerda do texto</td>
+</tr>
+<tr>
+<td><code>children</code></td>
+<td><code>ReactNode</code></td>
+<td>— (obrigatório)</td>
+<td>Texto</td>
+</tr>
+<tr>
+<td><code>className</code></td>
+<td><code>string</code></td>
+<td>—</td>
+<td>Classes extras</td>
+</tr>
+</tbody></table></div>
+<p><strong>Base:</strong> <code>inline-flex items-center gap-1 rounded-ds-md border px-2 py-0.5 text-xs font-semibold</code></p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Variante</th>
+<th>Classes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>success</code></td>
+<td><code>bg-ds-brand-bg text-ds-brand border-ds-brand-border</code></td>
+</tr>
+<tr>
+<td><code>warning</code></td>
+<td><code>bg-ds-accent-bg text-ds-accent border-ds-accent-border</code></td>
+</tr>
+<tr>
+<td><code>danger</code></td>
+<td><code>bg-ds-danger-bg text-ds-danger border border-ds-danger/30</code></td>
+</tr>
+<tr>
+<td><code>neutral</code></td>
+<td><code>bg-ds-bg-elevated text-ds-text-secondary border border-ds-border-default</code></td>
+</tr>
+<tr>
+<td><code>info</code></td>
+<td><code>bg-ds-info-bg text-ds-info border border-ds-info/30</code></td>
+</tr>
+<tr>
+<td><code>accent</code></td>
+<td><code>bg-ds-accent-bg text-ds-accent border-ds-accent-border</code></td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p>⚠️ No código atual, <code>success</code> usa a cor <code>brand</code> (âmbar) e <code>warning</code> ≡ <code>accent</code>. Veja a correção recomendada em <a href="#8-padrão-oficial--divergências-conhecidas">§8</a>.</p>
+</blockquote>
+<p><strong>Acessibilidade:</strong> é um <code>span</code> decorativo; não adicione <code>role</code> nem <code>aria</code> próprios. Não use sozinho para transmitir informação essencial — o texto deve carregar o significado.</p>
+<hr>
+<h3 id="52-button">5.2 Button</h3>
+<pre><code class="language-tsx">import { Button } from &#39;@/components/ui/Button&#39;;
+import { Plus, Trash2 } from &#39;lucide-react&#39;;
+
+&lt;Button variante=&quot;primary&quot; iconeEsquerda={&lt;Plus className=&quot;h-4 w-4&quot; /&gt;}&gt;
+  Novo produto
+&lt;/Button&gt;
+
+&lt;Button variante=&quot;danger&quot; loading={excluindo} iconeEsquerda={&lt;Trash2 className=&quot;h-4 w-4&quot; /&gt;}&gt;
+  Excluir
+&lt;/Button&gt;
+</code></pre>
+<p><strong>Props</strong></p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Tipo</th>
+<th>Default</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>variante</code></td>
+<td><code>&#39;primary&#39; | &#39;secondary&#39; | &#39;ghost&#39; | &#39;danger&#39; | &#39;outline&#39;</code></td>
+<td><code>&#39;primary&#39;</code></td>
+<td>Estilo</td>
+</tr>
+<tr>
+<td><code>tamanho</code></td>
+<td><code>&#39;sm&#39; | &#39;md&#39; | &#39;lg&#39;</code></td>
+<td><code>&#39;md&#39;</code></td>
+<td>Altura/padding</td>
+</tr>
+<tr>
+<td><code>loading</code></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td>Spinner + <code>aria-busy</code> + <code>disabled</code></td>
+</tr>
+<tr>
+<td><code>iconeEsquerda</code> / <code>iconeDireita</code></td>
+<td><code>ReactNode</code></td>
+<td>—</td>
+<td>Ícones (somem no loading)</td>
+</tr>
+<tr>
+<td><code>fullWidth</code></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td><code>w-full</code></td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td><code>&#39;button&#39; | &#39;submit&#39; | &#39;reset&#39;</code></td>
+<td><code>&#39;button&#39;</code></td>
+<td>Evita submit acidental</td>
+</tr>
+</tbody></table></div>
+<p>Aceita todos os <code>ButtonHTMLAttributes</code> e encaminha <code>ref</code> (<code>forwardRef&lt;HTMLButtonElement&gt;</code>).</p>
+<p><strong>Base:</strong> <code>inline-flex items-center justify-center gap-2 rounded-ds-md font-semibold transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-brand focus-visible:ring-offset-2 focus-visible:ring-offset-ds-bg-base</code></p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Variante</th>
+<th>Classes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>primary</code></td>
+<td><code>bg-ds-brand text-white hover:brightness-110 active:brightness-95 shadow-ds-glow</code></td>
+</tr>
+<tr>
+<td><code>secondary</code></td>
+<td><code>bg-ds-bg-elevated text-ds-text-primary border border-ds-border-default hover:bg-ds-bg-card</code></td>
+</tr>
+<tr>
+<td><code>ghost</code></td>
+<td><code>text-ds-text-secondary hover:bg-ds-bg-elevated hover:text-ds-text-primary</code></td>
+</tr>
+<tr>
+<td><code>danger</code></td>
+<td><code>bg-ds-danger text-white hover:brightness-110 active:brightness-95</code></td>
+</tr>
+<tr>
+<td><code>outline</code></td>
+<td><code>border border-ds-border-default text-ds-text-primary hover:bg-ds-bg-elevated</code></td>
+</tr>
+</tbody></table></div>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Tamanho</th>
+<th>Classes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>sm</code></td>
+<td><code>h-8 px-3 text-xs</code></td>
+</tr>
+<tr>
+<td><code>md</code></td>
+<td><code>h-10 px-4 text-sm</code></td>
+</tr>
+<tr>
+<td><code>lg</code></td>
+<td><code>h-12 px-6 text-base</code></td>
+</tr>
+</tbody></table></div>
+<p><strong>Uso:</strong> <code>primary</code> para a ação principal (uma por contexto); <code>outline</code>/<code>secondary</code> para cancelar/secundário; <code>ghost</code> para ações terciárias em barras; <code>danger</code> somente para destruição.</p>
+<hr>
+<h3 id="53-checkbox">5.3 Checkbox</h3>
+<pre><code class="language-tsx">import { Checkbox } from &#39;@/components/ui/Checkbox&#39;;
+
+&lt;Checkbox
+  label=&quot;Selecionar todos&quot;
+  checked={todos}
+  indeterminate={alguns}
+  onChange={(e) =&gt; onToggle(e.target.checked)}
+/&gt;
+</code></pre>
+<p><strong>Props:</strong> todos os <code>InputHTMLAttributes</code> (exceto <code>type</code>) + <code>label?: string</code> + <code>indeterminate?: boolean</code>. <code>forwardRef&lt;HTMLInputElement&gt;</code>.</p>
+<p><strong>Base:</strong> <code>peer h-4 w-4 cursor-pointer appearance-none rounded border border-ds-border-strong bg-ds-bg-card transition-colors checked:bg-ds-brand checked:border-ds-brand focus-visible:ring-2 focus-visible:ring-ds-brand focus-visible:ring-offset-2 focus-visible:ring-offset-ds-bg-base disabled:cursor-not-allowed disabled:opacity-50</code></p>
+<ul>
+<li>Check visual: ícone <code>Check</code> (<code>h-3 w-3 text-white</code>) revelado por <code>peer-checked:opacity-100</code>.</li>
+<li>Indeterminado: ícone <code>Minus</code> manual.</li>
+<li>Label associado por <code>htmlFor</code> (<code>id ?? name ?? useId()</code>).</li>
+</ul>
+<p><strong>Acessibilidade:</strong> use <code>aria-label</code> quando não houver <code>label</code> visível (ex.: checkbox do header da tabela).</p>
+<hr>
+<h3 id="54-chips">5.4 Chips</h3>
+<p>Filtros em linha com seleção única e toggle (clicar no ativo limpa o filtro).</p>
+<pre><code class="language-tsx">import { Chips } from &#39;@/components/ui/Chips&#39;;
+
+type Status = &#39;ativo&#39; | &#39;inativo&#39;;
+
+&lt;Chips&lt;Status&gt;
+  rotulo=&quot;Status&quot;
+  ariaLabel=&quot;Filtrar por status&quot;
+  value={status}
+  onChange={setStatus}
+  options={[
+    { value: &#39;ativo&#39;, label: &#39;Ativo&#39; },
+    { value: &#39;inativo&#39;, label: &#39;Inativo&#39; },
+  ]}
+/&gt;
+</code></pre>
+<p><strong>Props</strong></p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Tipo</th>
+<th>Default</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>options</code></td>
+<td><code>{ value: T; label: string }[]</code></td>
+<td>—</td>
+<td>Opções</td>
+</tr>
+<tr>
+<td><code>value</code></td>
+<td><code>T | undefined</code></td>
+<td>—</td>
+<td>Selecionado</td>
+</tr>
+<tr>
+<td><code>onChange</code></td>
+<td><code>(next: T | undefined) =&gt; void</code></td>
+<td>—</td>
+<td>Toggle</td>
+</tr>
+<tr>
+<td><code>rotulo</code></td>
+<td><code>string</code></td>
+<td>—</td>
+<td>Rótulo acima</td>
+</tr>
+<tr>
+<td><code>ariaLabel</code></td>
+<td><code>string</code></td>
+<td>—</td>
+<td><code>aria-label</code> do grupo</td>
+</tr>
+<tr>
+<td><code>className</code></td>
+<td><code>string</code></td>
+<td>—</td>
+<td>Classes extras</td>
+</tr>
+</tbody></table></div>
+<p><strong>Estilo:</strong> ativo <code>border-ds-brand bg-ds-brand-bg text-ds-brand</code>; inativo <code>border-ds-border-default bg-ds-bg-card text-ds-text-secondary hover:bg-ds-bg-elevated hover:text-ds-text-primary</code>; base <code>rounded-full border px-3 py-1 text-xs font-semibold transition-colors</code>.</p>
+<p><strong>Acessibilidade:</strong> wrapper <code>role=&quot;group&quot;</code>, cada botão com <code>aria-pressed</code>.</p>
+<hr>
+<h3 id="55-confirmdialoglayout">5.5 ConfirmDialogLayout</h3>
+<p>“Miolo” visual para diálogos de confirmação. <strong>Não</strong> é um modal completo: deve ser colocado dentro de um <code>&lt;Modal&gt;</code> com <code>rodape</code> contendo os botões.</p>
+<pre><code class="language-tsx">import { Modal } from &#39;@/components/ui/Modal&#39;;
+import { Button } from &#39;@/components/ui/Button&#39;;
+import { ConfirmDialogLayout } from &#39;@/components/ui/ConfirmDialog&#39;;
+import { Trash2 } from &#39;lucide-react&#39;;
+
+&lt;Modal
+  aberto={aberto}
+  onFechar={fechar}
+  tamanho=&quot;sm&quot;
+  rodape={
+    &lt;&gt;
+      &lt;Button variante=&quot;outline&quot; onClick={fechar}&gt;Cancelar&lt;/Button&gt;
+      &lt;Button variante=&quot;danger&quot; loading={excluindo} onClick={confirmar}&gt;Excluir&lt;/Button&gt;
+    &lt;/&gt;
+  }
+&gt;
+  &lt;ConfirmDialogLayout
+    icone={&lt;Trash2 className=&quot;h-6 w-6&quot; aria-hidden /&gt;}
+    titulo=&quot;Excluir produto?&quot;
+    descricao=&quot;Esta ação não pode ser desfeita.&quot;
+    detalhes={&lt;p className=&quot;mt-2 text-sm font-semibold text-ds-text-primary&quot;&gt;Arroz 5kg&lt;/p&gt;}
+  /&gt;
+&lt;/Modal&gt;
+</code></pre>
+<p><strong>Props</strong></p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Tipo</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>icone</code></td>
+<td><code>ReactNode</code></td>
+<td>Ícone em círculo <code>bg-ds-danger-bg text-ds-danger</code></td>
+</tr>
+<tr>
+<td><code>titulo</code></td>
+<td><code>string</code></td>
+<td>Título em <code>text-base font-bold</code></td>
+</tr>
+<tr>
+<td><code>descricao</code></td>
+<td><code>string?</code></td>
+<td>Texto de apoio</td>
+</tr>
+<tr>
+<td><code>detalhes</code></td>
+<td><code>ReactNode?</code></td>
+<td>Conteúdo extra (ex.: nome do item)</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p>O círculo do ícone é <strong>sempre</strong> <code>danger</code> no código atual. Se precisar de confirmação não destrutiva, envolva o modal com ícone em <code>brand</code>/<code>info</code> e reavalie esse componente (veja §8).</p>
+</blockquote>
+<hr>
+<h3 id="56-dropdownmenu-composto">5.6 DropdownMenu (composto)</h3>
+<pre><code class="language-tsx">import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+} from &#39;@/components/ui/DropdownMenu&#39;;
+import { MoreHorizontal, Pencil, Trash2 } from &#39;lucide-react&#39;;
+
+&lt;DropdownMenu&gt;
+  &lt;DropdownMenuTrigger asChild&gt;
+    &lt;button
+      type=&quot;button&quot;
+      aria-label=&quot;Ações&quot;
+      className=&quot;inline-flex h-8 w-8 items-center justify-center rounded-ds-md text-ds-text-tertiary transition-colors hover:bg-ds-bg-elevated hover:text-ds-text-primary&quot;
+    &gt;
+      &lt;MoreHorizontal className=&quot;h-4 w-4&quot; aria-hidden=&quot;true&quot; /&gt;
+    &lt;/button&gt;
+  &lt;/DropdownMenuTrigger&gt;
+  &lt;DropdownMenuContent align=&quot;end&quot;&gt;
+    &lt;DropdownMenuItem onSelect={editar}&gt;
+      &lt;Pencil className=&quot;h-4 w-4&quot; aria-hidden=&quot;true&quot; /&gt; Editar
+    &lt;/DropdownMenuItem&gt;
+    &lt;DropdownMenuSeparator /&gt;
+    &lt;DropdownMenuItem onSelect={excluir}&gt;
+      &lt;Trash2 className=&quot;h-4 w-4&quot; aria-hidden=&quot;true&quot; /&gt; Excluir
+    &lt;/DropdownMenuItem&gt;
+  &lt;/DropdownMenuContent&gt;
+&lt;/DropdownMenu&gt;
+</code></pre>
+<p><strong>Subcomponentes</strong></p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Props</th>
+<th>Comportamento</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>DropdownMenu</code></td>
+<td><code>children</code></td>
+<td>Provider + container <code>relative inline-block</code></td>
+</tr>
+<tr>
+<td><code>DropdownMenuTrigger</code></td>
+<td><code>asChild?</code>, <code>children</code></td>
+<td>Alterna o menu; <code>asChild</code> envolve em <code>&lt;span&gt;</code></td>
+</tr>
+<tr>
+<td><code>DropdownMenuContent</code></td>
+<td><code>align?: &#39;start&#39; | &#39;end&#39;</code> (default <code>start</code>), <code>className</code></td>
+<td>Painel <code>absolute z-30</code> com <code>shadow-ds-float animate-fade-in</code></td>
+</tr>
+<tr>
+<td><code>DropdownMenuItem</code></td>
+<td><code>onSelect?</code>, <code>className</code></td>
+<td><code>role=&quot;menuitem&quot;</code>; fecha após selecionar</td>
+</tr>
+<tr>
+<td><code>DropdownMenuSeparator</code></td>
+<td>—</td>
+<td><code>role=&quot;separator&quot;</code></td>
+</tr>
+</tbody></table></div>
+<p><strong>Comportamento:</strong> fecha em <code>Escape</code> e em <code>mousedown</code> fora do container.</p>
+<p><strong>Acessibilidade (recomendado):</strong> o consumidor deve fornecer <code>aria-haspopup=&quot;menu&quot;</code> e <code>aria-expanded</code> no botão do trigger (o primitivo não injeta). Navegação por setas e foco inicial no primeiro item ainda <strong>não</strong> estão implementados.</p>
+<hr>
+<h3 id="57-emptystate">5.7 EmptyState</h3>
+<pre><code class="language-tsx">import { EmptyState } from &#39;@/components/ui/EmptyState&#39;;
+import { Package } from &#39;lucide-react&#39;;
+
+&lt;EmptyState
+  icone={&lt;Package className=&quot;h-6 w-6&quot; /&gt;}
+  titulo=&quot;Nenhum produto encontrado&quot;
+  descricao=&quot;Ajuste os filtros ou cadastre seu primeiro produto.&quot;
+  acao={&lt;Button&gt;Novo produto&lt;/Button&gt;}
+/&gt;
+</code></pre>
+<p><strong>Props:</strong> <code>icone?</code>, <code>titulo</code> (obrigatório), <code>descricao?</code>, <code>acao?</code>, <code>className?</code>.</p>
+<p><strong>Estilo:</strong> <code>rounded-ds-lg border border-ds-border-subtle bg-ds-bg-card px-6 py-12 text-center</code>, ícone em círculo <code>rounded-full bg-ds-bg-elevated p-4 text-ds-text-tertiary</code>.</p>
+<hr>
+<h3 id="58-input">5.8 Input</h3>
+<pre><code class="language-tsx">import { Input } from &#39;@/components/ui/Input&#39;;
+import { Search } from &#39;lucide-react&#39;;
+
+&lt;Input
+  label=&quot;Buscar&quot;
+  placeholder=&quot;Nome ou SKU…&quot;
+  iconeEsquerda={&lt;Search className=&quot;h-4 w-4&quot; /&gt;}
+  erro={form.formState.errors.busca?.message}
+  hint=&quot;Mínimo de 3 caracteres&quot;
+/&gt;
+</code></pre>
+<p><strong>Props:</strong> todos os <code>InputHTMLAttributes</code> + <code>label?</code>, <code>erro?</code>, <code>hint?</code>, <code>iconeEsquerda?</code>, <code>fullWidth?</code>. <code>forwardRef&lt;HTMLInputElement&gt;</code>.</p>
+<p><strong>Base:</strong> <code>h-10 w-full rounded-ds-md border bg-ds-bg-field px-3 text-sm text-ds-text-primary placeholder:text-ds-text-tertiary transition-colors focus:border-ds-brand focus:outline-none focus:ring-2 focus:ring-ds-brand/30</code></p>
+<ul>
+<li>Estado de erro: <code>border-ds-danger focus:border-ds-danger focus:ring-ds-danger/30</code>.</li>
+<li>Ícone à esquerda: campo recebe <code>pl-9</code>; ícone em <code>absolute left-3 top-1/2 -translate-y-1/2 text-ds-text-tertiary pointer-events-none</code>.</li>
+<li>Erro: <code>text-xs font-medium text-ds-danger</code> com <code>role=&quot;alert&quot;</code>.</li>
+</ul>
+<p><strong>Acessibilidade:</strong> <code>aria-invalid</code> automático; <code>aria-describedby</code> liga o erro (<code>&lt;id&gt;-erro</code>) ou o hint (<code>&lt;id&gt;-hint</code>).</p>
+<hr>
+<h3 id="59-modal">5.9 Modal</h3>
+<pre><code class="language-tsx">import { Modal } from &#39;@/components/ui/Modal&#39;;
+import { Button } from &#39;@/components/ui/Button&#39;;
+
+&lt;Modal
+  aberto={aberto}
+  onFechar={fechar}
+  titulo=&quot;Ajustar estoque&quot;
+  descricao=&quot;Informe a quantidade a somar ou subtrair.&quot;
+  tamanho=&quot;md&quot;
+  rodape={
+    &lt;&gt;
+      &lt;Button variante=&quot;outline&quot; onClick={fechar}&gt;Cancelar&lt;/Button&gt;
+      &lt;Button loading={salvando} onClick={salvar}&gt;Salvar&lt;/Button&gt;
+    &lt;/&gt;
+  }
+&gt;
+  {/* conteúdo */}
+&lt;/Modal&gt;
+</code></pre>
+<p><strong>Props</strong></p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Tipo</th>
+<th>Default</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>aberto</code></td>
+<td><code>boolean</code></td>
+<td>—</td>
+<td>Controla exibição</td>
+</tr>
+<tr>
+<td><code>onFechar</code></td>
+<td><code>() =&gt; void</code></td>
+<td>—</td>
+<td>Fechar (X, Escape, clique fora)</td>
+</tr>
+<tr>
+<td><code>titulo</code> / <code>descricao</code></td>
+<td><code>string?</code></td>
+<td>—</td>
+<td>Cabeçalho</td>
+</tr>
+<tr>
+<td><code>children</code></td>
+<td><code>ReactNode</code></td>
+<td>—</td>
+<td>Corpo</td>
+</tr>
+<tr>
+<td><code>rodape</code></td>
+<td><code>ReactNode?</code></td>
+<td>—</td>
+<td>Barra de ações</td>
+</tr>
+<tr>
+<td><code>tamanho</code></td>
+<td><code>&#39;sm&#39; | &#39;md&#39; | &#39;lg&#39; | &#39;xl&#39;</code></td>
+<td><code>&#39;md&#39;</code></td>
+<td><code>max-w-sm</code> / <code>lg</code> / <code>2xl</code> / <code>4xl</code></td>
+</tr>
+<tr>
+<td><code>fecharComEsc</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>Fecha no Escape</td>
+</tr>
+<tr>
+<td><code>fecharAoClicarFora</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>Fecha no clique no overlay</td>
+</tr>
+</tbody></table></div>
+<p><strong>Comportamento completo (referência de overlay):</strong></p>
+<ul>
+<li>Overlay <code>bg-black/50 backdrop-blur-sm animate-fade-in</code>; painel <code>bg-ds-bg-card shadow-ds-modal animate-slide-up</code>.</li>
+<li>Mobile: bottom-sheet (<code>items-end</code>, <code>rounded-t-ds-xl</code>); desktop: centralizado (<code>sm:items-center</code>, <code>sm:rounded-ds-xl</code>).</li>
+<li><code>role=&quot;dialog&quot;</code>, <code>aria-modal=&quot;true&quot;</code>, <code>aria-labelledby</code>/<code>aria-describedby</code>.</li>
+<li><strong>Scroll lock:</strong> <code>document.body.style.overflow = &#39;hidden&#39;</code> enquanto aberto.</li>
+<li><strong>Foco:</strong> foca o primeiro elemento focável; <strong>focus trap</strong> em <code>Tab</code>/<code>Shift+Tab</code>; restaura o foco ao elemento anterior ao fechar.</li>
+<li><strong>Escape:</strong> fecha com <code>stopPropagation</code> (permite modais aninhados).</li>
+<li>Botão X: <code>aria-label=&quot;Fechar&quot;</code>, ícone <code>aria-hidden</code>.</li>
+</ul>
+<blockquote>
+<p>⚠️ Os ids <code>modal-titulo</code>/<code>modal-descricao</code> são fixos. Com dois modais abertos simultaneamente há colisão — veja §8.</p>
+</blockquote>
+<hr>
+<h3 id="510-pagination">5.10 Pagination</h3>
+<pre><code class="language-tsx">import { Pagination } from &#39;@/components/ui/Pagination&#39;;
+
+&lt;Pagination pagina={pagina} totalPaginas={total} onChange={setPagina} /&gt;
+</code></pre>
+<p><strong>Props:</strong> <code>pagina: number</code>, <code>totalPaginas: number</code>, <code>onChange: (p) =&gt; void</code>, <code>className?</code>.
+<strong>Renderiza <code>null</code> quando <code>totalPaginas &lt;= 1</code>.</strong>
+<strong>Estilo:</strong> <code>&lt;nav aria-label=&quot;Paginação&quot;&gt;</code> com botões <code>outline</code>/<code>sm</code> (“Anterior”/“Próxima”) e texto “Página <strong>N</strong> de M”.</p>
+<hr>
+<h3 id="511-select">5.11 Select</h3>
+<pre><code class="language-tsx">import { Select } from &#39;@/components/ui/Select&#39;;
+
+&lt;Select
+  label=&quot;Categoria&quot;
+  placeholder=&quot;Selecione…&quot;
+  options={categorias.map((c) =&gt; ({ value: c.id, label: c.nome }))}
+  erro={form.formState.errors.categoriaId?.message}
+/&gt;
+</code></pre>
+<p><strong>Props:</strong> todos os <code>SelectHTMLAttributes</code> (exceto <code>children</code>) + <code>label?</code>, <code>erro?</code>, <code>hint?</code>, <code>options: { value; label }[]</code> (obrigatório), <code>placeholder?</code>, <code>fullWidth?</code>. <code>forwardRef&lt;HTMLSelectElement&gt;</code>.</p>
+<p><strong>Base:</strong> <code>h-10 w-full appearance-none rounded-ds-md border bg-ds-bg-field pl-3 pr-9 text-sm text-ds-text-primary transition-colors focus:border-ds-brand focus:outline-none focus:ring-2 focus:ring-ds-brand/30</code> + <code>ChevronDown</code> (<code>absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-ds-text-tertiary</code>).</p>
+<blockquote>
+<p>⚠️ Diferente do <code>Input</code>, o <code>Select</code> ainda <strong>não</strong> liga <code>aria-describedby</code> ao erro/hint. Veja §8.</p>
+</blockquote>
+<hr>
+<h3 id="512-sidebarnav">5.12 SidebarNav</h3>
+<pre><code class="language-tsx">import { SidebarNav } from &#39;@/components/ui/SidebarNav&#39;;
+
+&lt;SidebarNav collapsed={collapsed} onNavigate={fecharDrawer} /&gt;
+</code></pre>
+<p><strong>Props:</strong> <code>collapsed?</code> (default <code>false</code>), <code>onNavigate?</code>.</p>
+<p>Define o menu fixo (<code>SIDEBAR_ITEMS</code>):</p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Rota</th>
+<th>Label</th>
+<th>Ícone</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/produtos</code></td>
+<td>Catálogo</td>
+<td><code>Package</code></td>
+</tr>
+<tr>
+<td><code>/estoque</code></td>
+<td>Estoque</td>
+<td><code>Boxes</code></td>
+</tr>
+<tr>
+<td><code>/estabelecimentos</code></td>
+<td>Estabelecimentos</td>
+<td><code>Store</code></td>
+</tr>
+</tbody></table></div>
+<p><strong>Estilo:</strong> item ativo <code>bg-ds-brand-bg text-ds-brand</code> + <code>aria-current=&quot;page&quot;</code>; inativo <code>text-ds-text-secondary hover:bg-ds-bg-elevated hover:text-ds-text-primary</code>; recolhido centraliza o ícone e esconde o texto com <code>sr-only</code> (mantém <code>title</code>).</p>
+<blockquote>
+<p>A prop está em inglês (<code>collapsed</code>) por herança; o padrão do projeto é português. Veja §8.</p>
+</blockquote>
+<hr>
+<h3 id="513-skeleton">5.13 Skeleton</h3>
+<pre><code class="language-tsx">import { Skeleton } from &#39;@/components/ui/Skeleton&#39;;
+
+&lt;div className=&quot;flex items-center gap-3&quot;&gt;
+  &lt;Skeleton className=&quot;h-10 w-10 rounded-ds-md&quot; /&gt;
+  &lt;div className=&quot;flex-1 space-y-2&quot;&gt;
+    &lt;Skeleton className=&quot;h-3 w-1/2&quot; /&gt;
+    &lt;Skeleton className=&quot;h-3 w-1/3&quot; /&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+<p><strong>Props:</strong> <code>className?</code>.
+<strong>Base:</strong> <code>animate-pulse rounded-ds-md bg-ds-bg-elevated</code> + <code>aria-hidden=&quot;true&quot;</code>.
+<strong>Regra:</strong> o skeleton deve <strong>espelhar o layout real</strong> (mesmas alturas/larguras/colunas) para evitar salto visual.</p>
+<hr>
+<h3 id="514-textarea">5.14 Textarea</h3>
+<pre><code class="language-tsx">import { Textarea } from &#39;@/components/ui/Textarea&#39;;
+
+&lt;Textarea label=&quot;Observações&quot; hint=&quot;Opcional&quot; rows={4} /&gt;
+</code></pre>
+<p><strong>Props:</strong> todos os <code>TextareaHTMLAttributes</code> + <code>label?</code>, <code>erro?</code>, <code>hint?</code>, <code>fullWidth?</code>. <code>forwardRef&lt;HTMLTextAreaElement&gt;</code>.</p>
+<p><strong>Base:</strong> igual ao <code>Input</code>, com <code>min-h-[80px] px-3 py-2 resize-y</code>.</p>
+<blockquote>
+<p>⚠️ Assim como o <code>Select</code>, ainda não liga <code>aria-describedby</code>. Veja §8.</p>
+</blockquote>
+<hr>
+<h3 id="515-themetoggle">5.15 ThemeToggle</h3>
+<pre><code class="language-tsx">import { ThemeToggle } from &#39;@/components/ui/ThemeToggle&#39;;
+
+&lt;ThemeToggle /&gt;
+</code></pre>
+<p><strong>Props:</strong> <code>className?</code>.
+<strong>Estilo:</strong> botão circular <code>h-9 w-9 rounded-full border border-ds-border-default bg-ds-bg-card text-ds-text-secondary hover:bg-ds-bg-elevated</code>.
+<strong>Ícones:</strong> <code>Moon</code> (tema escuro) / <code>Sun</code> (tema claro).
+<strong>Acessibilidade:</strong> <code>aria-label</code> dinâmico + <code>title</code>.</p>
+<hr>
+<h3 id="516-toast-padrão-de-feedback">5.16 Toast (padrão de feedback)</h3>
+<p>Não é um componente de <code>ui/</code>, mas é parte obrigatória do padrão de feedback.</p>
+<pre><code class="language-tsx">import { useToast } from &#39;@/hooks/useToast&#39;;
+
+const toast = useToast();
+
+toast.sucesso(&#39;Produto salvo&#39;, &#39;As alterações já estão disponíveis.&#39;);
+toast.erro(&#39;Falha ao excluir&#39;, &#39;Tente novamente.&#39;);
+toast.aviso(&#39;Estoque baixo&#39;, &#39;Restam 3 unidades.&#39;);
+toast.info(&#39;Importação concluída&#39;, &#39;12 itens processados.&#39;);
+</code></pre>
+<ul>
+<li>Provider: <code>ToastProvider</code> (montado em <code>providers.tsx</code>, acima dos demais).</li>
+<li>Auto-dismiss: <strong>4,5 s</strong>; fecha manualmente pelo X.</li>
+<li>Posição: <code>fixed bottom-4 right-4 z-50</code>, empilhado.</li>
+<li>Container <code>role=&quot;region&quot; aria-label=&quot;Notificações&quot; aria-live=&quot;polite&quot;</code>; cada toast <code>role=&quot;alert&quot;</code>.</li>
+<li>Cores: success→<code>brand</code>, error→<code>danger</code>, warning→<code>accent</code>, info→<code>info</code>.</li>
+</ul>
+<hr>
+<h2 id="6-receitas-de-composição">6. Receitas de composição</h2>
+<p>Padrões recorrentes extraídos dos componentes de domínio. Copie estas estruturas para manter consistência.</p>
+<h3 id="61-shell-de-tabela">6.1 Shell de tabela</h3>
+<pre><code class="language-tsx">&lt;div className=&quot;overflow-hidden rounded-ds-lg border border-ds-border-subtle bg-ds-bg-card&quot;&gt;
+  &lt;div className=&quot;overflow-x-auto&quot;&gt;
+    &lt;table className=&quot;w-full text-sm&quot; role=&quot;table&quot;&gt;
+      &lt;thead className=&quot;sticky top-0 z-10 bg-ds-bg-surface text-xs uppercase tracking-wide text-ds-text-secondary&quot;&gt;
+        &lt;tr&gt;
+          &lt;th scope=&quot;col&quot; className=&quot;px-3 py-3 text-left&quot;&gt;Nome&lt;/th&gt;
+          &lt;th scope=&quot;col&quot; className=&quot;px-3 py-3 text-right&quot;&gt;Preço&lt;/th&gt;
+        &lt;/tr&gt;
+      &lt;/thead&gt;
+      &lt;tbody className=&quot;divide-y divide-ds-border-subtle&quot;&gt;
+        &lt;tr className=&quot;hover:bg-ds-bg-elevated/50&quot;&gt;
+          &lt;td className=&quot;px-3 py-2.5&quot;&gt;…&lt;/td&gt;
+          &lt;td className=&quot;px-3 py-2.5 text-right&quot;&gt;…&lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+<ul>
+<li>Linha selecionada: <code>bg-ds-brand-bg/40</code>.</li>
+<li><code>thead</code> sempre <code>sticky top-0 z-10</code> + <code>bg-ds-bg-surface</code>.</li>
+<li>Alinhamento: texto à esquerda, números/ações à direita.</li>
+</ul>
+<h3 id="62-card">6.2 Card</h3>
+<pre><code class="language-tsx">&lt;article className=&quot;flex gap-3 rounded-ds-lg border border-ds-border-subtle bg-ds-bg-card p-3 shadow-ds-card&quot;&gt;
+  {/* conteúdo */}
+&lt;/article&gt;
+</code></pre>
+<ul>
+<li>Hover interativo: <code>transition-shadow hover:shadow-ds-float</code>.</li>
+<li>Rodapé interno: <code>border-t border-ds-border-subtle pt-3</code>.</li>
+<li>KPI: <code>flex items-center gap-3 rounded-ds-lg border border-ds-border-subtle bg-ds-bg-card p-4 shadow-ds-card</code>.</li>
+</ul>
+<h3 id="63-kpi-card-com-chip-de-ícone">6.3 KPI card (com chip de ícone)</h3>
+<pre><code class="language-tsx">&lt;div className=&quot;flex items-center gap-3 rounded-ds-lg border border-ds-border-subtle bg-ds-bg-card p-4 shadow-ds-card&quot;&gt;
+  &lt;span className=&quot;flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-ds-md bg-ds-brand-bg text-ds-brand&quot; aria-hidden=&quot;true&quot;&gt;
+    &lt;PackageCheck className=&quot;h-5 w-5&quot; /&gt;
+  &lt;/span&gt;
+  &lt;div&gt;
+    &lt;p className=&quot;text-xs text-ds-text-secondary&quot;&gt;Disponíveis&lt;/p&gt;
+    &lt;p className=&quot;text-lg font-bold text-ds-text-primary&quot;&gt;128&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+<p>Cores do chip: neutro <code>bg-ds-bg-elevated text-ds-text-secondary</code>, positivo <code>bg-ds-brand-bg text-ds-brand</code>, atenção <code>bg-ds-accent-bg text-ds-accent</code>, negativo <code>bg-ds-danger-bg text-ds-danger</code>.</p>
+<h3 id="64-thumb-de-produto-com-emoji">6.4 Thumb de produto com emoji</h3>
+<pre><code class="language-tsx">&lt;div className=&quot;relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-ds-md bg-ds-bg-elevated&quot;&gt;
+  {foto ? &lt;img src={url} alt=&quot;&quot; className=&quot;h-full w-full object-cover&quot; /&gt; : emoji}
+  &lt;span className=&quot;absolute bottom-0 right-0 rounded-tl-ds-sm bg-ds-bg-card/80 px-1 text-[10px]&quot;&gt;
+    {emoji}
+  &lt;/span&gt;
+&lt;/div&gt;
+</code></pre>
+<p>Tamanhos: <code>h-10 w-10</code> (tabela), <code>h-16 w-16</code> (estoque), <code>h-20 w-20</code> (catálogo).</p>
+<h3 id="65-rodapé-de-modal">6.5 Rodapé de modal</h3>
+<pre><code class="language-tsx">rodape={
+  &lt;&gt;
+    &lt;Button variante=&quot;outline&quot; onClick={onFechar} disabled={salvando}&gt;Cancelar&lt;/Button&gt;
+    &lt;Button loading={salvando} onClick={salvar} disabled={salvando}&gt;Salvar&lt;/Button&gt;
+  &lt;/&gt;
+}
+</code></pre>
+<ul>
+<li>Destrutivo: <code>variante=&quot;danger&quot;</code> + <code>iconeEsquerda={&lt;Trash2 className=&quot;h-4 w-4&quot; /&gt;}</code>.</li>
+<li>Ordem: <strong>Cancelar</strong> (outline) à esquerda, ação principal à direita.</li>
+</ul>
+<h3 id="66-banner-de-erro">6.6 Banner de erro</h3>
+<pre><code class="language-tsx">&lt;div
+  className=&quot;rounded-ds-lg border border-ds-danger/30 bg-ds-danger-bg px-4 py-3 text-sm text-ds-danger&quot;
+  role=&quot;alert&quot;
+&gt;
+  Não foi possível carregar os dados.
+&lt;/div&gt;
+</code></pre>
+<ul>
+<li>Página/estado: <code>rounded-ds-lg px-4 py-3 text-sm</code>.</li>
+<li>Modal/drawer: <code>rounded-ds-md px-4 py-3 text-sm</code> (com ícone <code>h-4 w-4</code> à esquerda quando houver).</li>
+<li>⚠️ O código atual tem 3 variações de padding/tamanho; o <strong>padrão oficial</strong> é <code>rounded-ds-lg px-4 py-3 text-sm</code> para blocos de página e <code>rounded-ds-md px-3 py-2 text-xs</code> para banners compactos dentro de formulários.</li>
+</ul>
+<h3 id="67-badge-de-status">6.7 Badge de status</h3>
+<pre><code class="language-tsx">&lt;Badge variante={ativo ? &#39;success&#39; : &#39;neutral&#39;}&gt;{labelStatus(ativo)}&lt;/Badge&gt;
+&lt;Badge variante={corNivelEstoque(nivel)} className=&quot;min-w-[5rem] justify-center&quot;&gt;
+  {labelNivelEstoque(nivel)}
+&lt;/Badge&gt;
+</code></pre>
+<ul>
+<li>Padronize a largura mínima em <strong><code>min-w-[5rem]</code></strong> (o código tem <code>5rem</code> e <code>4.5rem</code>).</li>
+</ul>
+<h3 id="68-skeleton-de-tabelacard">6.8 Skeleton de tabela/card</h3>
+<pre><code class="language-tsx">&lt;Skeleton className=&quot;h-3 w-1/3&quot; /&gt;
+&lt;Skeleton className=&quot;h-10 w-10 rounded-ds-md&quot; /&gt;
+&lt;Skeleton className=&quot;h-5 w-20 rounded-full&quot; /&gt;
+</code></pre>
+<h3 id="69-empty-state-de-página">6.9 Empty state de página</h3>
+<p>Use <code>EmptyState</code> com ícone, título, descrição e CTA; sobreponha ao container real (card/tabela) para evitar salto de layout.</p>
+<h3 id="610-shell-de-página">6.10 Shell de página</h3>
+<pre><code class="language-tsx">&lt;AuthGuard&gt;
+  &lt;AppShell&gt;
+    &lt;PageShell variant=&quot;list&quot;&gt;{/* conteúdo */}&lt;/PageShell&gt;
+  &lt;/AppShell&gt;
+&lt;/AuthGuard&gt;
+</code></pre>
+<ul>
+<li><code>PageShell</code> <code>list</code>: <code>w-full max-w-[96rem] mx-auto</code> (telas de lista).</li>
+<li><code>PageShell</code> <code>form</code>: <code>mx-auto w-full max-w-3xl</code> (formulários/detalhe).</li>
+<li>Base: <code>px-4 py-6 sm:px-6</code>.</li>
+</ul>
+<hr>
+<h2 id="7-acessibilidade--checklist">7. Acessibilidade — checklist</h2>
+<p>Antes de considerar um componente/fluxo pronto:</p>
+<ul>
+<li><input disabled="" type="checkbox"> <strong>Foco visível</strong> em todo elemento interativo (não remova <code>outline</code> sem substituto).</li>
+<li><input disabled="" type="checkbox"> <strong>Overlays</strong> (modal/drawer): <code>role=&quot;dialog&quot;</code>, <code>aria-modal=&quot;true&quot;</code>, rótulo (<code>aria-labelledby</code>/<code>aria-label</code>), scroll lock, focus trap, restauração de foco e fechamento por <code>Escape</code>.</li>
+<li><input disabled="" type="checkbox"> <strong>Formulários</strong>: <code>&lt;label htmlFor&gt;</code>, <code>aria-invalid</code>, <code>aria-describedby</code> ligando erro/hint, erro com <code>role=&quot;alert&quot;</code>.</li>
+<li><input disabled="" type="checkbox"> <strong>Botões-ícone</strong>: <code>aria-label</code> descritivo.</li>
+<li><input disabled="" type="checkbox"> <strong>Ícones decorativos</strong>: <code>aria-hidden=&quot;true&quot;</code>.</li>
+<li><input disabled="" type="checkbox"> <strong>Estado</strong>: use <code>aria-pressed</code> (toggle), <code>aria-current=&quot;page&quot;</code> (navegação), <code>aria-expanded</code>/<code>aria-haspopup</code> (menus).</li>
+<li><input disabled="" type="checkbox"> <strong>Feedback assíncrono</strong>: <code>role=&quot;status&quot;</code>/<code>aria-live</code> para carregamentos; toasts com <code>role=&quot;alert&quot;</code>.</li>
+<li><input disabled="" type="checkbox"> <strong>Contraste</strong>: texto sobre <code>brand</code>/<code>danger</code> deve ser <code>text-white</code>; não use <code>text-tertiary</code> para conteúdo essencial.</li>
+<li><input disabled="" type="checkbox"> <strong>Movimento</strong>: respeite <code>prefers-reduced-motion</code> (já tratado globalmente).</li>
+<li><input disabled="" type="checkbox"> <strong>Teclado</strong>: toda ação acessível sem mouse; ordem de tabulação lógica.</li>
+<li><input disabled="" type="checkbox"> <strong>Imagens</strong>: <code>alt</code> significativo; <code>alt=&quot;&quot;</code> quando decorativas.</li>
+</ul>
+<hr>
+<h2 id="8-padrão-oficial--divergências-conhecidas">8. Padrão oficial × divergências conhecidas</h2>
+<p>Esta seção define o <strong>padrão a ser seguido por novos projetos</strong> e registra o que existe hoje neste repositório e deve ser corrigido para atingi-lo.</p>
+<h3 id="81-cores-semânticas-recomendado">8.1 Cores semânticas (recomendado)</h3>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Papel</th>
+<th>Padrão oficial</th>
+<th>Estado atual no código</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sucesso</td>
+<td><code>--ds-success</code> (verde) + <code>--ds-success-bg</code> + <code>--ds-success-border</code></td>
+<td><code>Badge.success</code> usa <code>brand</code> (âmbar)</td>
+</tr>
+<tr>
+<td>Atenção</td>
+<td><code>--ds-warning</code> (âmbar) distinto de <code>accent</code></td>
+<td><code>warning</code> ≡ <code>accent</code></td>
+</tr>
+<tr>
+<td>Marca</td>
+<td><code>brand</code> (âmbar)</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>Perigo</td>
+<td><code>danger</code> (vermelho)</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>Informação</td>
+<td><code>info</code> (azul)</td>
+<td>OK</td>
+</tr>
+</tbody></table></div>
+<p><strong>Evolução sugerida de tokens</strong> (adicionar em <code>:root</code> e <code>.dark</code>):</p>
+<pre><code class="language-css">/* light */
+--ds-success: #059669;
+--ds-success-bg: #ecfdf5;
+--ds-success-border: #a7f3d0;
+
+/* dark */
+--ds-success: #10b981;
+--ds-success-bg: rgba(16, 185, 129, 0.08);
+--ds-success-border: rgba(16, 185, 129, 0.15);
+</code></pre>
+<p>E mapear em <code>colors.ds</code> (<code>success</code>, <code>success-bg</code>, <code>success-border</code>), ajustando <code>Badge.success</code>, <code>corNivelEstoque(&#39;Disponivel&#39;)</code> e as variantes de toast.</p>
+<h3 id="82-tabela-de-divergências-e-correções">8.2 Tabela de divergências e correções</h3>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Divergência</th>
+<th>Padrão oficial</th>
+<th>Ação recomendada</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><code>Badge.success</code> usa âmbar; <code>warning</code> ≡ <code>accent</code></td>
+<td><code>success</code> verde, <code>warning</code> âmbar, <code>accent</code> marca</td>
+<td>Criar tokens <code>success</code> e diferenciar variantes</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>tamanho</code> com escalas diferentes (<code>Button</code> sm/md/lg; <code>Modal</code> sm/md/lg/xl)</td>
+<td><code>tamanho</code> = escala de controle (sm/md/lg); <code>Modal</code> usa <code>tamanho</code> como largura</td>
+<td>Documentar a distinção ou renomear <code>Modal.tamanho</code> → <code>largura</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>aria-describedby</code> só no <code>Input</code></td>
+<td>Todos os campos ligam erro/hint</td>
+<td>Replicar a lógica do <code>Input</code> em <code>Select</code> e <code>Textarea</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Ids fixos <code>modal-titulo</code>/<code>modal-descricao</code></td>
+<td>Ids únicos via <code>useId()</code></td>
+<td>Trocar por <code>useId()</code> no <code>Modal</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>DropdownMenu</code> sem <code>aria-haspopup</code>/<code>aria-expanded</code> e sem navegação por setas</td>
+<td>Trigger acessível + foco no primeiro item + setas</td>
+<td>Evoluir o primitivo e consumir em <code>UsuarioMenu</code>/<code>EstabelecimentoSelector</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Dropdown triplicado (<code>DropdownMenu</code>, <code>UsuarioMenu</code>, <code>EstabelecimentoSelector</code>)</td>
+<td>Um único primitivo</td>
+<td>Migrar os dois menus de domínio para <code>DropdownMenu</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Shell de drawer duplicado (<code>Modal</code> vs <code>MovimentacoesDrawer</code>)</td>
+<td>Um <code>Drawer</code>/overlay base reutilizável</td>
+<td>Extrair um primitivo de overlay</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Sem <code>Card</code>, <code>Table</code>, <code>Alert</code>, <code>IconButton</code></td>
+<td>Primitivos reutilizáveis</td>
+<td>Extrair os padrões das seções §6.1, §6.2, §6.6 e §6.5</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>SidebarNav.collapsed</code> e <code>Chips.ariaLabel</code> em inglês</td>
+<td>Props em português</td>
+<td>Renomear (<code>recolhida</code>, <code>rotuloAria</code>) — ou documentar exceções</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Código morto (<code>Chips._hover</code>, <code>ThemeToggle.btnRef</code>), classe <code>dark</code> duplicada</td>
+<td>Sem estado/classe redundante</td>
+<td>Remover; centralizar a classe apenas em <code>useTema</code></td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>EstabelecimentoTabela</code> sem <code>sticky top-0 z-10</code> e sem <code>role=&quot;table&quot;</code></td>
+<td>Igual às demais tabelas</td>
+<td>Alinhar ao shell §6.1</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Larguras de badge <code>min-w-[5rem]</code> vs <code>min-w-[4.5rem]</code></td>
+<td><code>min-w-[5rem]</code></td>
+<td>Unificar</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Checkbox manual em <code>ProdutoCard</code>/<code>InventarioModal</code>/<code>NotaFiscalModal</code></td>
+<td>Usar <code>Checkbox</code></td>
+<td>Migrar para o primitivo</td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>success</code> de toast usa <code>brand</code></td>
+<td>Verde (<code>success</code>)</td>
+<td>Alinhar ao token <code>success</code></td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>Nota:</strong> enquanto as correções não forem aplicadas, novos projetos devem <strong>adotar o padrão oficial</strong> descrito neste documento, e não copiar as divergências.</p>
+</blockquote>
+<hr>
+<h2 id="9-aplicando-em-um-novo-projeto">9. Aplicando em um novo projeto</h2>
+<p>Checklist mínimo para reproduzir o design system:</p>
+<ol>
+<li><strong>Instalar dependências</strong><pre><code class="language-bash">npm i lucide-react
+npm i -D tailwindcss postcss autoprefixer
+</code></pre>
+</li>
+<li><strong>Copiar <code>tailwind.config.ts</code></strong> com <code>darkMode: &#39;class&#39;</code>, o namespace <code>ds</code> (cores, sombras, raios, keyframes/animations) e <code>fontFamily.sans</code>.</li>
+<li><strong>Criar <code>globals.css</code></strong> com:<ul>
+<li>os blocos <code>:root</code> e <code>.dark</code> (tokens de §2.2);</li>
+<li>os seletores <code>[data-tipo=&#39;…&#39;]</code> se houver theming por tenant;</li>
+<li>a base (<code>box-sizing</code>, <code>body</code>, scrollbar, <code>:focus-visible</code>, <code>prefers-reduced-motion</code>);</li>
+<li><code>@tailwind base/components/utilities</code>.</li>
+</ul>
+</li>
+<li><strong>Configurar a fonte Inter</strong> em <code>layout.tsx</code> com <code>next/font/google</code> + <code>variable: &#39;--font-inter&#39;</code>.</li>
+<li><strong>Adicionar o script anti-FOUC</strong> de tema no <code>&lt;head&gt;</code> e o <code>useTema</code>.</li>
+<li><strong>Copiar <code>cn()</code></strong> para <code>src/lib/utils.ts</code> (ou adotar <code>clsx</code> + <code>tailwind-merge</code> — mais robusto).</li>
+<li><strong>Portar os primitivos</strong> de <code>src/components/ui/</code> (Badge, Button, Checkbox, Chips, ConfirmDialog, DropdownMenu, EmptyState, Input, Modal, Pagination, Select, SidebarNav, Skeleton, Textarea, ThemeToggle).</li>
+<li><strong>Portar <code>ToastProvider</code>/<code>useToast</code></strong> e montá-lo em <code>providers.tsx</code>.</li>
+<li><strong>Criar os shells</strong> <code>AuthGuard</code> → <code>AppShell</code> → <code>TopBar</code>/<code>SidebarNav</code> → <code>PageShell</code>.</li>
+<li><strong>Validar acessibilidade</strong> com o checklist da §7 e rodar um teste de teclado.</li>
+</ol>
+<blockquote>
+<p>Consulte também <a href="./TECNOLOGIAS.html"><code>TECNOLOGIAS.md</code></a> para as versões, configurações e convenções de arquitetura que acompanham este design system.</p>
+</blockquote>
+
+  </article>
+  <footer class="doc-footer">
+    <a href="./apresentacao.html">← Voltar à apresentação</a>
+    <span>Gerado a partir de <a href="./DESIGN-SYSTEM.md"><code>DESIGN-SYSTEM.md</code></a></span>
+  </footer>
+</main>
+
+<script>
+  const root = document.documentElement;
+  const sun = document.getElementById('iconSun');
+  const moon = document.getElementById('iconMoon');
+  const btn = document.getElementById('themeToggle');
+
+  function applyTheme(theme) {
+    root.classList.toggle('dark', theme === 'dark');
+    sun.style.display = theme === 'dark' ? 'none' : '';
+    moon.style.display = theme === 'dark' ? '' : 'none';
+    btn.setAttribute('aria-label', theme === 'dark' ? 'Mudar para tema claro' : 'Mudar para tema escuro');
+  }
+
+  (function initTheme() {
+    let stored = null;
+    try { stored = localStorage.getItem('ds-theme'); } catch (e) {}
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(stored === 'dark' || (!stored && prefersDark) ? 'dark' : 'light');
+  })();
+
+  btn.addEventListener('click', () => {
+    const next = root.classList.contains('dark') ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem('ds-theme', next); } catch (e) {}
+  });
+</script>
+</body>
+</html>

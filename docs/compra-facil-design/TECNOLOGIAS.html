@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tecnologias — Compra Fácil</title>
+<link rel="stylesheet" href="./fonts.css" />
+<link rel="stylesheet" href="./apresentacao.css" />
+<link rel="stylesheet" href="./doc.css" />
+</head>
+<body>
+<header class="doc-topbar">
+  <div class="doc-topbar-inner">
+    <a class="doc-brand" href="./apresentacao.html">
+      <span class="doc-logo">CF</span>
+      <span class="doc-brand-text">
+        <strong>Compra Fácil</strong>
+        <span>Tecnologias</span>
+      </span>
+    </a>
+    <div class="doc-actions">
+      <a class="doc-link" href="./apresentacao.html">← Apresentação</a>
+      <a class="doc-link" href="./DESIGN-SYSTEM.html">Design System</a>
+      <button class="doc-icon-btn" id="themeToggle" aria-label="Alternar tema" title="Alternar tema">
+        <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="doc-wrap">
+  <article class="doc-article">
+<h1 id="tecnologias-e-arquitetura--compra-fácil-estabelecimento">Tecnologias e Arquitetura — Compra Fácil (Estabelecimento)</h1>
+<blockquote>
+<p>Documento de referência da <strong>stack, arquitetura e convenções</strong> do frontend <strong>Compra Fácil — Gestão de Estabelecimentos</strong>.
+Objetivo: servir de base para que outros projetos adotem as mesmas tecnologias, padrões e organização.</p>
+<p>Complementa o <a href="./DESIGN-SYSTEM.html"><code>DESIGN-SYSTEM.md</code></a>, que descreve os tokens e componentes visuais.</p>
+<p>🖥️ <strong>Apresentação visual:</strong> abra <a href="./apresentacao.html"><code>apresentacao.html</code></a> para uma visão navegável da stack e dos componentes.</p>
+</blockquote>
+<hr>
+<h2 id="sumário">Sumário</h2>
+<ol>
+<li><a href="#1-visão-geral-da-stack">Visão geral da stack</a></li>
+<li><a href="#2-pré-requisitos-e-scripts">Pré-requisitos e scripts</a></li>
+<li><a href="#3-arquitetura-em-camadas">Arquitetura em camadas</a></li>
+<li><a href="#4-estrutura-de-pastas">Estrutura de pastas</a></li>
+<li><a href="#5-nextjs-15--app-router">Next.js 15 + App Router</a></li>
+<li><a href="#6-estado-e-dados-tanstack-query--contextos">Estado e dados (TanStack Query + Contextos)</a></li>
+<li><a href="#7-camada-de-serviços-api">Camada de serviços (API)</a></li>
+<li><a href="#8-formulários-react-hook-form--zod">Formulários (React Hook Form + Zod)</a></li>
+<li><a href="#9-mock-com-msw">Mock com MSW</a></li>
+<li><a href="#10-testes-e2e-com-playwright">Testes E2E com Playwright</a></li>
+<li><a href="#11-estilo-e-tema">Estilo e tema</a></li>
+<li><a href="#12-ambiente-e-configuração">Ambiente e configuração</a></li>
+<li><a href="#13-segurança">Segurança</a></li>
+<li><a href="#14-convenções-e-regras-de-ouro">Convenções e regras de ouro</a></li>
+<li><a href="#15-qualidade-e-ferramentas">Qualidade e ferramentas</a></li>
+<li><a href="#16-anexos">Anexos</a></li>
+</ol>
+<hr>
+<h2 id="1-visão-geral-da-stack">1. Visão geral da stack</h2>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Camada</th>
+<th>Tecnologia</th>
+<th>Versão</th>
+<th>Papel</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Framework</td>
+<td><strong>Next.js</strong></td>
+<td><code>15.0.3</code> (fixo)</td>
+<td>App Router, SSR, proxy de dev</td>
+</tr>
+<tr>
+<td>UI</td>
+<td><strong>React / React DOM</strong></td>
+<td><code>^18.3.1</code></td>
+<td>Componentes</td>
+</tr>
+<tr>
+<td>Linguagem</td>
+<td><strong>TypeScript</strong></td>
+<td><code>^5.6.3</code></td>
+<td>Tipagem estática (<code>strict</code>)</td>
+</tr>
+<tr>
+<td>Estilo</td>
+<td><strong>Tailwind CSS</strong></td>
+<td><code>^3.4.14</code></td>
+<td>Utilitários + design tokens</td>
+</tr>
+<tr>
+<td>Pós-processamento</td>
+<td><strong>PostCSS + Autoprefixer</strong></td>
+<td><code>^8.4.47</code> / <code>^10.4.20</code></td>
+<td>Build do CSS</td>
+</tr>
+<tr>
+<td>Ícones</td>
+<td><strong>lucide-react</strong></td>
+<td><code>^0.453.0</code></td>
+<td>Ícones SVG</td>
+</tr>
+<tr>
+<td>Dados/estado servidor</td>
+<td><strong>@tanstack/react-query</strong></td>
+<td><code>^5.59.0</code></td>
+<td>Cache, fetching, mutations</td>
+</tr>
+<tr>
+<td>Devtools</td>
+<td><strong>@tanstack/react-query-devtools</strong></td>
+<td><code>^5.59.0</code></td>
+<td>Inspeção de cache (dev)</td>
+</tr>
+<tr>
+<td>Formulários</td>
+<td><strong>react-hook-form</strong></td>
+<td><code>^7.53.1</code></td>
+<td>Estado e validação</td>
+</tr>
+<tr>
+<td>Resolver</td>
+<td><strong>@hookform/resolvers</strong></td>
+<td><code>^3.9.1</code></td>
+<td>Integração Zod ↔ RHF</td>
+</tr>
+<tr>
+<td>Validação</td>
+<td><strong>zod</strong></td>
+<td><code>^3.23.8</code></td>
+<td>Schemas de formulário/domínio</td>
+</tr>
+<tr>
+<td>Mock de API</td>
+<td><strong>msw</strong></td>
+<td><code>^2.6.4</code></td>
+<td>Service Worker de mock</td>
+</tr>
+<tr>
+<td>Testes E2E</td>
+<td><strong>@playwright/test</strong></td>
+<td><code>^1.63.0</code></td>
+<td>Testes de ponta a ponta</td>
+</tr>
+<tr>
+<td>Lint</td>
+<td><strong>ESLint + eslint-config-next</strong></td>
+<td><code>^9.12.0</code> / <code>15.0.3</code></td>
+<td>Regras Next/Core Web Vitals</td>
+</tr>
+<tr>
+<td>Tipos Node</td>
+<td><strong>@types/node</strong></td>
+<td><code>^22.7.5</code></td>
+<td>Tipos de runtime</td>
+</tr>
+</tbody></table></div>
+<p><strong>Decisões notáveis</strong></p>
+<ul>
+<li><strong>React 18</strong> (não 19) — compatível com Next 15.0.3.</li>
+<li><strong>Next.js com versão fixa</strong> (sem <code>^</code>) para builds reprodutíveis.</li>
+<li><strong><code>fetch</code> nativo</strong> — sem Axios.</li>
+<li><strong>Zod só em formulários/regras de UI</strong> — respostas de API são tipadas, não validadas em runtime.</li>
+<li><strong>MSW ligado por padrão em dev</strong> — permite rodar o app sem backend.</li>
+<li><strong>Testes E2E contra a API real</strong> — MSW desligado no <code>.env.local</code> de teste.</li>
+</ul>
+<hr>
+<h2 id="2-pré-requisitos-e-scripts">2. Pré-requisitos e scripts</h2>
+<pre><code class="language-bash">node &gt;= 20        # recomendado (Next 15)
+npm &gt;= 10
+</code></pre>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Script</th>
+<th>Comando</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>dev</code></td>
+<td><code>next dev</code></td>
+<td>Desenvolvimento (porta 3000)</td>
+</tr>
+<tr>
+<td><code>build</code></td>
+<td><code>next build</code></td>
+<td>Build de produção</td>
+</tr>
+<tr>
+<td><code>start</code></td>
+<td><code>next start</code></td>
+<td>Servir o build</td>
+</tr>
+<tr>
+<td><code>lint</code></td>
+<td><code>next lint</code></td>
+<td>ESLint</td>
+</tr>
+<tr>
+<td><code>typecheck</code></td>
+<td><code>tsc --noEmit</code></td>
+<td>Checagem de tipos</td>
+</tr>
+<tr>
+<td><code>msw:init</code></td>
+<td><code>msw init public/ --save</code></td>
+<td>Regera o <code>mockServiceWorker.js</code></td>
+</tr>
+<tr>
+<td><code>e2e</code></td>
+<td><code>playwright test</code></td>
+<td>Todos os testes E2E</td>
+</tr>
+<tr>
+<td><code>e2e:smoke</code></td>
+<td><code>playwright test e2e/smoke.spec.ts</code></td>
+<td>Smoke tests</td>
+</tr>
+<tr>
+<td><code>e2e:fluxos</code></td>
+<td><code>playwright test e2e/fluxos.spec.ts</code></td>
+<td>Fluxos principais</td>
+</tr>
+<tr>
+<td><code>e2e:report</code></td>
+<td><code>playwright show-report</code></td>
+<td>Abre relatório HTML</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="3-arquitetura-em-camadas">3. Arquitetura em camadas</h2>
+<pre><code>┌──────────────────────────────────────────────────────────────┐
+│ src/app/                 Rotas (Server Components finos)     │
+│   page.tsx → metadata + composição de shells + *Client        │
+└───────────────────────────┬──────────────────────────────────┘
+                            │
+┌───────────────────────────▼──────────────────────────────────┐
+│ src/components/          UI (ui/ + domínio + shells)         │
+│   ui/ (primitivos) · estabelecimentos/ · produtos/ · estoque/ │
+│   conta/ · auth/ · providers/                                 │
+└───────────────────────────┬──────────────────────────────────┘
+                            │ hooks
+┌───────────────────────────▼──────────────────────────────────┐
+│ src/hooks/               Estado cliente + React Query        │
+│   useProdutos · useEstoque · useEstabelecimentos · useToast   │
+└───────────────────────────┬──────────────────────────────────┘
+                            │ chamadas
+┌───────────────────────────▼──────────────────────────────────┐
+│ src/services/api/        I/O HTTP (funções puras)            │
+│   client.ts (apiFetch) · &lt;recurso&gt;.ts · tipos.ts             │
+└───────────────────────────┬──────────────────────────────────┘
+                            │ HTTP (ou MSW)
+                          API / MSW
+</code></pre>
+<p><strong>Regras estruturais</strong></p>
+<ul>
+<li>Componentes <strong>não</strong> chamam <code>apiFetch</code> diretamente: sempre via hook/service.</li>
+<li>Services <strong>não</strong> conhecem React: são funções puras que delegam a <code>apiFetch&lt;T&gt;</code>.</li>
+<li>Hooks encapsulam <code>useQuery</code>/<code>useMutation</code> e expõem a API tipada.</li>
+<li>Páginas são <strong>finas</strong>: metadata + guards/shells + um componente cliente.</li>
+<li>Tipos de contrato ficam <strong>centralizados</strong> em <code>src/services/tipos.ts</code>.</li>
+</ul>
+<hr>
+<h2 id="4-estrutura-de-pastas">4. Estrutura de pastas</h2>
+<pre><code>.
+├─ src/
+│  ├─ app/                      # App Router
+│  │  ├─ layout.tsx             # Fonte, metadata, anti-FOUC, Providers
+│  │  ├─ providers.tsx          # QueryClient + Toast + Usuário + Estabelecimento + MSW
+│  │  ├─ globals.css            # Tokens do design system (light/dark/tema por tipo)
+│  │  ├─ page.tsx               # Landing (client)
+│  │  ├─ entrar/                # Login
+│  │  ├─ conta/nova/            # Cadastro
+│  │  ├─ conta/estabelecimentos/ # Minha conta
+│  │  ├─ estabelecimentos/      # Lista, novo, [id]
+│  │  ├─ produtos/              # Catálogo
+│  │  └─ estoque/               # Estoque
+│  ├─ components/
+│  │  ├─ ui/                    # 15 primitivos (design system)
+│  │  ├─ auth/                  # AuthGuard
+│  │  ├─ providers/             # Usuario, Estabelecimento, Sidebar
+│  │  ├─ estabelecimentos/      # Domínio
+│  │  ├─ produtos/              # Domínio
+│  │  ├─ estoque/               # Domínio
+│  │  ├─ conta/                 # LoginForm, NovaContaForm, UsuarioMenu
+│  │  ├─ AppShell.tsx           # Shell autenticado (sidebar + topbar)
+│  │  ├─ TopBar.tsx
+│  │  └─ PageShell.tsx          # Largura/limites de conteúdo
+│  ├─ hooks/                    # React Query + estado + toast + tema
+│  ├─ lib/                      # utils, regras puras, MSW
+│  │  ├─ utils.ts
+│  │  ├─ estabelecimento-mercado.ts
+│  │  └─ msw/{browser,handlers,data/seed}.ts
+│  └─ services/
+│     ├─ tipos.ts               # Fonte única dos tipos da API
+│     └─ api/{client,index,&lt;recurso&gt;}.ts
+├─ e2e/                         # Playwright (specs + helpers)
+├─ public/mockServiceWorker.js
+├─ docs/                        # Esta documentação
+├─ next.config.ts
+├─ tailwind.config.ts
+├─ postcss.config.mjs
+├─ playwright.config.ts
+└─ tsconfig.json
+</code></pre>
+<hr>
+<h2 id="5-nextjs-15--app-router">5. Next.js 15 + App Router</h2>
+<h3 id="51-rotas">5.1 Rotas</h3>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Rota</th>
+<th>Tipo</th>
+<th>Conteúdo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/</code></td>
+<td>Client</td>
+<td>Landing/apresentação</td>
+</tr>
+<tr>
+<td><code>/entrar</code></td>
+<td>Server (<code>async</code>)</td>
+<td>Login; lê <code>searchParams</code> (Promise) para <code>?redirect=</code></td>
+</tr>
+<tr>
+<td><code>/conta/nova</code></td>
+<td>Server</td>
+<td>Cadastro</td>
+</tr>
+<tr>
+<td><code>/conta/estabelecimentos</code></td>
+<td>Server</td>
+<td>Minha conta</td>
+</tr>
+<tr>
+<td><code>/estabelecimentos</code></td>
+<td>Server</td>
+<td>Lista</td>
+</tr>
+<tr>
+<td><code>/estabelecimentos/novo</code></td>
+<td>Server</td>
+<td>Criação</td>
+</tr>
+<tr>
+<td><code>/estabelecimentos/[id]</code></td>
+<td>Client</td>
+<td>Detalhe/edição</td>
+</tr>
+<tr>
+<td><code>/produtos</code></td>
+<td>Server</td>
+<td>Catálogo</td>
+</tr>
+<tr>
+<td><code>/estoque</code></td>
+<td>Server</td>
+<td>Estoque</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p>Não há <code>middleware.ts</code>, <code>loading.tsx</code>, <code>error.tsx</code>, <code>not-found.tsx</code> nem route handlers. O tratamento de carregamento/erro é feito nos componentes clientes.</p>
+</blockquote>
+<h3 id="52-padrão-página-fina-server-component--cliente">5.2 Padrão “página fina” (Server Component + cliente)</h3>
+<pre><code class="language-tsx">// src/app/produtos/page.tsx  (Server Component)
+import type { Metadata } from &#39;next&#39;;
+import { AuthGuard } from &#39;@/components/auth/AuthGuard&#39;;
+import { AppShell } from &#39;@/components/AppShell&#39;;
+import { PageShell } from &#39;@/components/PageShell&#39;;
+import { ProdutoCatalogoClient } from &#39;@/components/produtos/ProdutoCatalogoClient&#39;;
+
+export const metadata: Metadata = { title: &#39;Catálogo — Compra Fácil&#39; };
+
+export default function ProdutosPage() {
+  return (
+    &lt;AuthGuard&gt;
+      &lt;AppShell&gt;
+        &lt;PageShell variant=&quot;list&quot;&gt;
+          &lt;ProdutoCatalogoClient /&gt;
+        &lt;/PageShell&gt;
+      &lt;/AppShell&gt;
+    &lt;/AuthGuard&gt;
+  );
+}
+</code></pre>
+<ul>
+<li>Toda a interatividade fica no componente <code>*Client</code> (<code>&#39;use client&#39;</code>).</li>
+<li>Páginas protegidas seguem exatamente a composição <code>AuthGuard → AppShell → PageShell → *Client</code>.</li>
+<li>Em Next 15, <code>searchParams</code> é uma <strong>Promise</strong>:</li>
+</ul>
+<pre><code class="language-tsx">export default async function EntrarPage({
+  searchParams,
+}: {
+  searchParams: Promise&lt;{ redirect?: string }&gt;;
+}) {
+  const { redirect } = await searchParams;
+  return &lt;LoginForm redirect={redirect} /&gt;;
+}
+</code></pre>
+<h3 id="53-layouttsx">5.3 <code>layout.tsx</code></h3>
+<ul>
+<li>Server Component.</li>
+<li>Fonte <strong>Inter</strong> via <code>next/font/google</code>, <code>subsets: [&#39;latin&#39;]</code>, <code>display: &#39;swap&#39;</code>, <code>variable: &#39;--font-inter&#39;</code>.</li>
+<li><code>metadata</code> (título/descrição) e <code>viewport</code> (<code>maximumScale: 5</code>).</li>
+<li><code>&lt;html lang=&quot;pt-BR&quot; suppressHydrationWarning className={inter.variable}&gt;</code>.</li>
+<li><strong>Script inline anti-FOUC</strong> no <code>&lt;head&gt;</code>: lê <code>localStorage[&#39;ds-theme&#39;]</code> e aplica <code>.dark</code> antes da hidratação, com fallback para <code>prefers-color-scheme</code>.</li>
+<li><code>&lt;Providers&gt;{children}&lt;/Providers&gt;</code> no <code>&lt;body&gt;</code>.</li>
+</ul>
+<h3 id="54-providerstsx">5.4 <code>providers.tsx</code></h3>
+<p>Ordem de composição:</p>
+<pre><code>QueryClientProvider
+└─ ToastProvider
+   └─ UsuarioProvider
+      └─ EstabelecimentoProvider
+         └─ children
++ ReactQueryDevtools (apenas NODE_ENV === &#39;development&#39;)
+</code></pre>
+<ul>
+<li><code>QueryClient</code> <strong>SSR-safe</strong>: instância nova no servidor; singleton no browser.</li>
+<li>Gate do MSW: a árvore só renderiza após <code>worker.start()</code> (evita flash de mock). Enquanto isso, mostra <code>MswLoading</code> (<code>role=&quot;status&quot;</code>, <code>aria-live</code>).</li>
+<li><code>NEXT_PUBLIC_ENABLE_MSW !== &#39;false&#39;</code> liga o mock.</li>
+</ul>
+<h3 id="55-nextconfigts">5.5 <code>next.config.ts</code></h3>
+<pre><code class="language-ts">const API_PROXY_TARGET =
+  process.env.API_PROXY_TARGET?.replace(/\/$/, &#39;&#39;) ?? &#39;http://localhost:5115&#39;;
+
+const nextConfig: NextConfig = {
+  reactStrictMode: true,
+  experimental: { typedRoutes: false },
+  async rewrites() {
+    return [
+      { source: &#39;/api/:path*&#39;,     destination: `${API_PROXY_TARGET}/api/:path*` },
+      { source: &#39;/uploads/:path*&#39;, destination: `${API_PROXY_TARGET}/uploads/:path*` },
+      { source: &#39;/icones/:path*&#39;,  destination: `${API_PROXY_TARGET}/icones/:path*` },
+      { source: &#39;/health&#39;,         destination: `${API_PROXY_TARGET}/health` },
+    ];
+  },
+  async headers() {
+    return [{
+      source: &#39;/(.*)&#39;,
+      headers: [
+        { key: &#39;X-Content-Type-Options&#39;, value: &#39;nosniff&#39; },
+        { key: &#39;X-Frame-Options&#39;, value: &#39;DENY&#39; },
+      ],
+    }];
+  },
+};
+</code></pre>
+<ul>
+<li><strong>Proxy de dev</strong>: o browser chama a mesma origem (<code>/api</code>, <code>/uploads</code>, <code>/icones</code>) e o Next encaminha para a API real — evita CORS (backend <em>fail-closed</em>) e serve mídias.</li>
+<li><code>API_PROXY_TARGET</code> é <strong>server-side</strong> (não <code>NEXT_PUBLIC_*</code>).</li>
+<li>Headers de segurança globais: <code>nosniff</code> e <code>DENY</code>.</li>
+<li>Não usa <code>images</code>, <code>transpilePackages</code> nem <code>output</code>.</li>
+</ul>
+<h3 id="56-tsconfigjson">5.6 <code>tsconfig.json</code></h3>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Opção</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>target</code></td>
+<td><code>ES2022</code></td>
+</tr>
+<tr>
+<td><code>module</code> / <code>moduleResolution</code></td>
+<td><code>esnext</code> / <code>bundler</code></td>
+</tr>
+<tr>
+<td><code>strict</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>noUncheckedIndexedAccess</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>noImplicitOverride</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>forceConsistentCasingInFileNames</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>jsx</code></td>
+<td><code>preserve</code></td>
+</tr>
+<tr>
+<td><code>noEmit</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td>Path alias</td>
+<td><code>&quot;@/*&quot;: [&quot;./src/*&quot;]</code></td>
+</tr>
+<tr>
+<td>Plugin</td>
+<td><code>next</code></td>
+</tr>
+<tr>
+<td><code>exclude</code></td>
+<td><code>node_modules</code>, <code>.next</code>, <code>out</code>, <code>public/mockServiceWorker.js</code></td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><code>noUncheckedIndexedAccess</code> força a lidar com índices possivelmente indefinidos (o código usa <code>!</code>/<code>??</code> pontualmente). Mantenha isso em projetos novos.</p>
+</blockquote>
+<hr>
+<h2 id="6-estado-e-dados-tanstack-query--contextos">6. Estado e dados (TanStack Query + Contextos)</h2>
+<h3 id="61-configuração-do-react-query">6.1 Configuração do React Query</h3>
+<pre><code class="language-ts">new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 30_000,        // 30s
+      gcTime: 5 * 60_000,       // 5min
+      refetchOnWindowFocus: false,
+      retry: 1,
+    },
+    mutations: { retry: 0 },
+  },
+});
+</code></pre>
+<ul>
+<li>Padrão SSR-safe: <code>getQueryClient()</code> cria nova instância no servidor e reutiliza um singleton <code>browserQueryClient</code> no cliente.</li>
+</ul>
+<h3 id="62-padrão-de-hooks">6.2 Padrão de hooks</h3>
+<p>Cada recurso tem seu arquivo <code>src/hooks/use&lt;Recurso&gt;.ts</code> com:</p>
+<ol>
+<li><strong>Factory de keys</strong> exportada (<code>&lt;recurso&gt;Keys</code>) com chaves hierárquicas.</li>
+<li><strong>Queries</strong> (<code>useX</code>) com <code>enabled</code> baseado no <code>estabelecimentoId</code>.</li>
+<li><strong>Mutations</strong> (<code>useCriarX</code>, <code>useAtualizarX</code>, <code>useExcluirX</code>…) com invalidação no <code>onSuccess</code>.</li>
+</ol>
+<pre><code class="language-ts">export const produtosKeys = {
+  all: (estabelecimentoId: string) =&gt; [&#39;produtos&#39;, estabelecimentoId] as const,
+  list: (estabelecimentoId: string, params: ListarProdutosParams) =&gt;
+    [&#39;produtos&#39;, estabelecimentoId, &#39;list&#39;, params] as const,
+  detail: (estabelecimentoId: string, id: string) =&gt;
+    [&#39;produtos&#39;, estabelecimentoId, &#39;detail&#39;, id] as const,
+};
+
+export function useProdutos(estabelecimentoId: string | null, params: ListarProdutosParams) {
+  return useQuery({
+    queryKey: produtosKeys.list(estabelecimentoId ?? &#39;__none__&#39;, params),
+    queryFn: () =&gt; produtosApi.listarProdutos(estabelecimentoId as string, params),
+    enabled: Boolean(estabelecimentoId),
+    placeholderData: keepPreviousData, // paginação sem “piscar”
+  });
+}
+</code></pre>
+<p><strong>Convenções</strong></p>
+<ul>
+<li><code>estabelecimentoId</code> é sempre o <strong>primeiro parâmetro</strong> dos hooks de domínio.</li>
+<li>Use <code>enabled: Boolean(estabelecimentoId)</code> para evitar requests sem tenant.</li>
+<li>Paginação usa <code>placeholderData: keepPreviousData</code>.</li>
+<li><code>staleTime</code> específico quando o dado muda pouco (categorias: 5min; emojis: 10min).</li>
+<li>Invalidação <strong>granular</strong> (<code>produtosKeys.all(estabelecimentoId)</code>) e helpers cross-recurso:<ul>
+<li><code>invalidarEstoque(...)</code> (resumo + produtos + movimentações)</li>
+<li><code>invalidarTenant(...)</code> (exclusões/restaurações)</li>
+</ul>
+</li>
+</ul>
+<h3 id="63-hooks-disponíveis">6.3 Hooks disponíveis</h3>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Hook</th>
+<th>Responsabilidade</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>useUsuario</code></td>
+<td>Fachada do <code>UsuarioProvider</code> (sessão)</td>
+</tr>
+<tr>
+<td><code>useEstabelecimento</code></td>
+<td>Fachada do <code>EstabelecimentoProvider</code> (tenant ativo)</td>
+</tr>
+<tr>
+<td><code>useEstabelecimentos</code></td>
+<td>Lista/detalhe + CRUD + ativar/desativar</td>
+</tr>
+<tr>
+<td><code>useProdutos</code></td>
+<td>Lista/detalhe + CRUD + lote + export/import/template</td>
+</tr>
+<tr>
+<td><code>useEstoque</code></td>
+<td>Resumo, alertas, movimentações, ajuste, NF, inventário</td>
+</tr>
+<tr>
+<td><code>useCategorias</code></td>
+<td>CRUD/ativar/desativar categorias</td>
+</tr>
+<tr>
+<td><code>useEmojis</code></td>
+<td>Catálogo (100 itens, 10min)</td>
+</tr>
+<tr>
+<td><code>useExclusao</code></td>
+<td>Exclusão/restauração lógica (tenant e produtos em lote)</td>
+</tr>
+<tr>
+<td><code>useUploadFoto</code></td>
+<td>Upload de foto (multipart)</td>
+</tr>
+<tr>
+<td><code>useProdutoFiltros</code></td>
+<td>Filtros + debounce de busca (300ms) + reset de página</td>
+</tr>
+<tr>
+<td><code>useProdutosSelecionados</code></td>
+<td><code>Set&lt;string&gt;</code> de seleção em lote</td>
+</tr>
+<tr>
+<td><code>useTema</code></td>
+<td>Tema light/dark (localStorage <code>ds-theme</code>)</td>
+</tr>
+<tr>
+<td><code>useToast</code></td>
+<td>Toasts (success/error/warning/info)</td>
+</tr>
+</tbody></table></div>
+<h3 id="64-contextos-e-persistência">6.4 Contextos e persistência</h3>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Contexto</th>
+<th>Arquivo</th>
+<th>Expõe</th>
+<th>Persistência</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>UsuarioProvider</code></td>
+<td><code>components/providers/UsuarioProvider.tsx</code></td>
+<td><code>usuario</code>, <code>autenticado</code>, <code>carregando</code>, <code>entrar</code>, <code>criarConta</code>, <code>definirUsuario</code>, <code>sair</code></td>
+<td><code>localStorage[&#39;cf-usuario-atual&#39;]</code></td>
+</tr>
+<tr>
+<td><code>EstabelecimentoProvider</code></td>
+<td><code>components/providers/EstabelecimentoProvider.tsx</code></td>
+<td><code>ativo</code>, <code>lista</code>, <code>listaCompleta</code>, <code>carregando</code>, <code>semEstabelecimentos</code>, <code>erro</code>, <code>definir</code>, <code>recarregar</code></td>
+<td><code>localStorage[&#39;cf-estabelecimento-ativo&#39;]</code> + <code>data-tipo</code> no <code>&lt;html&gt;</code></td>
+</tr>
+<tr>
+<td><code>SidebarProvider</code></td>
+<td><code>components/providers/SidebarProvider.tsx</code></td>
+<td><code>collapsed</code>, <code>toggleCollapsed</code>, <code>mobileOpen</code>, <code>openMobile</code>, <code>closeMobile</code></td>
+<td><code>localStorage[&#39;cf-sidebar-collapsed:v1&#39;]</code></td>
+</tr>
+</tbody></table></div>
+<p><strong>Comportamentos importantes</strong></p>
+<ul>
+<li><code>UsuarioProvider</code> hidrata no <code>useEffect</code>, sincroniza entre abas via evento <code>storage</code> e faz <strong>auto-login</strong> após criar conta.</li>
+<li><code>EstabelecimentoProvider</code> busca até 100 estabelecimentos ativos, auto-seleciona o primeiro, reseta ao trocar de usuário, sincroniza entre abas e aplica <code>data-tipo</code>.</li>
+<li>Os hooks de contexto <strong>lançam erro</strong> quando usados fora do provider.</li>
+<li><code>SidebarProvider</code> é montado <strong>dentro</strong> do <code>AppShell</code> (escopo do shell autenticado).</li>
+</ul>
+<hr>
+<h2 id="7-camada-de-serviços-api">7. Camada de serviços (API)</h2>
+<h3 id="71-clientts--apifetch">7.1 <code>client.ts</code> — <code>apiFetch</code></h3>
+<ul>
+<li><code>BASE_URL = NEXT_PUBLIC_API_URL</code> (sem barra final) ou <code>/api</code> (proxy mesma origem).</li>
+<li><code>apiFetch&lt;T&gt;(path, options)</code>:<ul>
+<li>monta query string (omite <code>&#39;&#39;</code>, <code>null</code>, <code>undefined</code>);</li>
+<li><code>Accept: application/json</code>; <code>Content-Type: application/json</code> apenas quando há body e <strong>não</strong> é <code>FormData</code>;</li>
+<li><strong>timeout padrão de 20s</strong> via <code>AbortController</code> (<code>timeoutMs</code> customizável);</li>
+<li><code>responseType: &#39;json&#39; | &#39;text&#39; | &#39;blob&#39;</code> (downloads usam <code>blob</code>, export/import têm timeouts maiores — 60s/120s);</li>
+<li><code>204</code> → <code>undefined</code>.</li>
+</ul>
+</li>
+<li><strong>Sem header de autenticação global.</strong> A sessão é local; o único header de identidade é <code>X-Usuario-Id</code>, enviado pontualmente em exclusões.</li>
+</ul>
+<h3 id="72-erros-padronizados">7.2 Erros padronizados</h3>
+<p>A API (real e mock) responde erros como <code>Notificacao[]</code>:</p>
+<pre><code class="language-ts">interface Notificacao {
+  codigo: string;
+  mensagem: string;
+  campo: string | null;
+}
+</code></pre>
+<p><code>client.ts</code> normaliza:</p>
+<ul>
+<li>array direto de notificações;</li>
+<li>envelope <code>{ notificacoes: [...] }</code>;</li>
+<li>envelope <code>LoteResponse</code> (<code>{ erros: [{ id, mensagem }] }</code>);</li>
+<li>fallback <code>ERRO_DESCONHECIDO</code>.</li>
+</ul>
+<p><code>ApiException</code> carrega <code>status</code> + <code>notificacoes</code>. Casos especiais:</p>
+<ul>
+<li>timeout → <code>status 0</code>, <code>codigo: &#39;TIMEOUT&#39;</code>;</li>
+<li>falha de rede → <code>status 0</code>, <code>codigo: &#39;ERRO_REDE&#39;</code>.</li>
+</ul>
+<p>Helper para UI:</p>
+<pre><code class="language-ts">const api = toApiError(err);         // { status, notificacoes }
+toast.erro(&#39;Falha&#39;, api.notificacoes[0]?.mensagem);
+form.setError(n.campo as keyof Values, { message: n.mensagem });
+</code></pre>
+<h3 id="73-padrão-de-um-service">7.3 Padrão de um service</h3>
+<p>Um arquivo por recurso; funções puras; <code>BASE</code> local; tipos de <code>../tipos</code>.</p>
+<pre><code class="language-ts">// src/services/api/estabelecimentos.ts
+import { apiFetch } from &#39;./client&#39;;
+import type { Estabelecimento, Paginacao, ListarEstabelecimentosParams } from &#39;../tipos&#39;;
+
+const BASE = &#39;/estabelecimentos&#39;;
+
+export function listarEstabelecimentos(params: ListarEstabelecimentosParams = {}) {
+  return apiFetch&lt;Paginacao&lt;Estabelecimento&gt;&gt;(BASE, {
+    query: params as unknown as Record&lt;string, string | number | undefined | null&gt;,
+  });
+}
+
+export function criarEstabelecimento(payload: CriarEstabelecimentoCommand) {
+  return apiFetch&lt;Estabelecimento&gt;(BASE, { method: &#39;POST&#39;, body: JSON.stringify(payload) });
+}
+</code></pre>
+<p><code>src/services/api/index.ts</code> reexporta namespaced:</p>
+<pre><code class="language-ts">export * as produtosApi from &#39;./produtos&#39;;
+export * as estabelecimentosApi from &#39;./estabelecimentos&#39;;
+// ...
+export { ApiException, toApiError, apiFetch } from &#39;./client&#39;;
+</code></pre>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Escopo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>estabelecimentos.ts</code></td>
+<td>CRUD + ativar/desativar</td>
+</tr>
+<tr>
+<td><code>produtos.ts</code></td>
+<td>Rotas aninhadas <code>/estabelecimentos/:id/produtos</code>, lote, export/import/template</td>
+</tr>
+<tr>
+<td><code>estoque.ts</code></td>
+<td>Ajuste, movimentações, resumo, alerta, notas fiscais, inventários</td>
+</tr>
+<tr>
+<td><code>categorias.ts</code> / <code>emojis.ts</code></td>
+<td>Catálogos</td>
+</tr>
+<tr>
+<td><code>usuarios.ts</code></td>
+<td>Login/cadastro</td>
+</tr>
+<tr>
+<td><code>fotos.ts</code></td>
+<td>Upload multipart</td>
+</tr>
+<tr>
+<td><code>exclusao.ts</code></td>
+<td>Exclusão/restauração lógica (header <code>X-Usuario-Id</code>)</td>
+</tr>
+</tbody></table></div>
+<h3 id="74-tiposts--fonte-única-de-tipos">7.4 <code>tipos.ts</code> — fonte única de tipos</h3>
+<ul>
+<li>~435 linhas com enums/unions, entidades, commands, params, envelopes (<code>Paginacao&lt;T&gt;</code>, <code>LoteResponse</code>, <code>ImportacaoResponse</code>) e erros.</li>
+<li>Cabeçalho documenta a <strong>sincronia com os contratos OpenAPI</strong> (<code>.ai/artifacts/contratos/...</code>, REQ-001…REQ-014, <code>swagger.json</code>).</li>
+<li>Respostas são tipadas com <code>as T</code> (sem validação runtime). <strong>Padrão:</strong> ao mudar o contrato, atualize <code>tipos.ts</code> e mantenha o mock em sincronia.</li>
+</ul>
+<hr>
+<h2 id="8-formulários-react-hook-form--zod">8. Formulários (React Hook Form + Zod)</h2>
+<p><strong>Padrão:</strong> schema <strong>local no topo do componente</strong> (não há pasta de schemas).</p>
+<pre><code class="language-tsx">&#39;use client&#39;;
+
+import { useForm } from &#39;react-hook-form&#39;;
+import { zodResolver } from &#39;@hookform/resolvers/zod&#39;;
+import { z } from &#39;zod&#39;;
+import { Input } from &#39;@/components/ui/Input&#39;;
+import { Button } from &#39;@/components/ui/Button&#39;;
+
+const schema = z.object({
+  nome: z.string().min(3, &#39;Nome deve ter no mínimo 3 caracteres.&#39;),
+  preco: z.coerce.number().positive(&#39;Preço deve ser maior que zero.&#39;),
+});
+
+type Values = z.infer&lt;typeof schema&gt;;
+
+export function MeuForm() {
+  const form = useForm&lt;Values&gt;({
+    resolver: zodResolver(schema),
+    defaultValues: { nome: &#39;&#39;, preco: 0 },
+    mode: &#39;onBlur&#39;,
+  });
+
+  const onSubmit = form.handleSubmit(async (values) =&gt; {
+    try {
+      await salvar(values);
+    } catch (err) {
+      const api = toApiError(err);
+      for (const n of api.notificacoes) {
+        if (n.campo) form.setError(n.campo as keyof Values, { type: &#39;server&#39;, message: n.mensagem });
+      }
+    }
+  });
+
+  return (
+    &lt;form noValidate onSubmit={onSubmit}&gt;
+      &lt;Input label=&quot;Nome&quot; {...form.register(&#39;nome&#39;)} erro={form.formState.errors.nome?.message} /&gt;
+      &lt;Input label=&quot;Preço&quot; type=&quot;number&quot; {...form.register(&#39;preco&#39;)} erro={form.formState.errors.preco?.message} /&gt;
+      &lt;Button type=&quot;submit&quot; loading={form.formState.isSubmitting}&gt;Salvar&lt;/Button&gt;
+    &lt;/form&gt;
+  );
+}
+</code></pre>
+<p><strong>Convenções</strong></p>
+<ul>
+<li><code>mode: &#39;onBlur&#39;</code>; <code>&lt;form noValidate&gt;</code>.</li>
+<li>Mensagens <strong>em português</strong> e inline no schema.</li>
+<li>Erros de UI vão para <code>erro</code> dos campos <code>ui/Input|Select|Textarea</code>.</li>
+<li>Erros de servidor viram erros de campo (<code>form.setError(campo)</code>) ou <code>form.setError(&#39;root&#39;, ...)</code>.</li>
+<li>Regras compartilhadas/complexas vão para <code>src/lib</code> como módulo puro — referência: <code>src/lib/estabelecimento-mercado.ts</code> (schema Zod, mensagens, máscaras e mapeamento UI↔API, sem React).</li>
+<li>Uso de <code>z.coerce.number()</code> para inputs numéricos; <code>.refine</code>/<code>.superRefine</code> para regras cruzadas.</li>
+</ul>
+<p><strong>Onde há formulários:</strong> <code>LoginForm</code>, <code>NovaContaForm</code>, <code>ProdutoFormModal</code>, <code>EstabelecimentoFormModal</code>, <code>DadosMercadoFields</code>, <code>EstoqueAjusteModal</code>, <code>EstoqueAlertaModal</code>, <code>NotaFiscalModal</code>.</p>
+<hr>
+<h2 id="9-mock-com-msw">9. Mock com MSW</h2>
+<ul>
+<li><code>msw</code> em <code>devDependencies</code>; worker em <code>public/mockServiceWorker.js</code>.</li>
+<li><code>package.json</code> declara <code>&quot;msw&quot;: { &quot;workerDirectory&quot;: [&quot;public&quot;] }</code>; <code>npm run msw:init</code> regenera o worker.</li>
+<li><strong>Ativação:</strong> <code>NEXT_PUBLIC_ENABLE_MSW !== &#39;false&#39;</code> (ligado por padrão).</li>
+<li><code>providers.tsx</code> importa dinamicamente <code>@/lib/msw/browser</code> e chama:</li>
+</ul>
+<pre><code class="language-ts">await worker.start({
+  onUnhandledRequest: &#39;bypass&#39;,
+  serviceWorker: { url: &#39;/mockServiceWorker.js&#39; },
+});
+</code></pre>
+<ul>
+<li><code>src/lib/msw/handlers.ts</code> (~70 KB, <strong>47 handlers</strong>) espelha o contrato:<ul>
+<li><code>/health</code>, usuários (login 401/403/409), estabelecimentos (incl. dados de mercado), categorias, emojis, fotos (multipart);</li>
+<li>produtos (paginação/filtros/busca, CRUD, lotes, export CSV/XLSX/PDF, import/template);</li>
+<li>estoque (ajuste, movimentações, resumo, alerta, NF, inventário);</li>
+<li>exclusão/restauração lógica.</li>
+</ul>
+</li>
+<li>Estado <strong>in-memory</strong> (<code>Set</code> de excluídos), validações retornando <code>Notificacao[]</code> e <code>delay(...)</code> para simular latência.</li>
+<li><code>src/lib/msw/data/seed.ts</code> (~18 KB): usuários (<code>maria@exemplo.com</code> / <code>Senha@123</code>), estabelecimentos, categorias, 100 emojis, produtos, movimentações e alertas.</li>
+</ul>
+<p><strong>Regras</strong></p>
+<ul>
+<li>Mock e backend devem falar <strong>o mesmo contrato</strong> (incluindo envelopes de erro e regras de negócio).</li>
+<li>Nunca devolver senha em respostas (<code>usuarioPublico</code>).</li>
+<li>Ao criar um endpoint real, crie o handler correspondente.</li>
+</ul>
+<hr>
+<h2 id="10-testes-e2e-com-playwright">10. Testes E2E com Playwright</h2>
+<p><strong><code>playwright.config.ts</code></strong></p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Config</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>testDir</code></td>
+<td><code>./e2e</code></td>
+</tr>
+<tr>
+<td><code>timeout</code> / <code>expect</code></td>
+<td>30s / 7s</td>
+</tr>
+<tr>
+<td><code>fullyParallel</code> / <code>workers</code> / <code>retries</code></td>
+<td><code>false</code> / <code>1</code> / <code>0</code></td>
+</tr>
+<tr>
+<td><code>baseURL</code></td>
+<td><code>http://localhost:3200</code></td>
+</tr>
+<tr>
+<td><code>trace</code> / <code>screenshot</code> / <code>video</code></td>
+<td><code>retain-on-failure</code> / <code>only-on-failure</code> / <code>off</code></td>
+</tr>
+<tr>
+<td>Project</td>
+<td><code>chromium</code> (Desktop Chrome)</td>
+</tr>
+<tr>
+<td><code>webServer</code></td>
+<td><code>npm run dev -- -p 3200</code> (reuseExistingServer, 90s)</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p>Os testes rodam <strong>contra a API real</strong> (<code>:5115</code>), com <code>NEXT_PUBLIC_ENABLE_MSW=false</code> no <code>.env.local</code>.</p>
+</blockquote>
+<p><strong>Specs</strong> (<code>e2e/</code>)</p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Spec</th>
+<th>Cobre</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>smoke.spec.ts</code></td>
+<td>Rotas públicas/protegidas renderizam; redirect de rota protegida</td>
+</tr>
+<tr>
+<td><code>auth.spec.ts</code></td>
+<td>Cadastro, login 401/válido, logout, <code>?redirect=</code>, isolamento de tenant</td>
+</tr>
+<tr>
+<td><code>fluxos.spec.ts</code></td>
+<td>Catálogo, busca, filtros, criação, upload, emoji, lote, export, troca de tenant</td>
+</tr>
+<tr>
+<td><code>estoque.spec.ts</code></td>
+<td>KPIs, ajuste rápido, NF, alerta, inventário, movimentações</td>
+</tr>
+<tr>
+<td><code>estabelecimentos-mercado.spec.ts</code></td>
+<td>Regras dos dados de mercado, wizard, validações, responsividade, a11y</td>
+</tr>
+<tr>
+<td><code>exclusao.spec.ts</code></td>
+<td>Exclusão lógica em lote, rollback tudo-ou-nada, cascata</td>
+</tr>
+<tr>
+<td><code>menu-lateral.spec.ts</code></td>
+<td>Sidebar desktop, collapse persistido, drawer mobile</td>
+</tr>
+<tr>
+<td><code>console-clean.spec.ts</code></td>
+<td>Zero <code>console.error</code> real nas rotas</td>
+</tr>
+</tbody></table></div>
+<p><strong>Helpers</strong> (<code>e2e/helpers.ts</code>)</p>
+<ul>
+<li>Provisionamento via API: <code>criarUsuarioViaApi</code>, <code>criarEstabelecimentoViaApi</code>, <code>provisionarTenantComProdutos</code>.</li>
+<li>UI: <code>autenticar</code>, <code>sair</code>, <code>aguardarTenant</code>, <code>aguardarCatalogo</code>.</li>
+<li>Diagnóstico: <code>coletarErros</code>/<code>coletarErrosRigoroso</code> (whitelist mínima de ruído de dev).</li>
+<li>Dados únicos: <code>usuarioUnico</code>, <code>skuUnico</code>.</li>
+</ul>
+<p><strong>Artefatos:</strong> <code>test-results/</code> e <code>playwright-report/</code> (ambos no <code>.gitignore</code>).</p>
+<hr>
+<h2 id="11-estilo-e-tema">11. Estilo e tema</h2>
+<ul>
+<li><strong>Tailwind CSS v3</strong> (<code>darkMode: &#39;class&#39;</code>), PostCSS + Autoprefixer, sem plugins.</li>
+<li>Tokens <code>ds-*</code> via CSS Variables em <code>src/app/globals.css</code> (light <code>.dark</code> e <code>[data-tipo]</code>).</li>
+<li>Tema: classe <code>dark</code> no <code>&lt;html&gt;</code>, persistida em <code>ds-theme</code>, com script anti-FOUC.</li>
+<li><code>useTema</code> + <code>ThemeToggle</code> alternam o tema.</li>
+<li>Detalhes completos de tokens, componentes e acessibilidade: <strong><a href="./DESIGN-SYSTEM.html"><code>DESIGN-SYSTEM.md</code></a></strong>.</li>
+</ul>
+<hr>
+<h2 id="12-ambiente-e-configuração">12. Ambiente e configuração</h2>
+<p><code>.env.local.example</code>:</p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Variável</th>
+<th>Padrão</th>
+<th>Escopo</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>NEXT_PUBLIC_API_URL</code></td>
+<td><code>/api</code></td>
+<td>Browser</td>
+<td>Base da API. Modo <strong>(A)</strong> proxy relativo (recomendado) ou <strong>(B)</strong> direto (<code>http://localhost:5115/api</code> + CORS no backend)</td>
+</tr>
+<tr>
+<td><code>API_PROXY_TARGET</code></td>
+<td><code>http://localhost:5115</code></td>
+<td>Server</td>
+<td>Alvo dos rewrites do Next. <strong>Não</strong> é <code>NEXT_PUBLIC_*</code></td>
+</tr>
+<tr>
+<td><code>NEXT_PUBLIC_ENABLE_MSW</code></td>
+<td><code>true</code></td>
+<td>Browser</td>
+<td><code>false</code> desliga o mock (API real; usado no E2E)</td>
+</tr>
+<tr>
+<td><code>NEXT_PUBLIC_ESTABELECIMENTO_ID_PADRAO</code></td>
+<td>vazio</td>
+<td>Browser</td>
+<td>Documentada, mas não usada no código atual (auto-seleção é feita pelo provider)</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><code>.env*</code> no <code>.gitignore</code> (exceto o <code>.example</code>).</li>
+<li>O <code>.env.local</code> de desenvolvimento/E2E usa <code>NEXT_PUBLIC_ENABLE_MSW=false</code> para bater na API real.</li>
+</ul>
+<hr>
+<h2 id="13-segurança">13. Segurança</h2>
+<p><strong>O que já existe</strong></p>
+<ul>
+<li>Proxy de dev evita CORS e mantém a API <em>fail-closed</em>.</li>
+<li>Headers globais <code>X-Content-Type-Options: nosniff</code> e <code>X-Frame-Options: DENY</code>.</li>
+<li>Sanitização de redirect no login (<code>destinoSeguro</code>): aceita apenas paths internos e bloqueia <code>//</code>.</li>
+<li>Exclusões enviam <code>X-Usuario-Id</code> explicitamente.</li>
+<li>Nenhuma credencial é embutida no bundle (apenas <code>NEXT_PUBLIC_*</code> não sensível).</li>
+</ul>
+<p><strong>Modelo de autenticação atual (importante)</strong></p>
+<ul>
+<li>Sessão <strong>client-side</strong>: <code>LoginResponse</code> no <code>localStorage</code> (<code>cf-usuario-atual</code>).</li>
+<li><strong>Não há</strong> JWT, cookies <code>HttpOnly</code>, <code>middleware.ts</code> nem validação server-side por request.</li>
+<li><code>AuthGuard</code> protege a UI (redireciona para <code>/entrar</code>), mas não é uma barreira de segurança de servidor.</li>
+</ul>
+<blockquote>
+<p><strong>Recomendação para novos projetos com requisitos reais de segurança:</strong> evoluir para sessão em cookie <code>HttpOnly</code>/<code>Secure</code>, validação no servidor (middleware/route handlers) e autorização por tenant no backend. O padrão atual é adequado para o estágio do produto, mas não substitui autenticação de servidor.</p>
+</blockquote>
+<hr>
+<h2 id="14-convenções-e-regras-de-ouro">14. Convenções e regras de ouro</h2>
+<h3 id="nomenclatura">Nomenclatura</h3>
+<ul>
+<li><strong>Arquivos de componentes:</strong> <code>PascalCase.tsx</code> (<code>ProdutoTabela.tsx</code>).</li>
+<li><strong>Hooks:</strong> <code>use&lt;Recurso&gt;.ts</code> (<code>useProdutos.ts</code>).</li>
+<li><strong>Services:</strong> <code>&lt;recurso&gt;.ts</code> (<code>estabelecimentos.ts</code>).</li>
+<li><strong>Props e tipos de domínio em português:</strong> <code>variante</code>, <code>tamanho</code>, <code>erro</code>, <code>iconeEsquerda</code>, <code>onFechar</code>, <code>fecharComEsc</code>.</li>
+<li><strong>Constantes:</strong> <code>UPPER_SNAKE_CASE</code> (<code>BASE</code>, <code>SIDEBAR_ITEMS</code>, <code>DEFAULT_TIMEOUT_MS</code>).</li>
+<li><strong>Booleanos:</strong> prefixos <code>is</code>/<code>tem</code>/<code>sem</code>/<code>carregando</code>/<code>ativo</code> (<code>isPending</code>, <code>semEstabelecimentos</code>).</li>
+</ul>
+<h3 id="estrutura">Estrutura</h3>
+<ul>
+<li>Um componente por arquivo; named exports; sem <code>index.ts</code> de barril em <code>components/ui</code>.</li>
+<li><code>&#39;use client&#39;</code> na primeira linha de todo componente/hook interativo.</li>
+<li>Páginas = Server Components finos; lógica em <code>*Client</code>.</li>
+<li>Tipos de API <strong>somente</strong> em <code>src/services/tipos.ts</code>.</li>
+<li>Regras puras compartilhadas em <code>src/lib</code>.</li>
+</ul>
+<h3 id="dados">Dados</h3>
+<ul>
+<li>Não chame <code>apiFetch</code> em componentes — use hooks/services.</li>
+<li>Services não importam React.</li>
+<li>Todo hook de domínio recebe <code>estabelecimentoId</code> e usa <code>enabled</code>.</li>
+<li>Invalide cache no <code>onSuccess</code> das mutations.</li>
+<li>Erros sempre via <code>ApiException</code> → <code>toApiError</code> → <code>toast</code>/<code>form.setError</code>.</li>
+</ul>
+<h3 id="ui">UI</h3>
+<ul>
+<li>Use tokens <code>ds-*</code>; nunca hex solto (exceto metadados por tipo em <code>utils.ts</code>).</li>
+<li>Use os primitivos de <code>components/ui</code> antes de reimplementar.</li>
+<li>Acessibilidade obrigatória (ver checklist no <code>DESIGN-SYSTEM.md</code>).</li>
+<li>Feedback de ação: toast de sucesso/erro; estados de carregamento com skeleton/spinner.</li>
+</ul>
+<h3 id="o-que-evitar">O que <strong>evitar</strong></h3>
+<ul>
+<li>❌ <code>dark:</code> do Tailwind (use <code>.dark</code> + variáveis).</li>
+<li>❌ Estilos duplicados de tabela/card/modal (extraia/use os padrões).</li>
+<li>❌ Dropdowns reimplementados à mão.</li>
+<li>❌ Validar resposta da API com Zod sem atualizar <code>tipos.ts</code>.</li>
+<li>❌ Sessão/token em <code>localStorage</code> em produtos com requisitos de segurança elevados (ver §13).</li>
+</ul>
+<hr>
+<h2 id="15-qualidade-e-ferramentas">15. Qualidade e ferramentas</h2>
+<ul>
+<li><strong>ESLint:</strong> <code>next/core-web-vitals</code>; única regra custom <code>react/no-unescaped-entities: off</code>.</li>
+<li><strong>TypeScript:</strong> <code>strict</code> + <code>noUncheckedIndexedAccess</code> + <code>noImplicitOverride</code>.</li>
+<li><strong>Scripts de verificação recomendados antes de PR:</strong><pre><code class="language-bash">npm run lint
+npm run typecheck
+npm run build
+npm run e2e
+</code></pre>
+</li>
+<li><strong>Devtools:</strong> React Query Devtools em desenvolvimento.</li>
+<li><strong>Gitignore:</strong> <code>.next</code>, <code>node_modules</code>, <code>.env*</code> (exceto example), <code>test-results/</code>, <code>playwright-report/</code>, <code>playwright/.cache/</code>, <code>blob-report/</code>.</li>
+</ul>
+<hr>
+<h2 id="16-anexos">16. Anexos</h2>
+<h3 id="161-pasta-ai--framework-de-agentes">16.1 Pasta <code>.ai/</code> — framework de agentes</h3>
+<p>O repositório adota um framework de desenvolvimento orientado por agentes de IA (documentação densa, em pt-BR):</p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Pasta</th>
+<th>Conteúdo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>.ai/agents/</code></td>
+<td>21 arquivos: orquestrador, implementador, validador, catálogo, política de modelos, permissões, pipeline</td>
+</tr>
+<tr>
+<td><code>.ai/protocol/</code></td>
+<td>18 arquivos: protocolo, workflow, handoff, permissões, regras, falhas, retry</td>
+</tr>
+<tr>
+<td><code>.ai/framework/</code></td>
+<td>README, runbook, evolução</td>
+</tr>
+<tr>
+<td><code>.ai/artifacts/</code></td>
+<td>Contratos OpenAPI por REQ, implementação, memória do projeto, decisões</td>
+</tr>
+<tr>
+<td><code>.ai/plans/</code></td>
+<td>Planos/relatórios por demanda (REQ-001…REQ-010)</td>
+</tr>
+<tr>
+<td><code>.ai/runtime/</code></td>
+<td>Eventos, handoffs e fila por REQ</td>
+</tr>
+<tr>
+<td><code>.ai/skills/</code></td>
+<td>Skills de arquiteto, implementador e validador frontend</td>
+</tr>
+<tr>
+<td><code>.ai/templates/</code></td>
+<td>30 templates</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><code>src/services/tipos.ts</code> referencia <code>.ai/artifacts/contratos/...</code> como fonte canônica dos contratos. Projetos que adotarem o framework devem manter essa rastreabilidade.</p>
+</blockquote>
+<h3 id="162-prototipo">16.2 <code>prototipo/</code></h3>
+<ul>
+<li><code>prototipo/apresentacao-cliente.html</code> (~497 KB): apresentação estática do produto para o cliente, fora do build do Next.</li>
+</ul>
+<h3 id="163-public">16.3 <code>public/</code></h3>
+<ul>
+<li><code>public/mockServiceWorker.js</code>: worker do MSW (não versionar edições manuais; regenere com <code>msw:init</code>).</li>
+</ul>
+<hr>
+<h2 id="resumo-executivo">Resumo executivo</h2>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Pergunta</th>
+<th>Resposta</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Framework?</td>
+<td>Next.js 15.0.3 (App Router) + React 18.3</td>
+</tr>
+<tr>
+<td>Linguagem?</td>
+<td>TypeScript <code>strict</code></td>
+</tr>
+<tr>
+<td>Estilo?</td>
+<td>Tailwind 3 + CSS Variables (<code>ds-*</code>)</td>
+</tr>
+<tr>
+<td>Dados?</td>
+<td>TanStack Query 5 + contextos (usuário/tenant/sidebar)</td>
+</tr>
+<tr>
+<td>Formulários?</td>
+<td>React Hook Form + Zod</td>
+</tr>
+<tr>
+<td>Mock?</td>
+<td>MSW 2 (ligado por padrão)</td>
+</tr>
+<tr>
+<td>Testes?</td>
+<td>Playwright E2E contra API real</td>
+</tr>
+<tr>
+<td>HTTP?</td>
+<td><code>fetch</code> nativo com timeout, <code>ApiException</code>/<code>Notificacao[]</code></td>
+</tr>
+<tr>
+<td>Tipos de API?</td>
+<td><code>src/services/tipos.ts</code> (fonte única, sincronizada com OpenAPI)</td>
+</tr>
+<tr>
+<td>Auth?</td>
+<td>Sessão client-side em <code>localStorage</code> + <code>AuthGuard</code> (evoluir para cookie/servidor em projetos com requisitos de segurança)</td>
+</tr>
+</tbody></table></div>
+
+  </article>
+  <footer class="doc-footer">
+    <a href="./apresentacao.html">← Voltar à apresentação</a>
+    <span>Gerado a partir de <a href="./TECNOLOGIAS.md"><code>TECNOLOGIAS.md</code></a></span>
+  </footer>
+</main>
+
+<script>
+  const root = document.documentElement;
+  const sun = document.getElementById('iconSun');
+  const moon = document.getElementById('iconMoon');
+  const btn = document.getElementById('themeToggle');
+
+  function applyTheme(theme) {
+    root.classList.toggle('dark', theme === 'dark');
+    sun.style.display = theme === 'dark' ? 'none' : '';
+    moon.style.display = theme === 'dark' ? '' : 'none';
+    btn.setAttribute('aria-label', theme === 'dark' ? 'Mudar para tema claro' : 'Mudar para tema escuro');
+  }
+
+  (function initTheme() {
+    let stored = null;
+    try { stored = localStorage.getItem('ds-theme'); } catch (e) {}
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(stored === 'dark' || (!stored && prefersDark) ? 'dark' : 'light');
+  })();
+
+  btn.addEventListener('click', () => {
+    const next = root.classList.contains('dark') ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem('ds-theme', next); } catch (e) {}
+  });
+</script>
+</body>
+</html>
